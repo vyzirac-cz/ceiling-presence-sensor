@@ -263,9 +263,11 @@ def main():
         "R7":  (89.0,  84.5,   0, "B"),
         "D3":  (92.5,  84.5,   0, "B"),
 
-        # BOTTOM (B.Cu) Debug JST-SH 6-pin + BOOT button
+        # BOTTOM (B.Cu) Debug JST-SH 6-pin + BOOT button + WDT_DIS jumper (J2 + R13)
         "J3":  (98.0,  80.8,   0, "B"),
         "SW1": (107.5, 80.8,   0, "B"),
+        "J2":  (107.5, 119.0,  0, "B"),   # 2.54mm SMD 1x2 WDT disable jumper (insert shunt = WDT off)
+        "R13": (104.0, 120.5,  0, "B"),   # 10k pull-up for WDT_DIS (GPIO19)
 
         # BOTTOM (B.Cu) 5V -> 3.3V MCU LDO (always-on) + Switched +3V3_SENS LDO (U9) + Switched +5V_RADAR (Q1/Q2)
         "U2":  (97.0,  92.5,   0, "B"),
@@ -336,7 +338,7 @@ def main():
         # Keep silkscreen clean and DRC-compliant (>= 0.8mm height, hide refs on crowded passives if needed)
         fp.Reference().SetTextSize(pt(0.8, 0.8))
         fp.Reference().SetTextThickness(int(0.15 * MM))
-        fp.Reference().SetVisible(ref in ("U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "Q1", "Q2", "J1", "J3", "SW1", "F1", "D1", "D2", "L1"))
+        fp.Reference().SetVisible(ref in ("U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "Q1", "Q2", "J1", "J2", "J3", "SW1", "F1", "D1", "D2", "L1"))
         fp.Value().SetVisible(False)
         for pad in fp.Pads():
             nname = pad_net_map.get((ref, pad.GetName()))

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/vyzirac/git/ceiling-presence-sensor/hardware/loxone-presence-sensor.kicad_sch")
-		(date "2026-12-20T13:39:17")
+		(date "2026-12-20T13:59:48")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -2109,6 +2109,72 @@
 			)
 		)
 		(comp
+			(ref "J2")
+			(value "WDT_DIS")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left")
+			(fields
+				(field
+					(name "LCSC") "C2685143")
+				(field
+					(name "MPN") "PM254-1-02-S-8.5")
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "LCSC")
+				(value "C2685143")
+			)
+			(property
+				(name "MPN")
+				(value "PM254-1-02-S-8.5")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3f4da729-35d9-5050-ad6a-32e1be1d8ee2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "J3")
 			(value "JST_SH_DEBUG")
 			(footprint "Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal")
@@ -3179,6 +3245,72 @@
 			)
 		)
 		(comp
+			(ref "R13")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "MPN") "0603WAF1002T5E")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1002T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ff464c47-9608-5e31-9bf0-c2ddd4630721")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "SW1")
 			(value "BOOT_BTN")
 			(footprint "Button_Switch_SMD:SW_SPST_CK_RS282G05A3")
@@ -4046,6 +4178,40 @@
 	(groups)
 	(variants)
 	(libparts
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x02")
+			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x02")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+			)
+		)
 		(libpart
 			(lib "Connector_Generic")
 			(part "Conn_01x04")
@@ -5271,6 +5437,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "R4")
 				(pin "1")
 				(pintype "passive")
@@ -5753,6 +5924,28 @@
 		)
 		(net
 			(code "18")
+			(name "/WDT_DIS")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "25")
+				(pinfunction "IO19_25")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "19")
 			(name "GND")
 			(class "Default")
 			(node
@@ -5874,6 +6067,12 @@
 			)
 			(node
 				(ref "J1")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
 				(pin "2")
 				(pinfunction "Pin_2_2")
 				(pintype "passive")
@@ -6122,7 +6321,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "20")
 			(name "Net-(D1-A)")
 			(class "Default")
 			(node
@@ -6138,7 +6337,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "21")
 			(name "Net-(D1-K)")
 			(class "Default")
 			(node
@@ -6160,7 +6359,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "22")
 			(name "Net-(D3-A)")
 			(class "Default")
 			(node
@@ -6176,7 +6375,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "23")
 			(name "Net-(Q1-G)")
 			(class "Default")
 			(node
@@ -6198,7 +6397,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "24")
 			(name "Net-(U1-BOOT)")
 			(class "Default")
 			(node
@@ -6214,7 +6413,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "25")
 			(name "Net-(U1-EN)")
 			(class "Default")
 			(node
@@ -6230,7 +6429,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "26")
 			(name "Net-(U1-FB)")
 			(class "Default")
 			(node
@@ -6251,7 +6450,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "27")
 			(name "Net-(U1-SW)")
 			(class "Default")
 			(node
@@ -6273,7 +6472,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "28")
 			(name "Net-(U1-VCC)")
 			(class "Default")
 			(node
@@ -6289,7 +6488,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "29")
 			(name "Net-(U1-VIN)")
 			(class "Default")
 			(node
@@ -6325,7 +6524,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "30")
 			(name "Net-(U3-IO18)")
 			(class "Default")
 			(node
@@ -6341,7 +6540,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "31")
 			(name "Net-(U5-RXD)")
 			(class "Default")
 			(node
@@ -6357,7 +6556,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "32")
 			(name "unconnected-(J1-Pin_3-Pad3)")
 			(class "Default")
 			(node
@@ -6368,7 +6567,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "33")
 			(name "unconnected-(J1-Pin_4-Pad4)")
 			(class "Default")
 			(node
@@ -6379,7 +6578,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "34")
 			(name "unconnected-(U1-PG-Pad4)")
 			(class "Default")
 			(node
@@ -6390,7 +6589,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "35")
 			(name "unconnected-(U2-NC-Pad4)")
 			(class "Default")
 			(node
@@ -6401,7 +6600,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "36")
 			(name "unconnected-(U3-IO4-Pad9)")
 			(class "Default")
 			(node
@@ -6412,7 +6611,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "37")
 			(name "unconnected-(U3-IO5-Pad10)")
 			(class "Default")
 			(node
@@ -6423,7 +6622,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "38")
 			(name "unconnected-(U3-IO8-Pad22)")
 			(class "Default")
 			(node
@@ -6434,7 +6633,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "39")
 			(name "unconnected-(U3-IO14-Pad19)")
 			(class "Default")
 			(node
@@ -6445,24 +6644,13 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "40")
 			(name "unconnected-(U3-IO15-Pad20)")
 			(class "Default")
 			(node
 				(ref "U3")
 				(pin "20")
 				(pinfunction "IO15_20")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "40")
-			(name "unconnected-(U3-IO19-Pad25)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "25")
-				(pinfunction "IO19_25")
 				(pintype "bidirectional+no_connect")
 			)
 		)

@@ -8,11 +8,14 @@
 //! - GPIO6  : UART1_TX -> 1k anti-backpower -> HLK-LD2410C RXD (256000 baud)
 //! - GPIO7  : UART1_RX <- HLK-LD2410C TXD (256000 baud)
 //! - GPIO18 : STATUS_LED (diagnostic, off during normal run)
+//! - GPIO19 : WDT_DIS (J2 2-pin jumper to GND + 10k R13 pull-up: Low/inserted = WDT disabled for debug)
 //! - GPIO20 : SENS_3V3_EN -> U9 TLV75533PDBV EN (+3V3_SENS with active output discharge)
 //! - GPIO21 : RADAR_5V_EN -> Q2/Q1 high-side switch (+5V_RADAR with 10k discharge)
 //!
-//! Two-level Hardware Watchdog:
-//! 1. Silicon MCU WDT (TIMG0 MWDT, 15 s): resets ESP32-C6 if fusion_and_net_task stalls.
+//! Two-level Hardware Watchdog with All-Task ALIVE Supervision:
+//! 1. Silicon MCU WDT (TIMG0 MWDT, 15 s): fed every 5 s ONLY when ALL 5 supervised tasks
+//!    (wifi, pir, radar, i2c, fusion) have checked into ALIVE_BITS within the window.
+//!    Disabled automatically whenever debug jumper J2 (WDT_DIS, GPIO19) is inserted (Low).
 //! 2. Sensor-rail HW power-cycle watchdog (watchdog_task):
 //!    - Power-cycles +3V3_SENS (GPIO20 Low 250 ms -> High) after 3 consecutive I2C errors.
 //!    - Power-cycles +5V_RADAR (GPIO21 Low 300 ms -> High) if UART1 silent > 10 s.
@@ -30,6 +33,7 @@ use core::net::Ipv4Addr;
 use core::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 use embassy_executor::Spawner;
+use embassy_futures::select::{select, Either};
 use embassy_net::udp::{PacketMetadata, UdpSocket};
 use embassy_net::{IpEndpoint, Runner, StackResources};
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
@@ -55,6 +59,16 @@ const ROOM_ID: &str = env!("ROOM_ID");
 const LOXONE_PORT: u16 = 7000;
 const LOXONE_IP: Ipv4Addr = Ipv4Addr::new(192, 168, 1, 10);
 
+// ALIVE Supervision bitmask — every supervised task must set its bit within each 5 s window
+const ALIVE_WIFI: u32 = 1 << 0;
+const ALIVE_PIR: u32 = 1 << 1;
+const ALIVE_RADAR: u32 = 1 << 2;
+const ALIVE_I2C: u32 = 1 << 3;
+const ALIVE_FUSION: u32 = 1 << 4;
+const REQUIRED_ALIVE_MASK: u32 =
+    ALIVE_WIFI | ALIVE_PIR | ALIVE_RADAR | ALIVE_I2C | ALIVE_FUSION;
+
+const WDT_SUPERVISION_PERIOD_SECS: u64 = 5;
 const I2C_FAIL_RESET_THRESHOLD: u32 = 3;
 const RADAR_SILENCE_RESET_MS: u32 = 10_000;
 const RADAR_RESET_COOLDOWN_MS: u32 = 15_000;
@@ -69,10 +83,15 @@ static LUX_VALUE: AtomicU32 = AtomicU32::new(0);
 static CO2_PPM: AtomicU32 = AtomicU32::new(0);
 static VOC_RAW: AtomicU32 = AtomicU32::new(0);
 
-// Watchdog telemetry
-static FUSION_HEARTBEAT: AtomicU32 = AtomicU32::new(0);
+// ALIVE Supervision & Sensor-Rail Watchdog telemetry
+static ALIVE_BITS: AtomicU32 = AtomicU32::new(0);
 static I2C_FAIL_STREAK: AtomicU32 = AtomicU32::new(0);
 static RADAR_LAST_RX_MS: AtomicU32 = AtomicU32::new(0);
+
+#[inline]
+fn report_alive(bit: u32) {
+    ALIVE_BITS.fetch_or(bit, Ordering::Release);
+}
 
 #[esp_hal_embassy::main]
 async fn main(spawner: Spawner) {
@@ -85,11 +104,18 @@ async fn main(spawner: Spawner) {
     let timg1 = TimerGroup::new(peripherals.TIMG1);
     esp_hal_embassy::init(timg0.timer0);
 
-    // Arm hardware MCU watchdog (TIMG0 MWDT, 15 s silicon reset if firmware hangs)
+    // Hardware WDT Disable jumper (J2 on GPIO19: Low = jumper inserted -> WDT disabled for debug)
+    let wdt_dis_pin = Input::new(peripherals.GPIO19, Pull::Up);
+
+    // Configure hardware MCU watchdog (TIMG0 MWDT, 15 s silicon reset); only enable if J2 is open
     let mut hw_wdt = timg0.wdt;
     hw_wdt.set_timeout(MwdtStage::Stage0, esp_hal::time::Duration::from_secs(15));
-    hw_wdt.enable();
-    hw_wdt.feed();
+    if wdt_dis_pin.is_high() {
+        hw_wdt.enable();
+        hw_wdt.feed();
+    } else {
+        hw_wdt.disable();
+    }
 
     let mut status_led = Output::new(peripherals.GPIO18, Level::Low);
     status_led.set_low(); // Diagnostic LED off during normal operation
@@ -101,7 +127,9 @@ async fn main(spawner: Spawner) {
     sens_3v3_en.set_high(); // Enable U9 (+3V3_SENS: PIR, VEML7700, SCD41, SGP41 + I2C pull-ups)
     radar_5v_en.set_high(); // Enable Q1/Q2 (+5V_RADAR: HLK-LD2410C)
     Timer::after(Duration::from_millis(50)).await; // Wait for rails & I2C pull-ups to stabilize
-    hw_wdt.feed();
+    if wdt_dis_pin.is_high() {
+        hw_wdt.feed();
+    }
 
     // Wi-Fi init (strictly WIFI_PS_NONE for <5 ms UDP latency)
     let mut rng = Rng::new(peripherals.RNG);
@@ -145,16 +173,27 @@ async fn main(spawner: Spawner) {
     spawner.spawn(i2c_sensors_task(i2c0)).ok();
     spawner.spawn(fusion_and_net_task(stack)).ok();
     spawner
-        .spawn(watchdog_task(hw_wdt, sens_3v3_en, radar_5v_en))
+        .spawn(watchdog_task(hw_wdt, wdt_dis_pin, sens_3v3_en, radar_5v_en))
         .ok();
 }
 
+/// Task 1: Wi-Fi connection supervisor (checks in to ALIVE_WIFI every <= 3 s).
 #[embassy_executor::task]
 async fn wifi_connection_task(mut ctrl: WifiController<'static>) {
     loop {
+        report_alive(ALIVE_WIFI);
         if esp_wifi::wifi::wifi_state() == WifiState::StaConnected {
-            ctrl.wait_for_event(WifiEvent::StaDisconnected).await;
-            Timer::after(Duration::from_secs(2)).await;
+            match select(
+                ctrl.wait_for_event(WifiEvent::StaDisconnected),
+                Timer::after(Duration::from_secs(3)),
+            )
+            .await
+            {
+                Either::First(_) => {
+                    Timer::after(Duration::from_secs(2)).await;
+                }
+                Either::Second(_) => continue,
+            }
         }
         if !matches!(ctrl.is_started(), Ok(true)) {
             let client_cfg = Configuration::Client(ClientConfiguration {
@@ -165,36 +204,69 @@ async fn wifi_connection_task(mut ctrl: WifiController<'static>) {
             ctrl.set_configuration(&client_cfg).unwrap();
             ctrl.start_async().await.unwrap();
         }
-        let _ = ctrl.connect_async().await;
+        let _ = select(ctrl.connect_async(), Timer::after(Duration::from_secs(3))).await;
     }
 }
 
+/// Task 2: embassy-net smoltcp driver.
 #[embassy_executor::task]
 async fn net_runner_task(mut runner: Runner<'static, WifiDevice<'static, WifiStaDevice>>) {
     runner.run().await;
 }
 
-/// Task 3: PIR rising-edge interrupt handler (sole authorized 0 -> 1 trigger).
+/// Task 3: PIR rising-edge interrupt handler (sole authorized 0 -> 1 trigger, ALIVE_PIR <= 3 s).
 #[embassy_executor::task]
 async fn pir_task(mut pir: Input<'static>) {
+    let mut high = pir.is_high();
+    PIR_STATE.store(high, Ordering::Relaxed);
     loop {
-        pir.wait_for_rising_edge().await;
-        PIR_STATE.store(true, Ordering::Relaxed);
-        LUX_IMMEDIATE.signal(());
-        PIR_TRIGGER.signal(());
-        pir.wait_for_falling_edge().await;
-        PIR_STATE.store(false, Ordering::Relaxed);
+        report_alive(ALIVE_PIR);
+        if !high {
+            match select(
+                pir.wait_for_rising_edge(),
+                Timer::after(Duration::from_secs(3)),
+            )
+            .await
+            {
+                Either::First(_) => {
+                    high = true;
+                    PIR_STATE.store(true, Ordering::Relaxed);
+                    LUX_IMMEDIATE.signal(());
+                    PIR_TRIGGER.signal(());
+                }
+                Either::Second(_) => {}
+            }
+        } else {
+            match select(
+                pir.wait_for_falling_edge(),
+                Timer::after(Duration::from_secs(3)),
+            )
+            .await
+            {
+                Either::First(_) => {
+                    high = false;
+                    PIR_STATE.store(false, Ordering::Relaxed);
+                }
+                Either::Second(_) => {}
+            }
+        }
     }
 }
 
-/// Task 4: Async HLK-LD2410C binary UART parser (256000 baud) with GPIO3 backup.
+/// Task 4: Async HLK-LD2410C binary UART parser (256000 baud, GPIO3 backup, ALIVE_RADAR <= 3 s).
 #[embassy_executor::task]
 async fn radar_task(mut uart: Uart<'static, esp_hal::Async>, radar_out: Input<'static>) {
     let mut parser = ld2410::Ld2410Parser::new();
     let mut buf = [0u8; 32];
     loop {
-        match embedded_io_async::Read::read(&mut uart, &mut buf).await {
-            Ok(n) if n > 0 => {
+        report_alive(ALIVE_RADAR);
+        match select(
+            embedded_io_async::Read::read(&mut uart, &mut buf),
+            Timer::after(Duration::from_secs(3)),
+        )
+        .await
+        {
+            Either::First(Ok(n)) if n > 0 => {
                 for &b in &buf[..n] {
                     if let Some(target) = parser.push(b) {
                         RADAR_LAST_RX_MS
@@ -208,13 +280,12 @@ async fn radar_task(mut uart: Uart<'static, esp_hal::Async>, radar_out: Input<'s
             }
             _ => {
                 RADAR_STATE.store(radar_out.is_high(), Ordering::Relaxed);
-                Timer::after(Duration::from_millis(50)).await;
             }
         }
     }
 }
 
-/// Task 5: I2C0 sensors on +3V3_SENS (VEML7700 + optional SCD41 CO2 & SGP41 VOC).
+/// Task 5: I2C0 sensors on +3V3_SENS (VEML7700 + optional SCD41/SGP41, ALIVE_I2C <= 3 s).
 /// Re-initializes automatically when watchdog_task power-cycles +3V3_SENS.
 #[embassy_executor::task]
 async fn i2c_sensors_task(mut i2c: I2c<'static, esp_hal::Blocking>) {
@@ -227,6 +298,8 @@ async fn i2c_sensors_task(mut i2c: I2c<'static, esp_hal::Blocking>) {
     let mut raw9 = [0u8; 9];
 
     loop {
+        report_alive(ALIVE_I2C);
+
         if need_init || I2C_REINIT.try_take().is_some() {
             let _ = i2c.write(veml7700::VEML7700_ADDR, &veml7700::init_cmd());
             scd41_present = i2c
@@ -287,15 +360,11 @@ async fn i2c_sensors_task(mut i2c: I2c<'static, esp_hal::Blocking>) {
             }
         }
 
-        let _ = embassy_futures::select::select(
-            Timer::after(Duration::from_secs(3)),
-            LUX_IMMEDIATE.wait(),
-        )
-        .await;
+        let _ = select(Timer::after(Duration::from_secs(3)), LUX_IMMEDIATE.wait()).await;
     }
 }
 
-/// Task 6: Sensor Fusion state machine + UDP sender (40 ms edge duplicate + 20 s heartbeat).
+/// Task 6: Sensor Fusion state machine + UDP sender (25 ms tick, ALIVE_FUSION).
 #[embassy_executor::task]
 async fn fusion_and_net_task(stack: embassy_net::Stack<'static>) {
     let mut rx_meta = [PacketMetadata::EMPTY; 2];
@@ -310,7 +379,7 @@ async fn fusion_and_net_task(stack: embassy_net::Stack<'static>) {
     let mut last_heartbeat = Instant::now();
 
     loop {
-        FUSION_HEARTBEAT.fetch_add(1, Ordering::Relaxed);
+        report_alive(ALIVE_FUSION);
 
         let edge = if PIR_TRIGGER.try_take().is_some() {
             fsm.on_pir_rising()
@@ -346,25 +415,42 @@ async fn fusion_and_net_task(stack: embassy_net::Stack<'static>) {
     }
 }
 
-/// Task 7: Two-level Hardware Watchdog (TIMG0 MWDT + switched sensor rail power-cycling).
+/// Task 7: ALIVE Supervision + Two-level Hardware Watchdog (bypassed when J2 WDT_DIS is inserted).
 #[embassy_executor::task]
 async fn watchdog_task(
     mut hw_wdt: Wdt<TIMG0>,
+    wdt_dis_pin: Input<'static>,
     mut sens_3v3_en: Output<'static>,
     mut radar_5v_en: Output<'static>,
 ) {
-    let mut last_fusion_hb = FUSION_HEARTBEAT.load(Ordering::Relaxed);
+    let mut wdt_enabled = wdt_dis_pin.is_high();
     let mut last_radar_reset_ms: u32 = 0;
 
     loop {
-        Timer::after(Duration::from_secs(2)).await;
+        Timer::after(Duration::from_secs(WDT_SUPERVISION_PERIOD_SECS)).await;
 
-        // 1. Feed silicon TIMG0 MWDT only if fusion_and_net_task is alive
-        let hb = FUSION_HEARTBEAT.load(Ordering::Relaxed);
-        if hb != last_fusion_hb {
+        // Debug jumper J2 (GPIO19): Low = jumper inserted -> disable both MCU WDT & rail resets
+        if wdt_dis_pin.is_low() {
+            if wdt_enabled {
+                hw_wdt.disable();
+                wdt_enabled = false;
+            }
+            ALIVE_BITS.store(0, Ordering::Relaxed);
+            continue;
+        } else if !wdt_enabled {
+            hw_wdt.enable();
             hw_wdt.feed();
-            last_fusion_hb = hb;
+            wdt_enabled = true;
+            ALIVE_BITS.store(0, Ordering::Relaxed);
+            continue;
         }
+
+        // 1. All-Task ALIVE Supervision: feed TIMG0 MWDT ONLY if ALL 5 tasks checked in!
+        let seen = ALIVE_BITS.swap(0, Ordering::AcqRel);
+        if (seen & REQUIRED_ALIVE_MASK) == REQUIRED_ALIVE_MASK {
+            hw_wdt.feed();
+        }
+        // If any task bit is missing, hw_wdt.feed() is intentionally skipped -> silicon reset at 15 s!
 
         // 2. Hard power-cycle +3V3_SENS (U9 active discharge) if I2C bus stalls
         if I2C_FAIL_STREAK.load(Ordering::Relaxed) >= I2C_FAIL_RESET_THRESHOLD {

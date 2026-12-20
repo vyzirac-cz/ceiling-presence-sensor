@@ -85,6 +85,7 @@ def pin_world(cx: float, cy: float, sym_rot: int, lx: float, ly: float) -> tuple
 
 # Required symbols
 SYMBOLS_SPEC = [
+    ("Connector_Generic", "Conn_01x02"),
     ("Connector_Generic", "Conn_01x04"),
     ("Connector_Generic", "Conn_01x06"),
     ("Device", "Polyfuse"),
@@ -595,6 +596,7 @@ stub_label(u3["23"], -15.24, "BOOT")        # GPIO9
 # Right-side signals on U3
 stub_label(u3["17"], 15.24, "USB_D-")       # GPIO12
 stub_label(u3["18"], 15.24, "USB_D+")       # GPIO13
+stub_label(u3["25"], 15.24, "WDT_DIS")      # GPIO19 -> J2 WDT disable jumper (Low = disable WDT)
 stub_label(u3["26"], 15.24, "SENS_3V3_EN")  # GPIO20 -> U9 EN (+3V3_SENS)
 stub_label(u3["27"], 15.24, "RADAR_5V_EN")  # GPIO21 -> Q2 gate (+5V_RADAR)
 
@@ -611,7 +613,7 @@ sb.wire_ortho(r7_r, d3_top, horiz_first=True)
 sb.add_pwr("GND", d3_bot[0], d3_bot[1])
 
 # Explicit no_connect on all unused GPIOs & NC pins of ESP32-C6-MINI-1
-for unused in ["4", "7", "9", "10", "19", "20", "21", "22", "25", "28", "29", "30", "31", "32", "33", "34", "35"]:
+for unused in ["4", "7", "9", "10", "19", "20", "21", "22", "28", "29", "30", "31", "32", "33", "34", "35"]:
     sb.no_connect(u3[unused])
 
 # I2C Pull-ups (4.7k to SWITCHED +3V3_SENS -> ZERO parasitic back-powering when sensors off!)
@@ -649,6 +651,20 @@ sb.wire(sw1_l, (sw1_l[0] - 5.08, sw1_l[1]))
 sb.label("BOOT", (sw1_l[0] - 5.08, sw1_l[1]))
 sb.wire(sw1_r, (sw1_r[0] + 5.08, sw1_r[1]))
 sb.add_pwr("GND", sw1_r[0] + 5.08, sw1_r[1])
+
+# Debug Watchdog Disable Jumper (J2: insert shunt = WDT_DIS Low -> disable WDT for debug)
+j2 = sb.add_comp("Connector_Generic:Conn_01x02", "J2", "WDT_DIS", 287.02, 127.00, rot=0,
+                 footprint="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left",
+                 lcsc="C2685143", mpn="PM254-1-02-S-8.5")
+sb.wire(j2["1"], (j2["1"][0] - 12.70, j2["1"][1]))
+sb.label("WDT_DIS", (j2["1"][0] - 12.70, j2["1"][1]))
+r13 = sb.add_comp("Device:R", "R13", "10k", j2["1"][0] - 5.08, j2["1"][1] - 7.62, rot=0,
+                  footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C25804", mpn="0603WAF1002T5E")
+sb.add_pwr("+3V3", r13["1"][0], r13["1"][1])
+sb.wire(r13["2"], (j2["1"][0] - 5.08, j2["1"][1]))
+sb.junction((j2["1"][0] - 5.08, j2["1"][1]))
+sb.wire(j2["2"], (j2["2"][0] - 7.62, j2["2"][1]))
+sb.add_pwr("GND", j2["2"][0] - 7.62, j2["2"][1])
 
 # ==============================================================================
 # BLOCK 6: SENSORS (PIR EKMC1603111, RADAR HLK-LD2410C, LUX VEML7700-TT)

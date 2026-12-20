@@ -12,7 +12,7 @@
 | **PCB 3D Renders** | [Top (Room-Facing)](#pcb-top--bottom-ø-500-mm-4-layer) · [Bottom (Ceiling-Facing)](#pcb-top--bottom-ø-500-mm-4-layer) |
 | **JLCPCB Order Pack** | [Gerbers + Drill ZIP](hardware/jlcpcb/loxone-presence-sensor-gerbers.zip) · [BOM CSV](hardware/jlcpcb/bom_jlcpcb.csv) · [CPL CSV](hardware/jlcpcb/cpl_jlcpcb.csv) |
 | **3D CAD (FreeCAD Enclosure)** | [loxone-presence-sensor.step](hardware/step/loxone-presence-sensor.step) |
-| **EMC & PI Audit** | [EMC & Power-Integrity Audit Summary](#emc--power-integrity-audit-summary) (`0` `In1.Cu` cuts, `47` GND vias, `0` electrical DRC errors) |
+| **EMC & PI Audit** | [EMC & Power-Integrity Audit Summary](#emc--power-integrity-audit-summary) (`0` `In1.Cu` cuts, `48` GND vias, `0` electrical DRC errors) |
 | **ERC / DRC Reports** | [ERC Report (0 errors)](hardware/erc_report.rpt) · [DRC Report (0 electrical errors)](hardware/drc_report.rpt) |
 | **Rust `no_std` Firmware** | [main.rs](firmware/src/main.rs) · [fusion.rs](firmware/src/fusion.rs) · [ld2410.rs](firmware/src/ld2410.rs) · [veml7700.rs](firmware/src/veml7700.rs) · [air_quality.rs](firmware/src/air_quality.rs) · [loxone_udp.rs](firmware/src/loxone_udp.rs) |
 
@@ -41,7 +41,8 @@
 
 ### 2. MCU (`ESP32-C6-MINI-1`) & Debug
 - Native USB-Serial/JTAG on `J3` (`JST-SH 6-pin`: `3V3`, `GND`, `USB_D-`, `USB_D+`, `RESET`, `BOOT`) + tactile `SW1` (`BOOT`).
-- Strapping pins (`GPIO4/5/8/9/15`) kept clean; `R4/C13` (`10 kΩ / 1 µF`) RC reset on `EN`; `R5/R6` (`4.7 kΩ`) I2C pull-ups; `D3` diagnostic LED on `GPIO18`.
+- **Hardware WDT Disable Jumper `J2` (`WDT_DIS` on `GPIO19`, `10 kΩ` pull-up `R13`):** insert 2.54 mm shunt (`Low`) to disable MCU hardware WDT and rail power-cycling during debugging; remove shunt (`High`) for production ALIVE Supervision.
+- Strapping pins (`GPIO4/5/8/9/15`) kept clean; `R4/C13` (`10 kΩ / 1 µF`) RC reset on `EN`; `R5/R6` (`4.7 kΩ`) I2C pull-ups on `+3V3_SENS`; `D3` diagnostic LED on `GPIO18`.
 
 ![MCU and Debug Schematic](hardware/renders/review_02_mcu_debug.png)
 
@@ -72,6 +73,7 @@
 | `USB_D-` / `USB_D+` | `GPIO12` / `GPIO13` | `J3` pins 3 & 4 | Native USB-Serial/JTAG flashing |
 | `BOOT` / `RESET` | `GPIO9` / `EN` | `J3` pins 6 & 5, `SW1` | `10 kΩ` + `1 µF` RC reset |
 | `STATUS_LED` | `GPIO18` | `R7` (`1 kΩ`) → `D3` | Off during normal run |
+| `WDT_DIS` | `GPIO19` | `J2` (2-pin SMD jumper to `GND`) + `R13` (`10 kΩ` PU) | Jumper inserted (`Low`) = WDT disabled for debug |
 | `SENS_3V3_EN` | `GPIO20` | `U9` (`EN`) + `R8` (`100 kΩ` PD) | Switches `+3V3_SENS` (`U4/U6/U7/U8` + I2C pull-ups) |
 | `RADAR_5V_EN` | `GPIO21` | `Q2` (`G`) → `Q1` (`AO3401A`) | Switches `+5V_RADAR` (`U5`, `R11` `10 kΩ` bleed) |
 | `J1` (24V Bus Header) | Pin 1–4 | `1: +24V (OR)`, `2: GND (OR-BI)`, `3: Data+ (ZE, NC)`, `4: Data- (ZE-BI, NC)` | Mates with 2×4 pass-through clamp |
@@ -85,7 +87,7 @@ Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` P
 | Check | Result | Measured Value |
 | :--- | :---: | :--- |
 | **In1.Cu GND Reference Plane** | PASS | `0` signal traces cutting `In1.Cu` (`In1.Cu` locked as power-only in Specctra DSN) |
-| **GND Stitching & Faraday Perimeter** | PASS | `47` total GND vias including 12 perimeter stitching vias (`r = 23.2 mm`) |
+| **GND Stitching & Faraday Perimeter** | PASS | `48` total GND vias including 12 perimeter stitching vias (`r = 23.2 mm`) |
 | **Buck Hot Loops (`LMR36510ADDA`)** | PASS | `SW` = `5.37 mm` (`1.0 mm` wide, `0` vias), `BOOT` = `1.72 mm` (`0` vias), `FB` = `10.84 mm` (`0` vias) |
 | **ESP32-C6 4-Layer RF Keepout** | PASS | `100%` clean (`0` tracks, `0` vias, `0` pads, `0` copper pour under antenna) |
 | **PIR Thermal Slot Edge Clearance** | PASS | `0` `copper_edge_clearance` violations (all switched-rail parts `y ≥ 107.5 mm`) |
@@ -97,7 +99,7 @@ Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` P
 
 ---
 
-## Complete Bill of Materials (BOM — 51 SMD + 3 Manual THT)
+## Complete Bill of Materials (BOM — 53 SMD + 3 Manual THT)
 
 | Designator | Value / Part | Package | MPN | LCSC | Qty | Assembly |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -115,6 +117,7 @@ Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` P
 | `FB1` | `600 Ω @ 100 MHz` | 0805 | `PZ2012U601-2R0TF` | `C1017` | 1 | JLCPCB PCBA |
 | `L1` | `22 µH` (2.3A) | 6.3×6.3 mm | `SWPA6045S220MT` | `C169395` | 1 | JLCPCB PCBA |
 | `J3` | `JST-SH 6-pin` | 1.0 mm SMD | `SM06B-SRSS-TB(LF)(SN)` | `C160405` | 1 | JLCPCB PCBA |
+| `J2` | `WDT_DIS` 2-pin Jumper | 2.54 mm SMD | `PM254-1-02-S-8.5` | `C2685143` | 1 | JLCPCB PCBA |
 | `SW1` | `BOOT_BTN` | SMD Tactile | `TS-1187A-B-A-B` | `C318884` | 1 | JLCPCB PCBA |
 | `D3` | Green LED | 0603 | `19-217/GHC-YR1S2/3T` | `C72043` | 1 | JLCPCB PCBA |
 | `C1,C2` | `4.7 µF / 50 V` X7R | 1206 | `CL31B475KBHNNNE` | `C29823` | 2 | JLCPCB PCBA |
@@ -124,7 +127,7 @@ Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` P
 | `C3,C5,C10,C12,C14,C16–C19,C22` | `100 nF / 50 V` X7R | 0603 | `CL10B104KB8NNNC` | `C14663` | 10 | JLCPCB PCBA |
 | `R1,R2,R8–R10` | `100 kΩ` 1% | 0603 | `0603WAF1003T5E` | `C25803` | 5 | JLCPCB PCBA |
 | `R3` | `24.9 kΩ` 1% | 0603 | `0603WAF2492T5E` | `C22962` | 1 | JLCPCB PCBA |
-| `R4,R11` | `10 kΩ` | 0603 | `0603WAF1002T5E` | `C25804` | 2 | JLCPCB PCBA |
+| `R4,R11,R13` | `10 kΩ` | 0603 | `0603WAF1002T5E` | `C25804` | 3 | JLCPCB PCBA |
 | `R5,R6` | `4.7 kΩ` | 0603 | `0603WAF4701T5E` | `C23162` | 2 | JLCPCB PCBA |
 | `R7,R12` | `1 kΩ` | 0603 | `0603WAF1001T5E` | `C21190` | 2 | JLCPCB PCBA |
 | **`J1`** | **4-pin 2.5mm Header** | **THR** | **`PTSM 0,5/ 4-HV-2,5-THR`** | `TME 1778573` | **1** | **Manual THT** |
@@ -145,9 +148,10 @@ Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` P
 
 ## Firmware Architecture & Quick Start (Rust `no_std` + Embassy)
 
-Runs 7 cooperative async Embassy tasks on the single RISC-V core with a **2-level Hardware Watchdog**:
-1. **Silicon MCU WDT (`TIMG0 MWDT`, `15 s`):** fed by `watchdog_task` only while `fusion_and_net_task` advances its heartbeat — triggers a hard ESP32-C6 silicon reset on any hang/deadlock.
-2. **Sensor-Rail Power-Cycle Watchdog (`watchdog_task`):**
+Runs 7 cooperative async Embassy tasks on the single RISC-V core with **All-Task ALIVE Supervision** and a **2-level Hardware Watchdog**:
+1. **All-Task ALIVE Supervision + Silicon MCU WDT (`TIMG0 MWDT`, `15 s`):** all 5 application tasks (`wifi`, `pir`, `radar`, `i2c`, `fusion`) set their bit in `ALIVE_BITS` (`0x1F`) every `≤ 3 s`. Every `5 s`, `watchdog_task` feeds `TIMG0 MWDT` **only if all 5 bits are set** — if any task stalls, the silicon WDT performs a hard ESP32-C6 reset.
+2. **Debug WDT Disable Jumper (`J2` on `GPIO19`):** inserting the 2.54 mm shunt pulls `WDT_DIS` `Low`, disabling both `TIMG0 MWDT` and automatic sensor rail power-cycling so you can flash/debug without resets.
+3. **Sensor-Rail Power-Cycle Watchdog (`watchdog_task`):**
    - Pulls `GPIO20` (`SENS_3V3_EN`) `Low` for `250 ms` (`U9` active discharge) after `3` consecutive I2C errors, then re-initializes `VEML7700` + optional `SCD41`/`SGP41`.
    - Pulls `GPIO21` (`RADAR_5V_EN`) `Low` for `300 ms` (`R11` `10 kΩ` bleed) if `HLK-LD2410C` UART1 goes silent for `> 10 s`.
 
