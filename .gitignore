@@ -1,0 +1,18 @@
+# KiCad temporary & backup files
+*-backups/
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.kicad_prl
+*.lck
+fp-info-cache
+*.dsn
+*.ses
+
+# Rust build artifacts
+firmware/target/
+**/*.rs.bk
+
+# OS / editor
+.DS_Store
+__pycache__/
+*.pyc

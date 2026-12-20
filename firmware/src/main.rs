@@ -1,0 +1,238 @@
+//! DIY Loxone Ceiling Presence Sensor — ESP32-C6 (Rust no_std, esp-hal + embassy).
+//!
+//! Hardware pinout (matches hardware/loxone-presence-sensor.kicad_sch):
+//! - GPIO0  : I2C_SDA (VEML7700, 4.7k pull-up)
+//! - GPIO1  : I2C_SCL (VEML7700, 4.7k pull-up)
+//! - GPIO2  : PIR_OUT (Panasonic EKMC1603111, rising-edge interrupt)
+//! - GPIO3  : RADAR_OUT (HLK-LD2410C binary backup output)
+//! - GPIO6  : UART1_TX -> HLK-LD2410C RXD (256000 baud)
+//! - GPIO7  : UART1_RX <- HLK-LD2410C TXD (256000 baud)
+//! - GPIO18 : STATUS_LED (diagnostic, off during normal run)
+
+#![no_std]
+#![no_main]
+
+mod fusion;
+mod ld2410;
+mod loxone_udp;
+mod veml7700;
+
+use core::net::Ipv4Addr;
+use core::sync::atomic::{AtomicBool, AtomicU32, Ordering};
+
+use embassy_executor::Spawner;
+use embassy_net::udp::{PacketMetadata, UdpSocket};
+use embassy_net::{IpEndpoint, Runner, StackResources};
+use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
+use embassy_sync::signal::Signal;
+use embassy_time::{Duration, Instant, Timer};
+use esp_backtrace as _;
+use esp_hal::clock::CpuClock;
+use esp_hal::gpio::{Input, Level, Output, Pull};
+use esp_hal::i2c::master::{Config as I2cConfig, I2c};
+use esp_hal::rng::Rng;
+use esp_hal::timer::timg::TimerGroup;
+use esp_hal::uart::{Config as UartConfig, Uart};
+use esp_wifi::wifi::{
+    ClientConfiguration, Configuration, PowerSaveMode, WifiController, WifiDevice, WifiEvent,
+    WifiStaDevice, WifiState,
+};
+use static_cell::StaticCell;
+
+const WIFI_SSID: &str = env!("WIFI_SSID");
+const WIFI_PASSWORD: &str = env!("WIFI_PASSWORD");
+const ROOM_ID: &str = env!("ROOM_ID");
+const LOXONE_PORT: u16 = 7000;
+const LOXONE_IP: Ipv4Addr = Ipv4Addr::new(192, 168, 1, 10);
+
+static PIR_TRIGGER: Signal<CriticalSectionRawMutex, ()> = Signal::new();
+static LUX_IMMEDIATE: Signal<CriticalSectionRawMutex, ()> = Signal::new();
+static PIR_STATE: AtomicBool = AtomicBool::new(false);
+static RADAR_STATE: AtomicBool = AtomicBool::new(false);
+static LUX_VALUE: AtomicU32 = AtomicU32::new(0);
+
+#[esp_hal_embassy::main]
+async fn main(spawner: Spawner) {
+    esp_println::logger::init_logger_from_env();
+    let config = esp_hal::Config::default().with_cpu_clock(CpuClock::max());
+    let peripherals = esp_hal::init(config);
+    esp_alloc::heap_allocator!(size: 72 * 1024);
+
+    let timg0 = TimerGroup::new(peripherals.TIMG0);
+    let timg1 = TimerGroup::new(peripherals.TIMG1);
+    esp_hal_embassy::init(timg0.timer0);
+
+    let mut status_led = Output::new(peripherals.GPIO18, Level::Low);
+    status_led.set_low(); // Diagnostic LED off during normal operation
+
+    // Wi-Fi init (strictly WIFI_PS_NONE for <5 ms UDP latency)
+    let mut rng = Rng::new(peripherals.RNG);
+    let wifi_init = esp_wifi::init(timg1.timer0, rng, peripherals.RADIO_CLK).unwrap();
+    let (wifi_iface, mut wifi_ctrl) =
+        esp_wifi::wifi::new_with_mode(&wifi_init, peripherals.WIFI, WifiStaDevice).unwrap();
+    let _ = wifi_ctrl.set_power_saving(PowerSaveMode::None);
+
+    let net_config = embassy_net::Config::dhcpv4(Default::default());
+    let seed = (rng.random() as u64) << 32 | (rng.random() as u64);
+    static RESOURCES: StaticCell<StackResources<3>> = StaticCell::new();
+    let (stack, runner) = embassy_net::new(
+        wifi_iface,
+        net_config,
+        RESOURCES.init(StackResources::new()),
+        seed,
+    );
+
+    // Peripherals matching KiCad schematic pinout
+    let pir_pin = Input::new(peripherals.GPIO2, Pull::Down);
+    let radar_out_pin = Input::new(peripherals.GPIO3, Pull::Down);
+    let uart1 = Uart::new(
+        peripherals.UART1,
+        UartConfig::default().with_baudrate(256_000),
+    )
+    .unwrap()
+    .with_tx(peripherals.GPIO6)
+    .with_rx(peripherals.GPIO7)
+    .into_async();
+    let i2c0 = I2c::new(peripherals.I2C0, I2cConfig::default())
+        .unwrap()
+        .with_sda(peripherals.GPIO0)
+        .with_scl(peripherals.GPIO1);
+
+    spawner.spawn(wifi_connection_task(wifi_ctrl)).ok();
+    spawner.spawn(net_runner_task(runner)).ok();
+    spawner.spawn(pir_task(pir_pin)).ok();
+    spawner.spawn(radar_task(uart1, radar_out_pin)).ok();
+    spawner.spawn(lux_task(i2c0)).ok();
+    spawner.spawn(fusion_and_net_task(stack)).ok();
+}
+
+#[embassy_executor::task]
+async fn wifi_connection_task(mut ctrl: WifiController<'static>) {
+    loop {
+        if esp_wifi::wifi::wifi_state() == WifiState::StaConnected {
+            ctrl.wait_for_event(WifiEvent::StaDisconnected).await;
+            Timer::after(Duration::from_secs(2)).await;
+        }
+        if !matches!(ctrl.is_started(), Ok(true)) {
+            let client_cfg = Configuration::Client(ClientConfiguration {
+                ssid: WIFI_SSID.try_into().unwrap(),
+                password: WIFI_PASSWORD.try_into().unwrap(),
+                ..Default::default()
+            });
+            ctrl.set_configuration(&client_cfg).unwrap();
+            ctrl.start_async().await.unwrap();
+        }
+        let _ = ctrl.connect_async().await;
+    }
+}
+
+#[embassy_executor::task]
+async fn net_runner_task(mut runner: Runner<'static, WifiDevice<'static, WifiStaDevice>>) {
+    runner.run().await;
+}
+
+/// Task 1: PIR rising-edge interrupt handler (sole authorized 0 -> 1 trigger).
+#[embassy_executor::task]
+async fn pir_task(mut pir: Input<'static>) {
+    loop {
+        pir.wait_for_rising_edge().await;
+        PIR_STATE.store(true, Ordering::Relaxed);
+        LUX_IMMEDIATE.signal(());
+        PIR_TRIGGER.signal(());
+        pir.wait_for_falling_edge().await;
+        PIR_STATE.store(false, Ordering::Relaxed);
+    }
+}
+
+/// Task 2: Async HLK-LD2410C binary UART parser (256000 baud) with GPIO3 backup.
+#[embassy_executor::task]
+async fn radar_task(mut uart: Uart<'static, esp_hal::Async>, radar_out: Input<'static>) {
+    let mut parser = ld2410::Ld2410Parser::new();
+    let mut buf = [0u8; 32];
+    loop {
+        match embedded_io_async::Read::read(&mut uart, &mut buf).await {
+            Ok(n) if n > 0 => {
+                for &b in &buf[..n] {
+                    if let Some(target) = parser.push(b) {
+                        RADAR_STATE.store(
+                            target.is_present() || radar_out.is_high(),
+                            Ordering::Relaxed,
+                        );
+                    }
+                }
+            }
+            _ => {
+                RADAR_STATE.store(radar_out.is_high(), Ordering::Relaxed);
+                Timer::after(Duration::from_millis(50)).await;
+            }
+        }
+    }
+}
+
+/// Task 3: VEML7700 I2C lux reader (periodic 3 s + immediate on PIR trigger).
+#[embassy_executor::task]
+async fn lux_task(mut i2c: I2c<'static, esp_hal::Blocking>) {
+    let _ = i2c.write(veml7700::VEML7700_ADDR, &veml7700::init_cmd());
+    Timer::after(Duration::from_millis(120)).await;
+    let mut raw = [0u8; 2];
+    loop {
+        if i2c
+            .write_read(veml7700::VEML7700_ADDR, &[veml7700::data_reg()], &mut raw)
+            .is_ok()
+        {
+            LUX_VALUE.store(veml7700::raw_to_lux(raw), Ordering::Relaxed);
+        }
+        let _ = embassy_futures::select::select(
+            Timer::after(Duration::from_secs(3)),
+            LUX_IMMEDIATE.wait(),
+        )
+        .await;
+    }
+}
+
+/// Task 4: Sensor Fusion state machine + Loxone UDP sender (40 ms edge duplicate + 20 s heartbeat).
+#[embassy_executor::task]
+async fn fusion_and_net_task(stack: embassy_net::Stack<'static>) {
+    let mut rx_meta = [PacketMetadata::EMPTY; 2];
+    let mut rx_buf = [0u8; 128];
+    let mut tx_meta = [PacketMetadata::EMPTY; 4];
+    let mut tx_buf = [0u8; 256];
+    let mut socket = UdpSocket::new(stack, &mut rx_meta, &mut rx_buf, &mut tx_meta, &mut tx_buf);
+    let _ = socket.bind(0);
+    let endpoint = IpEndpoint::new(LOXONE_IP.into(), LOXONE_PORT);
+
+    let mut fsm = fusion::PresenceFusion::new(fusion::DEFAULT_HOLDOVER);
+    let mut last_heartbeat = Instant::now();
+
+    loop {
+        let edge = if PIR_TRIGGER.try_take().is_some() {
+            fsm.on_pir_rising()
+        } else {
+            fsm.update_inputs(
+                PIR_STATE.load(Ordering::Relaxed),
+                RADAR_STATE.load(Ordering::Relaxed),
+                Instant::now(),
+            )
+        };
+
+        let now = Instant::now();
+        let heartbeat_due =
+            now.saturating_duration_since(last_heartbeat) >= loxone_udp::HEARTBEAT_INTERVAL;
+
+        if edge || heartbeat_due {
+            let msg = loxone_udp::format_loxone_datagram(
+                ROOM_ID,
+                fsm.is_occupied(),
+                LUX_VALUE.load(Ordering::Relaxed),
+            );
+            let _ = socket.send_to(msg.as_bytes(), endpoint).await;
+            if edge {
+                Timer::after(loxone_udp::EDGE_DUPLICATE_DELAY).await;
+                let _ = socket.send_to(msg.as_bytes(), endpoint).await;
+            }
+            last_heartbeat = Instant::now();
+        }
+
+        Timer::after(Duration::from_millis(25)).await;
+    }
+}
