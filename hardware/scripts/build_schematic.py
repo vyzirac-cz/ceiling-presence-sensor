@@ -105,7 +105,8 @@ SYMBOLS_SPEC = [
     ("RF_Module", "ESP32-C6-MINI-1"),
     ("loxone_presence", "EKMC1603111"),
     ("loxone_presence", "HLK-LD2410C"),
-    ("loxone_presence", "VEML7700-TT"),
+    ("loxone_presence", "VEML6030"),
+    ("Power_Protection", "USBLC6-2SC6"),
     ("Sensor_Gas", "SCD41-D-R2"),
     ("loxone_presence", "SGP41-D-R4"),
     ("Mechanical", "MountingHole"),
@@ -170,7 +171,7 @@ class SchBuilder:
             ref_pos = (x, y - 27.94)
             val_pos = (x, y - 25.40)
             just = ""
-        elif lib_id in ("loxone_presence:EKMC1603111", "loxone_presence:VEML7700-TT"):
+        elif lib_id in ("loxone_presence:EKMC1603111", "loxone_presence:VEML6030"):
             ref_pos = (x + 6.35, y - 3.81)
             val_pos = (x + 6.35, y + 3.81)
             just = " (justify left)"
@@ -419,11 +420,17 @@ d5 = sb.add_comp("Diode:SS34", "D5", "SS34", 241.30, v5_y, rot=180,
                  footprint="Diode_SMD:D_SMA", lcsc="C8678", mpn="SS34")
 d5_l, d5_r = lr_pins(d5)
 sb.wire((233.68, v5_y), d5_l)
-sb.wire(d5_r, (251.46, v5_y))
-sb.add_pwr("+5V", 251.46, v5_y)
+sb.wire(d5_r, (254.00, v5_y))
+sb.add_pwr("+5V", 254.00, v5_y)
 sb.junction((248.92, v5_y))
 sb.wire((248.92, v5_y), (248.92, v5_y - 5.08))
 sb.add_pwr("PWR_FLAG", 248.92, v5_y - 5.08)
+# Post-OR-ing +5V bulk reservoir C25 (22uF 16V 0805) prevents +5V charge-sharing droop when Q1 (+5V_RADAR) switches ON
+c25 = sb.add_comp("Device:C", "C25", "22uF_16V", 251.46, v5_y + 10.16, rot=0,
+                  footprint="Capacitor_SMD:C_0805_2012Metric", lcsc="C45783", mpn="CL21A226MAQNNNE")
+sb.junction((c25["1"][0], v5_y))
+sb.wire((c25["1"][0], v5_y), c25["1"])
+sb.add_pwr("GND", c25["2"][0], c25["2"][1])
 
 # Output caps C6, C7 (22uF 16V 0805) on +5V_BUCK before D5
 c6 = sb.add_comp("Device:C", "C6", "22uF_16V", 215.90, v5_y + 10.16, rot=0,
@@ -606,6 +613,12 @@ stub_label(u3["25"], 15.24, "WDT_WDI")      # GPIO19 -> U10 TPS3823-33DBVR WDI (
 stub_label(u3["26"], 15.24, "SENS_3V3_EN")  # GPIO20 -> U9 EN (+3V3_SENS)
 stub_label(u3["27"], 15.24, "RADAR_5V_EN")  # GPIO21 -> Q2 gate (+5V_RADAR)
 
+# GPIO8 (pin 22) 10k pull-up to +3V3: required by ESP32-C6 Hardware Design Guidelines so GPIO9=LOW (SW1) reliably enters Download Boot
+r16 = sb.add_comp("Device:R", "R16", "10k", 198.12, u3["22"][1] - 6.35, rot=0,
+                  footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C25804", mpn="0603WAF1002T5E")
+sb.add_pwr("+3V3", r16["1"][0], r16["1"][1])
+sb.wire_ortho(u3["22"], r16["2"], horiz_first=True)
+
 # Status LED on IO18 (pin 24)
 r7 = sb.add_comp("Device:R", "R7", "1k", 180.34, u3["24"][1], rot=90,
                  footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C21190", mpn="0603WAF1001T5E")
@@ -619,7 +632,7 @@ sb.wire_ortho(r7_r, d3_top, horiz_first=True)
 sb.add_pwr("GND", d3_bot[0], d3_bot[1])
 
 # Explicit no_connect on all unused GPIOs & NC pins of ESP32-C6-MINI-1
-for unused in ["4", "7", "9", "10", "19", "20", "21", "22", "28", "29", "30", "31", "32", "33", "34", "35"]:
+for unused in ["4", "7", "9", "10", "19", "20", "21", "28", "29", "30", "31", "32", "33", "34", "35"]:
     sb.no_connect(u3[unused])
 
 # I2C Pull-ups (4.7k to SWITCHED +3V3_SENS -> ZERO parasitic back-powering when sensors off!)
@@ -636,47 +649,61 @@ sb.label("I2C_SDA", (r5["2"][0], r5["2"][1] + 2.54))
 sb.wire(r6["2"], (r6["2"][0], r6["2"][1] + 2.54))
 sb.label("I2C_SCL", (r6["2"][0], r6["2"][1] + 2.54))
 
-# USB-C Power + Native USB-Serial/JTAG Debug (J3 TYPE-C-31-M-12 + D4 SS34 OR-ing + R14/R15 5.1k CC) + BOOT button (SW1)
-sb.text("5. USB-C BENCH POWER & NATIVE USB-JTAG DEBUG", 223.52, 81.28)
-j3 = sb.add_comp("Connector:USB_C_Receptacle_USB2.0_16P", "J3", "USB_C_DEBUG", 238.76, 109.22, rot=0,
+# USB-C Power + Native USB-Serial/JTAG Debug (J3 + U11 USBLC6-2SC6 ESD + D4 SS34 OR-ing + R14/R15 5.1k CC) + BOOT button (SW1)
+sb.text("5. USB-C BENCH POWER, ESD TVS & NATIVE USB-JTAG DEBUG", 223.52, 81.28)
+j3 = sb.add_comp("Connector:USB_C_Receptacle_USB2.0_16P", "J3", "USB_C_DEBUG", 236.22, 109.22, rot=0,
                  footprint="Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
                  lcsc="C165948", mpn="TYPE-C-31-M-12")
-# VBUS (A4/A9/B4/B9 stacked) -> D4 (SS34) -> +5V rail (bench power without 24V, zero back-feed to PC!)
-d4 = sb.add_comp("Diode:SS34", "D4", "SS34", 266.70, j3["A4"][1], rot=180,
+# VBUS (A4/A9/B4/B9 stacked) -> C24 (100nF) + U11.5 (ESD VBUS clamp) -> D4 (SS34) -> +5V rail
+c24 = sb.add_comp("Device:C", "C24", "100nF", 254.00, j3["A4"][1] - 7.62, rot=0,
+                  footprint="Capacitor_SMD:C_0603_1608Metric", lcsc="C14663", mpn="CL10B104KB8NNNC")
+d4 = sb.add_comp("Diode:SS34", "D4", "SS34", 279.40, j3["A4"][1], rot=180,
                  footprint="Diode_SMD:D_SMA", lcsc="C8678", mpn="SS34")
 d4_l, d4_r = lr_pins(d4)
 sb.wire(j3["A4"], d4_l)
-sb.wire(d4_r, (279.40, j3["A4"][1]))
-sb.add_pwr("+5V", 279.40, j3["A4"][1])
+sb.junction((254.00, j3["A4"][1]))
+sb.wire((254.00, j3["A4"][1]), c24["2"])
+sb.add_pwr("GND", c24["1"][0], c24["1"][1])
+sb.wire(d4_r, (292.10, j3["A4"][1]))
+sb.add_pwr("+5V", 292.10, j3["A4"][1])
 # CC1 (A5) & CC2 (B5) -> 5.1k pull-downs (R14, R15) for USB-C PD 5V negotiation
-r14 = sb.add_comp("Device:R", "R14", "5.1k", 261.62, j3["A5"][1] + 5.08, rot=0,
+r14 = sb.add_comp("Device:R", "R14", "5.1k", 251.46, j3["A5"][1] + 15.24, rot=0,
                   footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C23186", mpn="0603WAF5101T5E")
 sb.wire_ortho(j3["A5"], r14["1"], horiz_first=True)
 sb.add_pwr("GND", r14["2"][0], r14["2"][1])
-r15 = sb.add_comp("Device:R", "R15", "5.1k", 271.78, j3["B5"][1] + 7.62, rot=0,
+r15 = sb.add_comp("Device:R", "R15", "5.1k", 259.08, j3["B5"][1] + 15.24, rot=0,
                   footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C23186", mpn="0603WAF5101T5E")
 sb.wire_ortho(j3["B5"], r15["1"], horiz_first=True)
 sb.add_pwr("GND", r15["2"][0], r15["2"][1])
-# USB_D- (A7 & B7 tied) and USB_D+ (A6 & B6 tied) -> ESP32-C6 GPIO12/13
-sb.wire(j3["A7"], (259.08, j3["A7"][1]))
-sb.wire(j3["B7"], (259.08, j3["B7"][1]))
-sb.wire((259.08, j3["A7"][1]), (259.08, j3["B7"][1]))
-sb.junction((259.08, j3["B7"][1]))
-sb.wire((259.08, j3["B7"][1]), (264.16, j3["B7"][1]))
-sb.label("USB_D-", (264.16, j3["B7"][1]))
-sb.wire(j3["A6"], (259.08, j3["A6"][1]))
-sb.wire(j3["B6"], (259.08, j3["B6"][1]))
-sb.wire((259.08, j3["A6"][1]), (259.08, j3["B6"][1]))
-sb.junction((259.08, j3["A6"][1]))
-sb.wire((259.08, j3["A6"][1]), (264.16, j3["A6"][1]))
-sb.label("USB_D+", (264.16, j3["A6"][1]))
+# USBLC6-2SC6 low-capacitance USB 2.0 ESD array inline on USB_D- / USB_D+ + VBUS rail clamp
+u11 = sb.add_comp("Power_Protection:USBLC6-2SC6", "U11", "USBLC6-2SC6", 269.24, j3["B7"][1], rot=0,
+                  footprint="Package_TO_SOT_SMD:SOT-23-6", lcsc="C7519", mpn="USBLC6-2SC6")
+sb.junction((u11["5"][0], j3["A4"][1]))
+sb.wire((u11["5"][0], j3["A4"][1]), u11["5"])
+sb.add_pwr("GND", u11["2"][0], u11["2"][1])
+# USB_D- (A7 & B7 tied) -> U11.1 -> U11.6 -> ESP32-C6 GPIO12
+sb.wire(j3["A7"], (256.54, j3["A7"][1]))
+sb.wire(j3["B7"], (256.54, j3["B7"][1]))
+sb.wire((256.54, j3["A7"][1]), (256.54, j3["B7"][1]))
+sb.junction((256.54, j3["B7"][1]))
+sb.wire((256.54, j3["B7"][1]), u11["1"])
+sb.wire(u11["6"], (u11["6"][0] + 7.62, u11["6"][1]))
+sb.label("USB_D-", (u11["6"][0] + 7.62, u11["6"][1]))
+# USB_D+ (A6 & B6 tied) -> U11.3 -> U11.4 -> ESP32-C6 GPIO13
+sb.wire(j3["A6"], (254.00, j3["A6"][1]))
+sb.wire(j3["B6"], (254.00, j3["B6"][1]))
+sb.wire((254.00, j3["A6"][1]), (254.00, j3["B6"][1]))
+sb.junction((254.00, j3["A6"][1]))
+sb.wire_ortho((254.00, j3["A6"][1]), u11["3"], horiz_first=False)
+sb.wire(u11["4"], (u11["4"][0] + 7.62, u11["4"][1]))
+sb.label("USB_D+", (u11["4"][0] + 7.62, u11["4"][1]))
 # SBU1/SBU2 NC, GND & SHIELD -> GND
 sb.no_connect(j3["A8"])
 sb.no_connect(j3["B8"])
 sb.add_pwr("GND", j3["A1"][0], j3["A1"][1])
 sb.add_pwr("GND", j3["SH"][0], j3["SH"][1])
 
-sw1 = sb.add_comp("Switch:SW_Push", "SW1", "BOOT_BTN", 289.56, 127.00, rot=0,
+sw1 = sb.add_comp("Switch:SW_Push", "SW1", "BOOT_BTN", 294.64, 127.00, rot=0,
                   footprint="Button_Switch_SMD:SW_SPST_CK_RS282G05A3", lcsc="C318884", mpn="TS-1187A-B-A-B")
 sw1_l, sw1_r = lr_pins(sw1)
 sb.wire(sw1_l, (sw1_l[0] - 5.08, sw1_l[1]))
@@ -753,18 +780,22 @@ for cap in (c15, c16):
     sb.junction((cap["1"][0], u5["5"][1]))
     sb.add_pwr("GND", cap["2"][0], cap["2"][1])
 
-# 6c. Ambient Light Sensor VEML7700-TT (U6, powered from switched +3V3_SENS)
-u6 = sb.add_comp("loxone_presence:VEML7700-TT", "U6", "VEML7700-TT", 236.22, 152.40, rot=0,
-                 footprint="loxone_presence:Vishay_VEML7700-TT", lcsc="C1850416", mpn="VEML7700-TT")
-sb.wire(u6["2"], (u6["2"][0], u6["2"][1] - 2.54))
-sb.label("+3V3_SENS", (u6["2"][0], u6["2"][1] - 2.54))
-sb.add_pwr("GND", u6["3"][0], u6["3"][1])
-stub_label(u6["1"], -12.70, "I2C_SCL")
-stub_label(u6["4"], -12.70, "I2C_SDA")
-c17 = sb.add_comp("Device:C", "C17", "100nF", 248.92, 152.40, rot=0,
+# 6c. Top-View Ambient Light Sensor VEML6030 (U6, 2.0x2.0mm OPLGA-6, ADDR=GND -> I2C 0x10, powered from +3V3_SENS)
+u6 = sb.add_comp("loxone_presence:VEML6030", "U6", "VEML6030", 236.22, 154.94, rot=0,
+                 footprint="loxone_presence:Vishay_VEML6030_2x2mm", lcsc="C132182", mpn="VEML6030")
+sb.wire(u6["6"], (u6["6"][0], u6["6"][1] - 2.54))
+sb.label("+3V3_SENS", (u6["6"][0], u6["6"][1] - 2.54))
+# Tie GND (pin 1) and ADDR (pin 4) to GND -> selects I2C slave address 0x10
+sb.wire(u6["1"], u6["4"])
+sb.junction(u6["1"])
+sb.add_pwr("GND", u6["1"][0], u6["1"][1])
+sb.no_connect(u6["3"])  # INT unused
+stub_label(u6["5"], -12.70, "I2C_SCL")
+stub_label(u6["2"], -12.70, "I2C_SDA")
+c17 = sb.add_comp("Device:C", "C17", "100nF", 248.92, 154.94, rot=0,
                   footprint="Capacitor_SMD:C_0603_1608Metric", lcsc="C14663", mpn="CL10B104KB8NNNC")
-sb.wire_ortho(u6["2"], c17["1"], horiz_first=True)
-sb.junction(u6["2"])
+sb.wire_ortho(u6["6"], c17["1"], horiz_first=True)
+sb.junction(u6["6"])
 sb.add_pwr("GND", c17["2"][0], c17["2"][1])
 
 # ==============================================================================
@@ -780,8 +811,8 @@ for i in range(4):
 # ==============================================================================
 sb.text("8. OPTIONAL AIR QUALITY (SCD41 CO2 + SGP41 VOC/NOx)", 309.88, 81.28)
 
-# 8a. Sensirion SCD41 (CO2 photoacoustic NDIR, I2C 0x62, powered from switched +3V3_SENS)
-u7 = sb.add_comp("Sensor_Gas:SCD41-D-R2", "U7", "SCD41-D-R2", 317.50, 104.14, rot=0,
+# 8a. Sensirion SCD41 (CO2 photoacoustic NDIR, I2C 0x62, powered from switched +3V3_SENS + 10uF/100nF local decoupling for 205mA IR pulse)
+u7 = sb.add_comp("Sensor_Gas:SCD41-D-R2", "U7", "SCD41-D-R2", 322.58, 104.14, rot=0,
                  footprint="Sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm",
                  lcsc="C3659294", mpn="SCD41-D-R2")
 sb.wire(u7["7"], (u7["7"][0], u7["7"][1] - 2.54))
@@ -789,33 +820,50 @@ sb.label("+3V3_SENS", (u7["7"][0], u7["7"][1] - 2.54))
 sb.add_pwr("GND", u7["6"][0], u7["6"][1])
 stub_label(u7["10"], 12.70, "I2C_SDA")
 stub_label(u7["9"], 12.70, "I2C_SCL")
-c18 = sb.add_comp("Device:C", "C18", "100nF", 304.80, 104.14, rot=0,
+c26 = sb.add_comp("Device:C", "C26", "10uF", 302.26, 104.14, rot=0,
+                  footprint="Capacitor_SMD:C_0805_2012Metric", lcsc="C15850", mpn="CL21A106KAYNNNE")
+c18 = sb.add_comp("Device:C", "C18", "100nF", 309.88, 104.14, rot=0,
                   footprint="Capacitor_SMD:C_0603_1608Metric", lcsc="C14663", mpn="CL10B104KB8NNNC")
-sb.wire_ortho(c18["1"], u7["7"], horiz_first=False)
+sb.wire_ortho(c26["1"], u7["7"], horiz_first=False)
+sb.junction((c18["1"][0], u7["7"][1]))
+sb.wire((c18["1"][0], u7["7"][1]), c18["1"])
 sb.junction(u7["7"])
+sb.add_pwr("GND", c26["2"][0], c26["2"][1])
 sb.add_pwr("GND", c18["2"][0], c18["2"][1])
 
-# 8b. Sensirion SGP41 (VOC + NOx index, I2C 0x59, powered from switched +3V3_SENS)
-u8 = sb.add_comp("loxone_presence:SGP41-D-R4", "U8", "SGP41-D-R4", 317.50, 144.78, rot=0,
+# 8b. Sensirion SGP41 (VOC + NOx index, I2C 0x59, VDDH=1uF + VDD=10R/100nF RC decoupling + Pin 4 tied to GND per datasheet)
+u8 = sb.add_comp("loxone_presence:SGP41-D-R4", "U8", "SGP41-D-R4", 322.58, 147.32, rot=0,
                  footprint="loxone_presence:Sensirion_SGP41_DFN-6-1EP_2.44x2.44mm_P0.8mm",
                  lcsc="C3659325", mpn="SGP41-D-R4")
-# Tie VDD (1) + VDDH (5) to switched +3V3_SENS
-sb.wire(u8["1"], u8["5"])
+# VDDH (5) direct to +3V3_SENS with C27 (1uF); VDD (1) isolated via R17 (10R) + C19 (100nF)
+sb.wire(u8["5"], (u8["5"][0], u8["5"][1] - 5.08))
+sb.label("+3V3_SENS", (u8["5"][0], u8["5"][1] - 5.08))
+r17 = sb.add_comp("Device:R", "R17", "10R", u8["1"][0] - 6.35, u8["5"][1] - 5.08, rot=90,
+                  footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C22859", mpn="0603WAF100JT5E")
+r17_l, r17_r = lr_pins(r17)
+sb.wire(r17_r, (u8["5"][0], u8["5"][1] - 5.08))
+sb.junction((u8["5"][0], u8["5"][1] - 5.08))
+sb.wire_ortho(r17_l, u8["1"], horiz_first=False)
+c19 = sb.add_comp("Device:C", "C19", "100nF", u8["1"][0] - 13.97, 147.32, rot=0,
+                  footprint="Capacitor_SMD:C_0603_1608Metric", lcsc="C14663", mpn="CL10B104KB8NNNC")
+sb.wire_ortho(c19["1"], u8["1"], horiz_first=False)
 sb.junction(u8["1"])
 sb.wire(u8["1"], (u8["1"][0], u8["1"][1] - 2.54))
-sb.label("+3V3_SENS", (u8["1"][0], u8["1"][1] - 2.54))
-# Tie VSS (2) + EP (7) to GND
-sb.wire(u8["2"], u8["7"])
-sb.junction(u8["2"])
-sb.add_pwr("GND", u8["2"][0], u8["2"][1])
-stub_label(u8["3"], -12.70, "I2C_SDA")
-stub_label(u8["6"], -12.70, "I2C_SCL")
-sb.no_connect(u8["4"])
-c19 = sb.add_comp("Device:C", "C19", "100nF", 332.74, 144.78, rot=0,
-                  footprint="Capacitor_SMD:C_0603_1608Metric", lcsc="C14663", mpn="CL10B104KB8NNNC")
-sb.wire_ortho(u8["5"], c19["1"], horiz_first=True)
-sb.junction(u8["5"])
+sb.add_pwr("PWR_FLAG", u8["1"][0], u8["1"][1] - 2.54)
 sb.add_pwr("GND", c19["2"][0], c19["2"][1])
+c27 = sb.add_comp("Device:C", "C27", "1uF", 337.82, 147.32, rot=0,
+                  footprint="Capacitor_SMD:C_0603_1608Metric", lcsc="C15849", mpn="CL10A105KB8NNNC")
+sb.wire_ortho(u8["5"], c27["1"], horiz_first=True)
+sb.junction(u8["5"])
+sb.add_pwr("GND", c27["2"][0], c27["2"][1])
+# Tie VSS (2) + EP (7) + R_GND (4) to GND
+sb.wire(u8["2"], u8["7"])
+sb.wire(u8["7"], u8["4"])
+sb.junction(u8["2"])
+sb.junction(u8["7"])
+sb.add_pwr("GND", u8["2"][0], u8["2"][1])
+stub_label(u8["3"], -10.16, "I2C_SDA")
+stub_label(u8["6"], -10.16, "I2C_SCL")
 
 # Assemble final .kicad_sch
 lib_section = "\n".join("    " + b.replace("\n", "\n    ") for b in lib_blocks.values())

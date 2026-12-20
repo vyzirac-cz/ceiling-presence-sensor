@@ -235,82 +235,87 @@ def main():
     placements = {
         # TOP (F.Cu) sensors — room-facing
         "U4":  (84.5,  93.5,   0, "F"),   # PIR EKMC1603111 (Ø11mm, THT)
-        "U5":  (101.0, 92.5,   0, "F"),   # HLK-LD2410C (22x16mm, THT pins at y=99.0, x=95.9..106.1)
-        "U6":  (98.5,  78.2,   0, "F"),   # VEML7700-TT (6.8x2.35mm, top edge for light-pipe)
+        "U5":  (101.0, 92.5,   0, "F"),   # HLK-LD2410C (22x16mm, THT pins at y=99.0, x=95.92..106.08)
+        "U6":  (98.5,  78.2,   0, "F"),   # VEML6030 Top-View 2x2mm OPLGA-6 (exact match to Ø4.5mm Lux aperture!)
         "C14": (82.5, 101.0,   0, "F"),   # 100nF PIR decoupling
         "C15": (115.5, 99.0,  90, "F"),   # 10uF Radar decoupling
         "C16": (118.0, 99.0,  90, "F"),   # 100nF Radar decoupling
-        "C17": (98.5,  81.5,   0, "F"),   # 100nF VEML7700 decoupling
+        "C17": (98.5,  81.2,   0, "F"),   # 100nF VEML6030 decoupling
         # Optional Air Quality sensors on Top (room-facing, far from PIR U4, open lower area)
         "U7":  (111.0, 108.5,  0, "F"),   # Sensirion SCD41 CO2 (10.1x10.1mm, I2C 0x62)
-        "C18": (103.5, 108.5, 90, "F"),   # 100nF SCD41 decoupling
+        "C26": (111.0, 115.6,  0, "F"),   # 10uF SCD41 local IR-pulse bulk cap (below U7, clear of U1 thermal vias!)
+        "C18": (104.2, 109.5, 90, "F"),   # 100nF SCD41 HF decoupling
         "U8":  (92.0,  109.0,  0, "F"),   # Sensirion SGP41 VOC/NOx (2.44x2.44mm, I2C 0x59)
-        "C19": (92.0,  112.5,  0, "F"),   # 100nF SGP41 decoupling
+        "C27": (95.6,  109.0, 90, "F"),   # 1uF SGP41 VDDH hotplate decoupling
+        "R17": (88.4,  109.0, 90, "F"),   # 10R SGP41 VDD RC filter resistor
+        "C19": (92.0,  112.5,  0, "F"),   # 100nF SGP41 VDD RC filter cap
 
         # BOTTOM (B.Cu) Single Loxone Touch Tree 4-pin vertical header (PTSM 0,5/ 4-HV-2,5-THR for Clamp 200358)
-        # Pass-through bridging happens inside the removable Loxone 200358 clamp!
-        # Pin 1=+24V (OR), Pin 2=GND (OR-BI), Pin 3=TREE+ (ZE, NC), Pin 4=TREE- (ZE-BI, NC)
-        "J1":  (96.25, 117.0,  0, "B"),   # Centered at x=96.25..103.75, y=117.0 — wide open room around it!
+        "J1":  (96.25, 117.0,  0, "B"),   # Centered at x=96.25..103.75, y=117.0
 
         # BOTTOM (B.Cu) ESP32-C6-MINI-1: rot=90 -> antenna points RIGHT (+X) flush with x=125 edge!
         "U3":  (113.5, 92.5,  90, "B"),
-        "C11": (104.5, 88.0,  90, "B"),
-        "C12": (106.5, 88.0,  90, "B"),
-        "R4":  (102.5, 88.0,  90, "B"),
-        "C13": (100.5, 88.0,  90, "B"),
-        "R5":  (96.5,  88.0,  90, "B"),
-        "R6":  (98.5,  88.0,  90, "B"),
-        "R7":  (87.5,  84.5,   0, "B"),
-        "D3":  (91.0,  84.5,   0, "B"),
+        "C12": (116.4, 100.2,  0, "B"),   # 100nF right at U3.3 (+3V3 at 115.9, 98.4)!
+        "C11": (105.0, 88.8,  90, "B"),   # 10uF +3V3 bulk near U3
+        "R16": (106.8, 88.8,  90, "B"),   # 10k GPIO8 strapping pull-up right next to U3.22 (108.6, 89.3)
+        "R4":  (109.2, 100.2,  0, "B"),   # 10k EN pull-up right below U3.8 (111.9, 98.4)
+        "C13": (112.8, 100.2,  0, "B"),   # 1uF EN RC delay cap right next to R4 (clear of U5 THT pins!)
+        "R5":  (104.5, 92.6,  90, "B"),   # 4.7k I2C_SDA pull-up to +3V3_SENS
+        "R6":  (106.5, 92.6,  90, "B"),   # 4.7k I2C_SCL pull-up to +3V3_SENS
+        "R7":  (86.2,  84.5,   0, "B"),   # 1k LED resistor
+        "D3":  (86.2,  86.8,   0, "B"),   # Status LED
 
-        # BOTTOM (B.Cu) USB-C Power & Native USB-JTAG (J3 + R14/R15 5.1k CC + D4/D5 SS34 OR-ing) + BOOT + HW WDT (U10)
-        "J3":  (98.2,  79.2,   0, "B"),   # TYPE-C-31-M-12 rot=0 on B.Cu: mouth flush at -Y edge (y=75.0), pads face +Y inward!
-        "R14": (96.2,  85.3,   0, "B"),   # 5.1k CC1 pull-down right below J3 pads
-        "R15": (100.8, 85.3,   0, "B"),   # 5.1k CC2 pull-down right below J3 pads
-        "D4":  (93.8,  88.0,  90, "B"),   # SS34 OR-ing diode: USB_VBUS -> +5V (clear of thermal slot & C8)
-        "D5":  (85.2,  99.6,   0, "B"),   # SS34 OR-ing diode: +5V_BUCK -> +5V (clear of thermal slot, U10, L1, C6/C7)
-        "SW1": (108.4, 80.0,   0, "B"),   # BOOT button clear of J3 right shield & H2
+        # BOTTOM (B.Cu) USB-C Power, USBLC6-2SC6 ESD, OR-ing (D4/D5) + BOOT (SW1) + HW WDT (U10)
+        "J3":  (99.0,  79.8,   0, "B"),   # TYPE-C-31-M-12: metal shell corners R=24.97mm < 25.0mm & SH clear of U5!
+        "U11": (99.0,  87.2,  90, "B"),   # USBLC6-2SC6 inline ESD protection on USB_D-/D+ & VBUS
+        "R14": (95.4,  86.4,  90, "B"),   # 5.1k CC1 pull-down
+        "R15": (102.6, 86.4,  90, "B"),   # 5.1k CC2 pull-down
+        "C24": (90.2,  85.8,   0, "B"),   # 100nF USB_VBUS decoupling (strictly above PIR thermal slot keepout y=87.07!)
+        "D4":  (93.6,  90.8,  90, "B"),   # SS34 OR-ing diode: USB_VBUS -> +5V (1.1mm clear of PIR thermal slot!)
+        "C25": (90.2,  83.2,   0, "B"),   # 22uF 0805 post-OR-ing +5V bulk reservoir (prevents radar switch-on droop)
+        "D5":  (85.2,  99.6,   0, "B"),   # SS34 OR-ing diode: +5V_BUCK -> +5V
+        "SW1": (106.4, 81.2,  90, "B"),   # BOOT button rotated 90 deg -> 6.39mm clear of H2 M2.5 screw head!
         "U10": (79.5,  101.5,  0, "B"),   # TPS3823-33DBVR HW watchdog + 2.93V supervisor (1.6s timeout)
         "C23": (79.5,  98.2,   0, "B"),   # 100nF U10 decoupling
-        "J2":  (109.2, 118.5,  0, "B"),   # 2.54mm SMD 1x2 WDT_EN jumper (clear of J1, D1 & board edge!)
-        "R13": (79.5,  105.0,  0, "B"),   # 1k series on U10 /RESET -> J2 -> RESET (below U10, clear of D5 & H3)
+        "J2":  (108.5, 118.6,  0, "B"),   # 2.54mm SMD 1x2 WDT_EN jumper (clear of D1 & J1!)
+        "R13": (79.5,  105.0,  0, "B"),   # 1k series on U10 /RESET -> J2 -> RESET
 
         # BOTTOM (B.Cu) 5V -> 3.3V MCU LDO (always-on) + Switched +3V3_SENS LDO (U9) + Switched +5V_RADAR (Q1/Q2)
-        "U2":  (97.0,  93.2,   0, "B"),
-        "C8":  (93.5,  93.8,  90, "B"),
-        "C9":  (100.5, 91.5,  90, "B"),
-        "C10": (100.5, 94.5,  90, "B"),
-        # Switched +5V_RADAR high-side switch (AO3401A + 2N7002) — well clear of PIR thermal slot (y>=107)
-        "Q1":  (84.5, 107.5,   0, "B"),
-        "Q2":  (89.0, 107.5,   0, "B"),
-        "R9":  (84.5, 110.5,   0, "B"),
-        "R10": (92.2, 107.5,  90, "B"),
-        "R11": (81.2, 107.5,  90, "B"),
-        "R12": (104.5, 95.8,   0, "B"),
-        # Switched +3V3_SENS LDO (U9 TLV75533PDBV with active discharge) in open lower-left area
+        "U2":  (98.5,  93.2,   0, "B"),
+        "C8":  (95.0,  95.4,  90, "B"),
+        "C9":  (101.6, 91.6,  90, "B"),
+        "C10": (101.6, 94.8,  90, "B"),
+        # Switched +5V_RADAR high-side switch — shifted right so H3 M2.5 screw head has > 4.3mm clearance!
+        "R11": (84.2, 106.8,  90, "B"),
+        "Q1":  (87.4, 108.3,   0, "B"),
+        "R9":  (87.4, 111.3,   0, "B"),
+        "Q2":  (91.6, 108.3,   0, "B"),
+        "R10": (91.6, 111.3,   0, "B"),
+        "R12": (104.8, 96.2,   0, "B"),
+        # Switched +3V3_SENS LDO (U9 TLV75533PDBV with active discharge)
         "U9":  (88.5, 114.2,   0, "B"),
         "C20": (84.5, 114.2,  90, "B"),
         "R8":  (84.5, 117.2,  90, "B"),
         "C21": (92.2, 113.2,  90, "B"),
         "C22": (92.2, 116.2,  90, "B"),
 
-        # BOTTOM (B.Cu) 24V -> 5V Buck (LMR36510ADDA, rot=180: SW/BOOT left -> L1, VIN/PGND right -> C3/C1/C2)
-        "L1":  (93.5, 102.6, 180, "B"),   # 22uH inductor rot=180: pad 1 (SW) faces RIGHT directly into U1.8!
-        "C6":  (88.0, 103.5,  90, "B"),   # 22uF 5V out
-        "C7":  (85.2, 103.5,  90, "B"),   # 22uF 5V out
-        "U1":  (102.5, 104.5, 180, "B"),  # LMR36510ADDA (SW/BOOT/VCC/FB left, PGND/VIN/EN right)
+        # BOTTOM (B.Cu) 24V -> 5V Buck (L1 shifted to (92.2, 103.9) -> completely clear of U5.1 THT pin at (95.92, 99.0)!)
+        "L1":  (92.2, 103.9, 180, "B"),   # 22uH 6x6mm inductor completely clear of U5.1 THT hole!
+        "C6":  (86.6, 103.2,  90, "B"),   # 22uF 5V_BUCK out
+        "C7":  (84.2, 103.2,  90, "B"),   # 22uF 5V_BUCK out
+        "U1":  (102.5, 104.5, 180, "B"),  # LMR36510ADDA
         "C5":  (98.0, 103.0,  90, "B"),   # 100nF BOOT tightly across U1.7 & U1.8
-        "C4":  (96.2, 105.5,   0, "B"),   # 1uF VCC clear of U1.6/U1.5
-        "R2":  (98.5, 108.2,   0, "B"),   # 100k FB top
-        "R3":  (95.0, 108.2,   0, "B"),   # 24.9k FB bot
+        "C4":  (96.6, 106.8,   0, "B"),   # 1uF VCC clear of L1 & U1.5
+        "R2":  (99.2, 109.2,   0, "B"),   # 100k FB top
+        "R3":  (95.6, 109.2,   0, "B"),   # 23.2k FB bot
         "C3":  (107.2, 102.8, 90, "B"),   # 100nF 50V VIN/PGND tightly across U1.1 & U1.2!
-        "R1":  (108.8, 106.8,  0, "B"),   # 100k EN clear of U1.4, C2 & VIN track
-        "C1":  (111.5, 102.5,  0, "B"),   # 4.7uF 50V VIN
-        "C2":  (111.5, 105.2,  0, "B"),   # 4.7uF 50V VIN
+        "R1":  (108.2, 107.2,  0, "B"),   # 100k EN clear of C2 & U1.4
+        "C1":  (111.6, 102.8,  0, "B"),   # 4.7uF 50V VIN
+        "C2":  (111.6, 105.6,  0, "B"),   # 4.7uF 50V VIN
         "FB1": (116.2, 104.2, 90, "B"),   # Ferrite bead
-        "D2":  (115.0, 109.5,  0, "B"),   # SMBJ28A TVS
-        "D1":  (112.0, 114.5,  0, "B"),   # SS34 Schottky
-        "F1":  (105.5, 113.5,  0, "B"),   # 250mA PTC fuse right beside J1.1 (+24V)!
+        "D2":  (112.8, 109.2,  0, "B"),   # SMBJ28A TVS shifted 2.2mm left -> 5.06mm clear of H4 M2.5 screw head!
+        "D1":  (113.8, 113.6,  0, "B"),   # SS34 Schottky clear of J2!
+        "F1":  (106.2, 113.2,  0, "B"),   # 250mA PTC fuse clear of J1 silkscreen!
 
         # 4x M2.5 Mounting Holes on R=22.0mm (3.0mm from edge, clear of all parts)
         "H1":  (CX + 22.0 * math.cos(math.radians(-115)), CY + 22.0 * math.sin(math.radians(-115)), 0, "F"),
@@ -344,7 +349,20 @@ def main():
         # Keep silkscreen clean and DRC-compliant (>= 0.8mm height, hide refs on crowded passives if needed)
         fp.Reference().SetTextSize(pt(0.8, 0.8))
         fp.Reference().SetTextThickness(int(0.15 * MM))
-        fp.Reference().SetVisible(ref in ("U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "U10", "Q1", "Q2", "J1", "J2", "J3", "SW1", "F1", "D1", "D2", "D4", "D5", "L1"))
+        fp.Reference().SetVisible(ref in ("U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "U10", "U11", "Q1", "Q2", "J1", "J2", "J3", "SW1", "F1", "D1", "D2", "D4", "D5", "L1"))
+        ref_pos_override = {
+            "J1":  (92.5, 118.5),
+            "F1":  (106.2, 111.4),
+            "D1":  (118.0, 113.6),
+            "D2":  (112.8, 106.9),
+            "J2":  (112.4, 119.5),
+            "U3":  (114.0, 85.4),
+            "Q1":  (87.4, 106.2),
+            "Q2":  (91.6, 106.2),
+            "U10": (76.8, 101.5),
+        }
+        if ref in ref_pos_override:
+            fp.Reference().SetPosition(pt(*ref_pos_override[ref]))
         fp.Value().SetVisible(False)
         for pad in fp.Pads():
             nname = pad_net_map.get((ref, pad.GetName()))
@@ -396,8 +414,8 @@ def main():
     c3_p1 = pad_all("C3", "1")[0]
     c1_p1, c2_p1 = pad_all("C1", "1")[0], pad_all("C2", "1")[0]
     r2_p2, r3_p1 = pad_all("R2", "2")[0], pad_all("R3", "1")[0]
-    # Hot SW node: 1.0mm wide direct B.Cu bridge U1.8 -> L1.1 (< 3.5 mm, 0 vias) + short tap to C5.2
-    add_track(board, net_objs["Net-(U1-SW)"], pcbnew.B_Cu, u1_sw, l1_p1, 1.0, locked=True)
+    # Hot SW node: 1.0mm wide B.Cu bridge U1.8 -> L1.1 (0 vias!) + short tap to C5.2
+    add_poly_track(board, net_objs["Net-(U1-SW)"], pcbnew.B_Cu, [u1_sw, (l1_p1[0], u1_sw[1]), l1_p1], 1.0, locked=True)
     add_poly_track(board, net_objs["Net-(U1-SW)"], pcbnew.B_Cu, [u1_sw, (c5_p2[0], u1_sw[1]), c5_p2], 0.35, locked=True)
     # BOOT cap: short B.Cu trace U1.7 -> C5.1 (< 2.5 mm, 0 vias)
     add_poly_track(board, net_objs["Net-(U1-BOOT)"], pcbnew.B_Cu, [u1_boot, (c5_p1[0], u1_boot[1]), c5_p1], 0.35, locked=True)
@@ -424,15 +442,21 @@ def main():
     add_zone(board, net_objs["+3V3"], pcbnew.In2_Cu, plane_poly, clearance_mm=0.25)
 
     # 3b. Perimeter GND via stitching ring (Faraday shield at r=23.2mm, skipping RF keepout, mounting holes & J3 USB-C)
-    for deg in (-165, -135, -75, -35, 18, 45, 70, 95, 115, 135, 175):
+    stitched_pts = []
+    for deg in (-165, -135, -75, -35, 38, 65, 95, 115, 135, 175):
         vx = CX + 23.2 * math.cos(math.radians(deg))
         vy = CY + 23.2 * math.sin(math.radians(deg))
-        if vx < 118.5:  # strictly outside RF keepout
+        if vx < 118.5:  # strictly outside RF keepout and clear of H4 (22 deg)!
             add_via(board, net_objs["GND"], vx, vy, 0.6, 0.3, locked=True)
+            # Short 0.35mm radial F.Cu + B.Cu anchor tab inward so KiCad DRC never flags via_dangling
+            ax_in = CX + 22.8 * math.cos(math.radians(deg))
+            ay_in = CY + 22.8 * math.sin(math.radians(deg))
+            add_track(board, net_objs["GND"], pcbnew.F_Cu, (vx, vy), (ax_in, ay_in), 0.35, locked=True)
+            add_track(board, net_objs["GND"], pcbnew.B_Cu, (vx, vy), (ax_in, ay_in), 0.35, locked=True)
 
-    # 4. Silkscreen markings for Loxone 200358 plug
-    add_silk_text(board, "LOXONE 200358", 100.0, 121.0, pcbnew.B_SilkS, 0.8, 0.15)
-    add_silk_text(board, "LOXONE PRESENCE v1.0", 100.0, 76.2, pcbnew.F_SilkS, 0.8, 0.15)
+    # 4. Silkscreen markings (placed cleanly clear of all refs & board edge!)
+    add_silk_text(board, "LOXONE 200358", 100.0, 121.6, pcbnew.B_SilkS, 0.8, 0.15)
+    add_silk_text(board, "PRESENCE + AQ v2.0", 115.5, 90.0, pcbnew.F_SilkS, 0.8, 0.15)
 
     # Fill planes & save
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())

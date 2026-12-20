@@ -1,4 +1,6 @@
-//! Minimal async/blocking I2C driver for Vishay VEML7700 ambient light sensor (address 0x10).
+//! Minimal async/blocking I2C driver for Vishay VEML6030 / VEML7700 top-view ambient light sensor
+//! (I2C address 0x10 with ADDR tied to GND; identical registers 0x00 ALS_CONF & 0x04 ALS_DATA
+//! and identical 0.2304 lux/count resolution at Gain = 1/4, IT = 100 ms).
 
 pub const VEML7700_ADDR: u8 = 0x10;
 const REG_ALS_CONF: u8 = 0x00;
