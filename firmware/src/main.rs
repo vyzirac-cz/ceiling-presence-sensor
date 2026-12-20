@@ -1,4 +1,4 @@
-//! DIY Loxone Ceiling Presence Sensor — ESP32-C6 (Rust no_std, esp-hal + embassy).
+//! DIY Ceiling Presence Sensor — ESP32-C6 (Rust no_std, esp-hal + embassy).
 //!
 //! Hardware pinout (matches hardware/loxone-presence-sensor.kicad_sch):
 //! - GPIO0  : I2C_SDA (VEML7700 0x10, SCD41 0x62, SGP41 0x59; 4.7k pull-ups on +3V3_SENS)
@@ -10,10 +10,17 @@
 //! - GPIO18 : STATUS_LED (diagnostic, off during normal run)
 //! - GPIO20 : SENS_3V3_EN -> U9 TLV75533PDBV EN (+3V3_SENS with active output discharge)
 //! - GPIO21 : RADAR_5V_EN -> Q2/Q1 high-side switch (+5V_RADAR with 10k discharge)
+//!
+//! Two-level Hardware Watchdog:
+//! 1. Silicon MCU WDT (TIMG0 MWDT, 15 s): resets ESP32-C6 if fusion_and_net_task stalls.
+//! 2. Sensor-rail HW power-cycle watchdog (watchdog_task):
+//!    - Power-cycles +3V3_SENS (GPIO20 Low 250 ms -> High) after 3 consecutive I2C errors.
+//!    - Power-cycles +5V_RADAR (GPIO21 Low 300 ms -> High) if UART1 silent > 10 s.
 
 #![no_std]
 #![no_main]
 
+mod air_quality;
 mod fusion;
 mod ld2410;
 mod loxone_udp;
@@ -32,8 +39,9 @@ use esp_backtrace as _;
 use esp_hal::clock::CpuClock;
 use esp_hal::gpio::{Input, Level, Output, Pull};
 use esp_hal::i2c::master::{Config as I2cConfig, I2c};
+use esp_hal::peripherals::TIMG0;
 use esp_hal::rng::Rng;
-use esp_hal::timer::timg::TimerGroup;
+use esp_hal::timer::timg::{MwdtStage, TimerGroup, Wdt};
 use esp_hal::uart::{Config as UartConfig, Uart};
 use esp_wifi::wifi::{
     ClientConfiguration, Configuration, PowerSaveMode, WifiController, WifiDevice, WifiEvent,
@@ -47,11 +55,24 @@ const ROOM_ID: &str = env!("ROOM_ID");
 const LOXONE_PORT: u16 = 7000;
 const LOXONE_IP: Ipv4Addr = Ipv4Addr::new(192, 168, 1, 10);
 
+const I2C_FAIL_RESET_THRESHOLD: u32 = 3;
+const RADAR_SILENCE_RESET_MS: u32 = 10_000;
+const RADAR_RESET_COOLDOWN_MS: u32 = 15_000;
+
 static PIR_TRIGGER: Signal<CriticalSectionRawMutex, ()> = Signal::new();
 static LUX_IMMEDIATE: Signal<CriticalSectionRawMutex, ()> = Signal::new();
+static I2C_REINIT: Signal<CriticalSectionRawMutex, ()> = Signal::new();
+
 static PIR_STATE: AtomicBool = AtomicBool::new(false);
 static RADAR_STATE: AtomicBool = AtomicBool::new(false);
 static LUX_VALUE: AtomicU32 = AtomicU32::new(0);
+static CO2_PPM: AtomicU32 = AtomicU32::new(0);
+static VOC_RAW: AtomicU32 = AtomicU32::new(0);
+
+// Watchdog telemetry
+static FUSION_HEARTBEAT: AtomicU32 = AtomicU32::new(0);
+static I2C_FAIL_STREAK: AtomicU32 = AtomicU32::new(0);
+static RADAR_LAST_RX_MS: AtomicU32 = AtomicU32::new(0);
 
 #[esp_hal_embassy::main]
 async fn main(spawner: Spawner) {
@@ -64,6 +85,12 @@ async fn main(spawner: Spawner) {
     let timg1 = TimerGroup::new(peripherals.TIMG1);
     esp_hal_embassy::init(timg0.timer0);
 
+    // Arm hardware MCU watchdog (TIMG0 MWDT, 15 s silicon reset if firmware hangs)
+    let mut hw_wdt = timg0.wdt;
+    hw_wdt.set_timeout(MwdtStage::Stage0, esp_hal::time::Duration::from_secs(15));
+    hw_wdt.enable();
+    hw_wdt.feed();
+
     let mut status_led = Output::new(peripherals.GPIO18, Level::Low);
     status_led.set_low(); // Diagnostic LED off during normal operation
 
@@ -74,6 +101,7 @@ async fn main(spawner: Spawner) {
     sens_3v3_en.set_high(); // Enable U9 (+3V3_SENS: PIR, VEML7700, SCD41, SGP41 + I2C pull-ups)
     radar_5v_en.set_high(); // Enable Q1/Q2 (+5V_RADAR: HLK-LD2410C)
     Timer::after(Duration::from_millis(50)).await; // Wait for rails & I2C pull-ups to stabilize
+    hw_wdt.feed();
 
     // Wi-Fi init (strictly WIFI_PS_NONE for <5 ms UDP latency)
     let mut rng = Rng::new(peripherals.RNG);
@@ -108,12 +136,17 @@ async fn main(spawner: Spawner) {
         .with_sda(peripherals.GPIO0)
         .with_scl(peripherals.GPIO1);
 
+    RADAR_LAST_RX_MS.store(Instant::now().as_millis() as u32, Ordering::Relaxed);
+
     spawner.spawn(wifi_connection_task(wifi_ctrl)).ok();
     spawner.spawn(net_runner_task(runner)).ok();
     spawner.spawn(pir_task(pir_pin)).ok();
     spawner.spawn(radar_task(uart1, radar_out_pin)).ok();
-    spawner.spawn(lux_task(i2c0)).ok();
+    spawner.spawn(i2c_sensors_task(i2c0)).ok();
     spawner.spawn(fusion_and_net_task(stack)).ok();
+    spawner
+        .spawn(watchdog_task(hw_wdt, sens_3v3_en, radar_5v_en))
+        .ok();
 }
 
 #[embassy_executor::task]
@@ -141,7 +174,7 @@ async fn net_runner_task(mut runner: Runner<'static, WifiDevice<'static, WifiSta
     runner.run().await;
 }
 
-/// Task 1: PIR rising-edge interrupt handler (sole authorized 0 -> 1 trigger).
+/// Task 3: PIR rising-edge interrupt handler (sole authorized 0 -> 1 trigger).
 #[embassy_executor::task]
 async fn pir_task(mut pir: Input<'static>) {
     loop {
@@ -154,7 +187,7 @@ async fn pir_task(mut pir: Input<'static>) {
     }
 }
 
-/// Task 2: Async HLK-LD2410C binary UART parser (256000 baud) with GPIO3 backup.
+/// Task 4: Async HLK-LD2410C binary UART parser (256000 baud) with GPIO3 backup.
 #[embassy_executor::task]
 async fn radar_task(mut uart: Uart<'static, esp_hal::Async>, radar_out: Input<'static>) {
     let mut parser = ld2410::Ld2410Parser::new();
@@ -164,6 +197,8 @@ async fn radar_task(mut uart: Uart<'static, esp_hal::Async>, radar_out: Input<'s
             Ok(n) if n > 0 => {
                 for &b in &buf[..n] {
                     if let Some(target) = parser.push(b) {
+                        RADAR_LAST_RX_MS
+                            .store(Instant::now().as_millis() as u32, Ordering::Relaxed);
                         RADAR_STATE.store(
                             target.is_present() || radar_out.is_high(),
                             Ordering::Relaxed,
@@ -179,19 +214,79 @@ async fn radar_task(mut uart: Uart<'static, esp_hal::Async>, radar_out: Input<'s
     }
 }
 
-/// Task 3: VEML7700 I2C lux reader (periodic 3 s + immediate on PIR trigger).
+/// Task 5: I2C0 sensors on +3V3_SENS (VEML7700 + optional SCD41 CO2 & SGP41 VOC).
+/// Re-initializes automatically when watchdog_task power-cycles +3V3_SENS.
 #[embassy_executor::task]
-async fn lux_task(mut i2c: I2c<'static, esp_hal::Blocking>) {
-    let _ = i2c.write(veml7700::VEML7700_ADDR, &veml7700::init_cmd());
-    Timer::after(Duration::from_millis(120)).await;
-    let mut raw = [0u8; 2];
+async fn i2c_sensors_task(mut i2c: I2c<'static, esp_hal::Blocking>) {
+    let mut scd41_present = false;
+    let mut sgp41_present = false;
+    let mut need_init = true;
+    let mut raw2 = [0u8; 2];
+    let mut raw3 = [0u8; 3];
+    let mut raw6 = [0u8; 6];
+    let mut raw9 = [0u8; 9];
+
     loop {
+        if need_init || I2C_REINIT.try_take().is_some() {
+            let _ = i2c.write(veml7700::VEML7700_ADDR, &veml7700::init_cmd());
+            scd41_present = i2c
+                .write(air_quality::SCD41_ADDR, &air_quality::SCD41_START_PERIODIC)
+                .is_ok();
+            sgp41_present = i2c
+                .write(air_quality::SGP41_ADDR, &air_quality::SGP41_MEASURE_RAW)
+                .is_ok();
+            Timer::after(Duration::from_millis(120)).await;
+            need_init = false;
+        }
+
+        // Primary lux sensor (VEML7700) — drives I2C bus health counter
         if i2c
-            .write_read(veml7700::VEML7700_ADDR, &[veml7700::data_reg()], &mut raw)
+            .write_read(veml7700::VEML7700_ADDR, &[veml7700::data_reg()], &mut raw2)
             .is_ok()
         {
-            LUX_VALUE.store(veml7700::raw_to_lux(raw), Ordering::Relaxed);
+            LUX_VALUE.store(veml7700::raw_to_lux(raw2), Ordering::Relaxed);
+            I2C_FAIL_STREAK.store(0, Ordering::Relaxed);
+        } else {
+            I2C_FAIL_STREAK.fetch_add(1, Ordering::Relaxed);
         }
+
+        // Optional SCD41 CO2 (0x62)
+        if scd41_present
+            && i2c
+                .write_read(
+                    air_quality::SCD41_ADDR,
+                    &air_quality::SCD41_DATA_READY,
+                    &mut raw3,
+                )
+                .is_ok()
+            && air_quality::scd41_is_ready(raw3)
+            && i2c
+                .write_read(
+                    air_quality::SCD41_ADDR,
+                    &air_quality::SCD41_READ_MEAS,
+                    &mut raw9,
+                )
+                .is_ok()
+        {
+            if let Some(co2) = air_quality::scd41_decode_co2(raw9) {
+                CO2_PPM.store(co2 as u32, Ordering::Relaxed);
+            }
+        }
+
+        // Optional SGP41 VOC (0x59)
+        if sgp41_present
+            && i2c
+                .write(air_quality::SGP41_ADDR, &air_quality::SGP41_MEASURE_RAW)
+                .is_ok()
+        {
+            Timer::after(Duration::from_millis(50)).await;
+            if i2c.read(air_quality::SGP41_ADDR, &mut raw6).is_ok() {
+                if let Some(voc) = air_quality::sgp41_decode_voc_raw(raw6) {
+                    VOC_RAW.store(voc as u32, Ordering::Relaxed);
+                }
+            }
+        }
+
         let _ = embassy_futures::select::select(
             Timer::after(Duration::from_secs(3)),
             LUX_IMMEDIATE.wait(),
@@ -200,7 +295,7 @@ async fn lux_task(mut i2c: I2c<'static, esp_hal::Blocking>) {
     }
 }
 
-/// Task 4: Sensor Fusion state machine + Loxone UDP sender (40 ms edge duplicate + 20 s heartbeat).
+/// Task 6: Sensor Fusion state machine + UDP sender (40 ms edge duplicate + 20 s heartbeat).
 #[embassy_executor::task]
 async fn fusion_and_net_task(stack: embassy_net::Stack<'static>) {
     let mut rx_meta = [PacketMetadata::EMPTY; 2];
@@ -215,6 +310,8 @@ async fn fusion_and_net_task(stack: embassy_net::Stack<'static>) {
     let mut last_heartbeat = Instant::now();
 
     loop {
+        FUSION_HEARTBEAT.fetch_add(1, Ordering::Relaxed);
+
         let edge = if PIR_TRIGGER.try_take().is_some() {
             fsm.on_pir_rising()
         } else {
@@ -234,6 +331,8 @@ async fn fusion_and_net_task(stack: embassy_net::Stack<'static>) {
                 ROOM_ID,
                 fsm.is_occupied(),
                 LUX_VALUE.load(Ordering::Relaxed),
+                CO2_PPM.load(Ordering::Relaxed),
+                VOC_RAW.load(Ordering::Relaxed),
             );
             let _ = socket.send_to(msg.as_bytes(), endpoint).await;
             if edge {
@@ -244,5 +343,52 @@ async fn fusion_and_net_task(stack: embassy_net::Stack<'static>) {
         }
 
         Timer::after(Duration::from_millis(25)).await;
+    }
+}
+
+/// Task 7: Two-level Hardware Watchdog (TIMG0 MWDT + switched sensor rail power-cycling).
+#[embassy_executor::task]
+async fn watchdog_task(
+    mut hw_wdt: Wdt<TIMG0>,
+    mut sens_3v3_en: Output<'static>,
+    mut radar_5v_en: Output<'static>,
+) {
+    let mut last_fusion_hb = FUSION_HEARTBEAT.load(Ordering::Relaxed);
+    let mut last_radar_reset_ms: u32 = 0;
+
+    loop {
+        Timer::after(Duration::from_secs(2)).await;
+
+        // 1. Feed silicon TIMG0 MWDT only if fusion_and_net_task is alive
+        let hb = FUSION_HEARTBEAT.load(Ordering::Relaxed);
+        if hb != last_fusion_hb {
+            hw_wdt.feed();
+            last_fusion_hb = hb;
+        }
+
+        // 2. Hard power-cycle +3V3_SENS (U9 active discharge) if I2C bus stalls
+        if I2C_FAIL_STREAK.load(Ordering::Relaxed) >= I2C_FAIL_RESET_THRESHOLD {
+            sens_3v3_en.set_low();
+            Timer::after(Duration::from_millis(250)).await;
+            sens_3v3_en.set_high();
+            Timer::after(Duration::from_millis(50)).await;
+            I2C_FAIL_STREAK.store(0, Ordering::Relaxed);
+            I2C_REINIT.signal(());
+        }
+
+        // 3. Hard power-cycle +5V_RADAR (Q1/Q2 + 10k bleed) if radar UART stops
+        let now_ms = Instant::now().as_millis() as u32;
+        let last_rx = RADAR_LAST_RX_MS.load(Ordering::Relaxed);
+        if now_ms.wrapping_sub(last_rx) > RADAR_SILENCE_RESET_MS
+            && now_ms.wrapping_sub(last_radar_reset_ms) > RADAR_RESET_COOLDOWN_MS
+        {
+            radar_5v_en.set_low();
+            Timer::after(Duration::from_millis(300)).await;
+            radar_5v_en.set_high();
+            Timer::after(Duration::from_millis(100)).await;
+            let t = Instant::now().as_millis() as u32;
+            RADAR_LAST_RX_MS.store(t, Ordering::Relaxed);
+            last_radar_reset_ms = t;
+        }
     }
 }

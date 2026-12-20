@@ -14,7 +14,7 @@
 | **3D CAD (FreeCAD Enclosure)** | [loxone-presence-sensor.step](hardware/step/loxone-presence-sensor.step) |
 | **EMC & PI Audit** | [EMC & Power-Integrity Audit Summary](#emc--power-integrity-audit-summary) (`0` `In1.Cu` cuts, `47` GND vias, `0` electrical DRC errors) |
 | **ERC / DRC Reports** | [ERC Report (0 errors)](hardware/erc_report.rpt) · [DRC Report (0 electrical errors)](hardware/drc_report.rpt) |
-| **Rust `no_std` Firmware** | [main.rs](firmware/src/main.rs) · [fusion.rs](firmware/src/fusion.rs) · [ld2410.rs](firmware/src/ld2410.rs) · [veml7700.rs](firmware/src/veml7700.rs) · [loxone_udp.rs](firmware/src/loxone_udp.rs) |
+| **Rust `no_std` Firmware** | [main.rs](firmware/src/main.rs) · [fusion.rs](firmware/src/fusion.rs) · [ld2410.rs](firmware/src/ld2410.rs) · [veml7700.rs](firmware/src/veml7700.rs) · [air_quality.rs](firmware/src/air_quality.rs) · [loxone_udp.rs](firmware/src/loxone_udp.rs) |
 
 ---
 
@@ -143,11 +143,17 @@ Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` P
 
 ---
 
-## Firmware Quick Start (Rust `no_std`)
+## Firmware Architecture & Quick Start (Rust `no_std` + Embassy)
+
+Runs 7 cooperative async Embassy tasks on the single RISC-V core with a **2-level Hardware Watchdog**:
+1. **Silicon MCU WDT (`TIMG0 MWDT`, `15 s`):** fed by `watchdog_task` only while `fusion_and_net_task` advances its heartbeat — triggers a hard ESP32-C6 silicon reset on any hang/deadlock.
+2. **Sensor-Rail Power-Cycle Watchdog (`watchdog_task`):**
+   - Pulls `GPIO20` (`SENS_3V3_EN`) `Low` for `250 ms` (`U9` active discharge) after `3` consecutive I2C errors, then re-initializes `VEML7700` + optional `SCD41`/`SGP41`.
+   - Pulls `GPIO21` (`RADAR_5V_EN`) `Low` for `300 ms` (`R11` `10 kΩ` bleed) if `HLK-LD2410C` UART1 goes silent for `> 10 s`.
 
 ```bash
 cd firmware
 WIFI_SSID="YourSSID" WIFI_PASSWORD="YourPassword" ROOM_ID="obyvak" cargo run --release
 ```
 - Target: `riscv32imac-unknown-none-elf` (`esp-hal` + `embassy`, `PowerSaveMode::None`)
-- UDP telemetry on port `7000`: `<room_id>_p=<0|1>;<room_id>_l=<lux>` (`40 ms` edge duplicate + `20 s` heartbeat)
+- UDP telemetry on port `7000`: `<room_id>_p=<0|1>;<room_id>_l=<lux>` (+ optional `;<room_id>_co2=<ppm>;<room_id>_voc=<raw>`, `40 ms` edge duplicate + `20 s` heartbeat)
