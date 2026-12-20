@@ -254,35 +254,39 @@ def main():
 
         # BOTTOM (B.Cu) ESP32-C6-MINI-1: rot=90 -> antenna points RIGHT (+X) flush with x=125 edge!
         "U3":  (113.5, 92.5,  90, "B"),
-        "C11": (104.5, 86.0,  90, "B"),
-        "C12": (106.5, 86.0,  90, "B"),
-        "R4":  (102.0, 86.0,  90, "B"),
-        "C13": (100.0, 86.0,  90, "B"),
-        "R5":  (95.5,  86.0,  90, "B"),
-        "R6":  (97.5,  86.0,  90, "B"),
-        "R7":  (89.0,  84.5,   0, "B"),
-        "D3":  (92.5,  84.5,   0, "B"),
+        "C11": (104.5, 88.0,  90, "B"),
+        "C12": (106.5, 88.0,  90, "B"),
+        "R4":  (102.5, 88.0,  90, "B"),
+        "C13": (100.5, 88.0,  90, "B"),
+        "R5":  (96.5,  88.0,  90, "B"),
+        "R6":  (98.5,  88.0,  90, "B"),
+        "R7":  (87.5,  84.5,   0, "B"),
+        "D3":  (91.0,  84.5,   0, "B"),
 
-        # BOTTOM (B.Cu) Debug JST-SH 6-pin + BOOT button + External HW Watchdog (U10 TPS3823-33DBVR + J2 WDT_EN)
-        "J3":  (98.0,  80.8,   0, "B"),
-        "SW1": (107.5, 80.8,   0, "B"),
+        # BOTTOM (B.Cu) USB-C Power & Native USB-JTAG (J3 + R14/R15 5.1k CC + D4/D5 SS34 OR-ing) + BOOT + HW WDT (U10)
+        "J3":  (98.2,  79.2,   0, "B"),   # TYPE-C-31-M-12 rot=0 on B.Cu: mouth flush at -Y edge (y=75.0), pads face +Y inward!
+        "R14": (96.2,  85.3,   0, "B"),   # 5.1k CC1 pull-down right below J3 pads
+        "R15": (100.8, 85.3,   0, "B"),   # 5.1k CC2 pull-down right below J3 pads
+        "D4":  (93.8,  88.0,  90, "B"),   # SS34 OR-ing diode: USB_VBUS -> +5V (clear of thermal slot & C8)
+        "D5":  (85.2,  99.6,   0, "B"),   # SS34 OR-ing diode: +5V_BUCK -> +5V (clear of thermal slot, U10, L1, C6/C7)
+        "SW1": (108.4, 80.0,   0, "B"),   # BOOT button clear of J3 right shield & H2
         "U10": (79.5,  101.5,  0, "B"),   # TPS3823-33DBVR HW watchdog + 2.93V supervisor (1.6s timeout)
         "C23": (79.5,  98.2,   0, "B"),   # 100nF U10 decoupling
         "J2":  (109.2, 118.5,  0, "B"),   # 2.54mm SMD 1x2 WDT_EN jumper (clear of J1, D1 & board edge!)
-        "R13": (83.0,  100.2, 90, "B"),   # 1k series on U10 /RESET -> J2 -> RESET (right next to U10)
+        "R13": (79.5,  105.0,  0, "B"),   # 1k series on U10 /RESET -> J2 -> RESET (below U10, clear of D5 & H3)
 
         # BOTTOM (B.Cu) 5V -> 3.3V MCU LDO (always-on) + Switched +3V3_SENS LDO (U9) + Switched +5V_RADAR (Q1/Q2)
-        "U2":  (97.0,  92.5,   0, "B"),
-        "C8":  (93.5,  92.5,  90, "B"),
-        "C9":  (100.5, 91.0,  90, "B"),
-        "C10": (100.5, 94.0,  90, "B"),
+        "U2":  (97.0,  93.2,   0, "B"),
+        "C8":  (93.5,  93.8,  90, "B"),
+        "C9":  (100.5, 91.5,  90, "B"),
+        "C10": (100.5, 94.5,  90, "B"),
         # Switched +5V_RADAR high-side switch (AO3401A + 2N7002) — well clear of PIR thermal slot (y>=107)
         "Q1":  (84.5, 107.5,   0, "B"),
         "Q2":  (89.0, 107.5,   0, "B"),
         "R9":  (84.5, 110.5,   0, "B"),
         "R10": (92.2, 107.5,  90, "B"),
         "R11": (81.2, 107.5,  90, "B"),
-        "R12": (101.0, 96.0,   0, "B"),
+        "R12": (104.5, 95.8,   0, "B"),
         # Switched +3V3_SENS LDO (U9 TLV75533PDBV with active discharge) in open lower-left area
         "U9":  (88.5, 114.2,   0, "B"),
         "C20": (84.5, 114.2,  90, "B"),
@@ -340,7 +344,7 @@ def main():
         # Keep silkscreen clean and DRC-compliant (>= 0.8mm height, hide refs on crowded passives if needed)
         fp.Reference().SetTextSize(pt(0.8, 0.8))
         fp.Reference().SetTextThickness(int(0.15 * MM))
-        fp.Reference().SetVisible(ref in ("U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "U10", "Q1", "Q2", "J1", "J2", "J3", "SW1", "F1", "D1", "D2", "L1"))
+        fp.Reference().SetVisible(ref in ("U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "U10", "Q1", "Q2", "J1", "J2", "J3", "SW1", "F1", "D1", "D2", "D4", "D5", "L1"))
         fp.Value().SetVisible(False)
         for pad in fp.Pads():
             nname = pad_net_map.get((ref, pad.GetName()))
@@ -365,8 +369,15 @@ def main():
         return [(p.GetPosition().x / MM, p.GetPosition().y / MM)
                 for p in fp_objs[ref].Pads() if p.GetName() == str(pin)]
 
-    # 1. Thermal isolation routing slot around PIR (U4 at 84.5, 93.5)
+    # 1. Thermal isolation routing slot around PIR (U4 at 84.5, 93.5) + 0.40mm 4-layer copper keepout margin
     add_thermal_slot_arc(board, 84.5, 93.5, r_mid=6.6, half_w=0.5, a_start_deg=-55, a_end_deg=40)
+    slot_ko_outer = [(84.5 + 7.50 * math.cos(math.radians(a)), 93.5 + 7.50 * math.sin(math.radians(a))) for a in range(-59, 45, 4)]
+    slot_ko_inner = [(84.5 + 5.70 * math.cos(math.radians(a)), 93.5 + 5.70 * math.sin(math.radians(a))) for a in range(44, -60, -4)]
+    add_zone(
+        board, None, pcbnew.F_Cu, slot_ko_outer + slot_ko_inner,
+        keepout=True,
+        keepout_layers=[pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu],
+    )
 
     # 2. Local +24V tap (0.8mm) from J1.1 (+24V) -> UP -> RIGHT -> F1.1 (clears J1.2..J1.4!)
     j1_p1 = pad_all("J1", "1")[0]
@@ -412,8 +423,8 @@ def main():
     add_zone(board, net_objs["GND"], pcbnew.In1_Cu, plane_poly, clearance_mm=0.25)
     add_zone(board, net_objs["+3V3"], pcbnew.In2_Cu, plane_poly, clearance_mm=0.25)
 
-    # 3b. Perimeter GND via stitching ring (Faraday shield at r=23.2mm, skipping RF keepout & mounting holes)
-    for deg in (-165, -135, -95, -75, -35, 18, 45, 70, 95, 115, 135, 175):
+    # 3b. Perimeter GND via stitching ring (Faraday shield at r=23.2mm, skipping RF keepout, mounting holes & J3 USB-C)
+    for deg in (-165, -135, -75, -35, 18, 45, 70, 95, 115, 135, 175):
         vx = CX + 23.2 * math.cos(math.radians(deg))
         vy = CY + 23.2 * math.sin(math.radians(deg))
         if vx < 118.5:  # strictly outside RF keepout

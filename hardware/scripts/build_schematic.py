@@ -87,7 +87,7 @@ def pin_world(cx: float, cy: float, sym_rot: int, lx: float, ly: float) -> tuple
 SYMBOLS_SPEC = [
     ("Connector_Generic", "Conn_01x02"),
     ("Connector_Generic", "Conn_01x04"),
-    ("Connector_Generic", "Conn_01x06"),
+    ("Connector", "USB_C_Receptacle_USB2.0_16P"),
     ("Device", "Polyfuse"),
     ("Diode", "SS34"),
     ("Device", "D_TVS"),
@@ -412,15 +412,20 @@ sb.wire(u1["8"], l1_l)
 sb.wire_ortho(c5_r, (195.58, u1["8"][1]), horiz_first=False)
 sb.junction((195.58, u1["8"][1]))
 
-# +5V rail out of L1
+# +5V_BUCK out of L1 -> D5 (SS34 OR-ing diode) -> +5V (isolates buck from USB-C 5V!)
 v5_y = l1_r[1]
-sb.wire(l1_r, (236.22, v5_y))
-sb.add_pwr("+5V", 236.22, v5_y)
-sb.junction((210.82, v5_y))
-sb.wire((210.82, v5_y), (210.82, v5_y - 5.08))
-sb.add_pwr("PWR_FLAG", 210.82, v5_y - 5.08)
+sb.wire(l1_r, (233.68, v5_y))
+d5 = sb.add_comp("Diode:SS34", "D5", "SS34", 241.30, v5_y, rot=180,
+                 footprint="Diode_SMD:D_SMA", lcsc="C8678", mpn="SS34")
+d5_l, d5_r = lr_pins(d5)
+sb.wire((233.68, v5_y), d5_l)
+sb.wire(d5_r, (251.46, v5_y))
+sb.add_pwr("+5V", 251.46, v5_y)
+sb.junction((248.92, v5_y))
+sb.wire((248.92, v5_y), (248.92, v5_y - 5.08))
+sb.add_pwr("PWR_FLAG", 248.92, v5_y - 5.08)
 
-# Output caps C6, C7 (22uF 16V 0805)
+# Output caps C6, C7 (22uF 16V 0805) on +5V_BUCK before D5
 c6 = sb.add_comp("Device:C", "C6", "22uF_16V", 215.90, v5_y + 10.16, rot=0,
                  footprint="Capacitor_SMD:C_0805_2012Metric", lcsc="C45783", mpn="CL21A226MAQNNNE")
 c7 = sb.add_comp("Device:C", "C7", "22uF_16V", 223.52, v5_y + 10.16, rot=0,
@@ -430,11 +435,11 @@ for cap in (c6, c7):
     sb.wire((cap["1"][0], v5_y), cap["1"])
     sb.add_pwr("GND", cap["2"][0], cap["2"][1])
 
-# Feedback divider R2 (100k) & R3 (24.9k) -> 5.016V
+# Feedback divider R2 (100k) & R3 (23.2k) -> 5.31V before D5 -> ~5.0V on +5V rail!
 r2 = sb.add_comp("Device:R", "R2", "100k", 231.14, v5_y + 7.62, rot=0,
                  footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C25803", mpn="0603WAF1003T5E")
-r3 = sb.add_comp("Device:R", "R3", "24.9k", 231.14, v5_y + 20.32, rot=0,
-                 footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C22962", mpn="0603WAF2492T5E")
+r3 = sb.add_comp("Device:R", "R3", "23.2k", 231.14, v5_y + 20.32, rot=0,
+                 footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C22914", mpn="0603WAF2322T5E")
 sb.junction((231.14, v5_y))
 sb.wire((231.14, v5_y), r2["1"])
 sb.wire(r2["2"], r3["1"])
@@ -631,21 +636,47 @@ sb.label("I2C_SDA", (r5["2"][0], r5["2"][1] + 2.54))
 sb.wire(r6["2"], (r6["2"][0], r6["2"][1] + 2.54))
 sb.label("I2C_SCL", (r6["2"][0], r6["2"][1] + 2.54))
 
-# Debug JST-SH 6-pin (J3) + BOOT button (SW1) — moved right for generous clearance
-sb.text("5. DEBUG PORT (JST-SH 6P, USB-JTAG)", 233.68, 81.28)
-j3 = sb.add_comp("Connector_Generic:Conn_01x06", "J3", "JST_SH_DEBUG", 261.62, 101.60, rot=0,
-                 footprint="Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal",
-                 lcsc="C160405", mpn="SM06B-SRSS-TB(LF)(SN)")
-sb.wire(j3["1"], (j3["1"][0] - 7.62, j3["1"][1]))
-sb.add_pwr("+3V3", j3["1"][0] - 7.62, j3["1"][1])
-sb.wire(j3["2"], (j3["2"][0] - 7.62, j3["2"][1]))
-sb.add_pwr("GND", j3["2"][0] - 7.62, j3["2"][1])
-stub_label(j3["3"], -12.70, "USB_D-")
-stub_label(j3["4"], -12.70, "USB_D+")
-stub_label(j3["5"], -12.70, "RESET")
-stub_label(j3["6"], -12.70, "BOOT")
+# USB-C Power + Native USB-Serial/JTAG Debug (J3 TYPE-C-31-M-12 + D4 SS34 OR-ing + R14/R15 5.1k CC) + BOOT button (SW1)
+sb.text("5. USB-C BENCH POWER & NATIVE USB-JTAG DEBUG", 223.52, 81.28)
+j3 = sb.add_comp("Connector:USB_C_Receptacle_USB2.0_16P", "J3", "USB_C_DEBUG", 238.76, 109.22, rot=0,
+                 footprint="Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+                 lcsc="C165948", mpn="TYPE-C-31-M-12")
+# VBUS (A4/A9/B4/B9 stacked) -> D4 (SS34) -> +5V rail (bench power without 24V, zero back-feed to PC!)
+d4 = sb.add_comp("Diode:SS34", "D4", "SS34", 266.70, j3["A4"][1], rot=180,
+                 footprint="Diode_SMD:D_SMA", lcsc="C8678", mpn="SS34")
+d4_l, d4_r = lr_pins(d4)
+sb.wire(j3["A4"], d4_l)
+sb.wire(d4_r, (279.40, j3["A4"][1]))
+sb.add_pwr("+5V", 279.40, j3["A4"][1])
+# CC1 (A5) & CC2 (B5) -> 5.1k pull-downs (R14, R15) for USB-C PD 5V negotiation
+r14 = sb.add_comp("Device:R", "R14", "5.1k", 261.62, j3["A5"][1] + 5.08, rot=0,
+                  footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C23186", mpn="0603WAF5101T5E")
+sb.wire_ortho(j3["A5"], r14["1"], horiz_first=True)
+sb.add_pwr("GND", r14["2"][0], r14["2"][1])
+r15 = sb.add_comp("Device:R", "R15", "5.1k", 271.78, j3["B5"][1] + 7.62, rot=0,
+                  footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C23186", mpn="0603WAF5101T5E")
+sb.wire_ortho(j3["B5"], r15["1"], horiz_first=True)
+sb.add_pwr("GND", r15["2"][0], r15["2"][1])
+# USB_D- (A7 & B7 tied) and USB_D+ (A6 & B6 tied) -> ESP32-C6 GPIO12/13
+sb.wire(j3["A7"], (259.08, j3["A7"][1]))
+sb.wire(j3["B7"], (259.08, j3["B7"][1]))
+sb.wire((259.08, j3["A7"][1]), (259.08, j3["B7"][1]))
+sb.junction((259.08, j3["B7"][1]))
+sb.wire((259.08, j3["B7"][1]), (264.16, j3["B7"][1]))
+sb.label("USB_D-", (264.16, j3["B7"][1]))
+sb.wire(j3["A6"], (259.08, j3["A6"][1]))
+sb.wire(j3["B6"], (259.08, j3["B6"][1]))
+sb.wire((259.08, j3["A6"][1]), (259.08, j3["B6"][1]))
+sb.junction((259.08, j3["A6"][1]))
+sb.wire((259.08, j3["A6"][1]), (264.16, j3["A6"][1]))
+sb.label("USB_D+", (264.16, j3["A6"][1]))
+# SBU1/SBU2 NC, GND & SHIELD -> GND
+sb.no_connect(j3["A8"])
+sb.no_connect(j3["B8"])
+sb.add_pwr("GND", j3["A1"][0], j3["A1"][1])
+sb.add_pwr("GND", j3["SH"][0], j3["SH"][1])
 
-sw1 = sb.add_comp("Switch:SW_Push", "SW1", "BOOT_BTN", 254.00, 129.54, rot=0,
+sw1 = sb.add_comp("Switch:SW_Push", "SW1", "BOOT_BTN", 289.56, 127.00, rot=0,
                   footprint="Button_Switch_SMD:SW_SPST_CK_RS282G05A3", lcsc="C318884", mpn="TS-1187A-B-A-B")
 sw1_l, sw1_r = lr_pins(sw1)
 sb.wire(sw1_l, (sw1_l[0] - 5.08, sw1_l[1]))
