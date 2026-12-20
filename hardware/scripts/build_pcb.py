@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 import pcbnew
 
-HW = Path("/home/vyzirac/.gemini/antigravity/scratch/loxone-presence-sensor/hardware")
+HW = Path("/home/vyzirac/git/ceiling-presence-sensor/hardware")
 NET_FILE = HW / "loxone-presence-sensor.net"
 PCB_FILE = HW / "loxone-presence-sensor.kicad_pcb"
 DSN_FILE = HW / "loxone-presence-sensor.dsn"
@@ -241,6 +241,11 @@ def main():
         "C15": (115.5, 99.0,  90, "F"),   # 10uF Radar decoupling
         "C16": (118.0, 99.0,  90, "F"),   # 100nF Radar decoupling
         "C17": (98.5,  81.5,   0, "F"),   # 100nF VEML7700 decoupling
+        # Optional Air Quality sensors on Top (room-facing, far from PIR U4, open lower area)
+        "U7":  (111.0, 108.5,  0, "F"),   # Sensirion SCD41 CO2 (10.1x10.1mm, I2C 0x62)
+        "C18": (103.5, 108.5, 90, "F"),   # 100nF SCD41 decoupling
+        "U8":  (92.0,  109.0,  0, "F"),   # Sensirion SGP41 VOC/NOx (2.44x2.44mm, I2C 0x59)
+        "C19": (92.0,  112.5,  0, "F"),   # 100nF SGP41 decoupling
 
         # BOTTOM (B.Cu) Single Loxone Touch Tree 4-pin vertical header (PTSM 0,5/ 4-HV-2,5-THR for Clamp 200358)
         # Pass-through bridging happens inside the removable Loxone 200358 clamp!
@@ -318,7 +323,7 @@ def main():
         # Keep silkscreen clean and DRC-compliant (>= 0.8mm height, hide refs on crowded passives if needed)
         fp.Reference().SetTextSize(pt(0.8, 0.8))
         fp.Reference().SetTextThickness(int(0.15 * MM))
-        fp.Reference().SetVisible(ref in ("U1", "U2", "U3", "U4", "U5", "U6", "J1", "J2", "J3", "SW1", "F1", "D1", "D2", "L1"))
+        fp.Reference().SetVisible(ref in ("U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "J1", "J3", "SW1", "F1", "D1", "D2", "L1"))
         fp.Value().SetVisible(False)
         for pad in fp.Pads():
             nname = pad_net_map.get((ref, pad.GetName()))

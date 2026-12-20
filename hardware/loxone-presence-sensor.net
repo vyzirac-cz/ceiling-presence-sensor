@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "/home/vyzirac/.gemini/antigravity/scratch/loxone-presence-sensor/hardware/loxone-presence-sensor.kicad_sch")
-		(date "2026-12-20T13:00:16")
+		(source "/home/vyzirac/git/ceiling-presence-sensor/hardware/loxone-presence-sensor.kicad_sch")
+		(date "2026-12-20T13:26:44")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -1162,6 +1162,138 @@
 				(tstamps "/")
 			)
 			(tstamps "db191cb8-14cd-5a76-a793-d4651534a61c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C18")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "MPN") "CL10B104KB8NNNC")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B104KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "177737fc-213a-59db-a7d4-b9d84f8ef192")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C19")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "MPN") "CL10B104KB8NNNC")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B104KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c3fcfbe2-9af9-520a-9416-007952dc181d")
 			(units
 				(unit
 					(name "A")
@@ -3019,6 +3151,160 @@
 				)
 			)
 		)
+		(comp
+			(ref "U7")
+			(value "SCD41-D-R2")
+			(footprint "Sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm")
+			(fields
+				(field
+					(name "LCSC") "C3659294")
+				(field
+					(name "MPN") "SCD41-D-R2")
+				(field
+					(name "Footprint") "Sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Sensor_Gas")
+				(part "SCD41-D-R2")
+				(description "Photoacoustic CO2 sensor, 40 000 ppm, I2C, 2.4-5.5 V, High accuracy  400 - 5000 ppm")
+			)
+			(property
+				(name "LCSC")
+				(value "C3659294")
+			)
+			(property
+				(name "MPN")
+				(value "SCD41-D-R2")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "CO2 sensor I2C")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Sensirion*SCD4?*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b8aafa3e-01bf-5fe1-a268-5ff5511570d8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U8")
+			(value "SGP41-D-R4")
+			(footprint "loxone_presence:Sensirion_SGP41_DFN-6-1EP_2.44x2.44mm_P0.8mm")
+			(fields
+				(field
+					(name "LCSC") "C3659325")
+				(field
+					(name "MPN") "SGP41-D-R4")
+				(field
+					(name "Footprint") "loxone_presence:Sensirion_SGP41_DFN-6-1EP_2.44x2.44mm_P0.8mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "loxone_presence")
+				(part "SGP41-D-R4")
+				(description "Sensirion VOC and NOx Gas Sensor, I2C 0x59, DFN-6")
+			)
+			(property
+				(name "LCSC")
+				(value "C3659325")
+			)
+			(property
+				(name "MPN")
+				(value "SGP41-D-R4")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2e65240e-3373-5848-8b3e-39aa09dd9672")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
 	)
 	(groups)
 	(variants)
@@ -3832,6 +4118,64 @@
 			)
 		)
 		(libpart
+			(lib "Sensor_Gas")
+			(part "SCD41-D-R2")
+			(description "Photoacoustic CO2 sensor, 40 000 ppm, I2C, 2.4-5.5 V, High accuracy  400 - 5000 ppm")
+			(docs "https://sensirion.com/media/documents/E0F04247/631EF271/CD_DS_SCD40_SCD41_Datasheet_D1.pdf")
+			(footprints
+				(fp "Sensirion*SCD4?*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "SCD41-D-R2")
+				(field
+					(name "Footprint") "Sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm")
+				(field
+					(name "Datasheet") "https://sensirion.com/media/documents/E0F04247/631EF271/CD_DS_SCD40_SCD41_Datasheet_D1.pdf")
+				(field
+					(name "Description") "Photoacoustic CO2 sensor, 40 000 ppm, I2C, 2.4-5.5 V, High accuracy  400 - 5000 ppm")
+			)
+			(pins
+				(pin
+					(num "6")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "7")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "9")
+					(name "SCL")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "19")
+					(name "VDD")
+					(type "passive")
+				)
+				(pin
+					(num "20")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "21")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
 			(lib "Switch")
 			(part "SW_Push")
 			(description "Push button switch, generic, two pins")
@@ -3944,6 +4288,61 @@
 		)
 		(libpart
 			(lib "loxone_presence")
+			(part "SGP41-D-R4")
+			(description "Sensirion VOC and NOx Gas Sensor, I2C 0x59, DFN-6")
+			(docs "https://sensirion.com/media/documents/5FE8673C/61E96F50/Sensirion_Gas_Sensors_Datasheet_SGP41.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "SGP41-D-R4")
+				(field
+					(name "Footprint") "loxone_presence:Sensirion_SGP41_DFN-6-1EP_2.44x2.44mm_P0.8mm")
+				(field
+					(name "Datasheet") "https://sensirion.com/media/documents/5FE8673C/61E96F50/Sensirion_Gas_Sensors_Datasheet_SGP41.pdf")
+				(field
+					(name "Description") "Sensirion VOC and NOx Gas Sensor, I2C 0x59, DFN-6")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "VSS")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "NC")
+					(type "no_connect")
+				)
+				(pin
+					(num "5")
+					(name "VDDH")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "SCL")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "EP")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "loxone_presence")
 			(part "VEML7700-TT")
 			(description "High Accuracy Ambient Light Sensor, I2C 0x10, Top View")
 			(docs "https://www.vishay.com/docs/84286/veml7700.pdf")
@@ -4013,6 +4412,10 @@
 			(uri "${KICAD10_SYMBOL_DIR}/Regulator_Switching.kicad_sym")
 		)
 		(library
+			(logical "Sensor_Gas")
+			(uri "${KICAD10_SYMBOL_DIR}/Sensor_Gas.kicad_sym")
+		)
+		(library
 			(logical "Switch")
 			(uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_sym")
 		)
@@ -4048,6 +4451,16 @@
 			)
 			(node
 				(ref "C17")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C18")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C19")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -4099,6 +4512,30 @@
 				(ref "U6")
 				(pin "2")
 				(pinfunction "VDD_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U7")
+				(pin "19")
+				(pinfunction "VDD_19")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "7")
+				(pinfunction "VDD_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "1")
+				(pinfunction "VDD_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "5")
+				(pinfunction "VDDH_5")
 				(pintype "power_in")
 			)
 		)
@@ -4221,6 +4658,18 @@
 				(pinfunction "SCL_1")
 				(pintype "input")
 			)
+			(node
+				(ref "U7")
+				(pin "9")
+				(pinfunction "SCL_9")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "6")
+				(pinfunction "SCL_6")
+				(pintype "input")
+			)
 		)
 		(net
 			(code "6")
@@ -4241,6 +4690,18 @@
 				(ref "U6")
 				(pin "4")
 				(pinfunction "SDA_4")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U7")
+				(pin "10")
+				(pinfunction "SDA_10")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U8")
+				(pin "3")
+				(pinfunction "SDA_3")
 				(pintype "bidirectional")
 			)
 		)
@@ -4419,6 +4880,16 @@
 			)
 			(node
 				(ref "C17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C18")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C19")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -4659,6 +5130,36 @@
 				(pin "3")
 				(pinfunction "GND_3")
 				(pintype "power_in")
+			)
+			(node
+				(ref "U7")
+				(pin "20")
+				(pinfunction "GND_20")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "21")
+				(pinfunction "GND_21")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "6")
+				(pinfunction "GND_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "2")
+				(pinfunction "VSS_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "7")
+				(pinfunction "EP_7")
+				(pintype "passive")
 			)
 		)
 		(net
@@ -5109,6 +5610,17 @@
 				(pin "31")
 				(pinfunction "TXD0_31")
 				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "48")
+			(name "unconnected-(U8-NC-Pad4)")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "4")
+				(pinfunction "NC_4")
+				(pintype "no_connect")
 			)
 		)
 	)

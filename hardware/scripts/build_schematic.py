@@ -5,7 +5,7 @@ import re
 import uuid
 from pathlib import Path
 
-HW = Path("/home/vyzirac/.gemini/antigravity/scratch/loxone-presence-sensor/hardware")
+HW = Path("/home/vyzirac/git/ceiling-presence-sensor/hardware")
 SYM_DIR = Path(os.path.expanduser(
     "~/.local/share/flatpak/runtime/org.kicad.KiCad.Library.Symbols/aarch64/stable/active/files/symbols"
 ))
@@ -102,6 +102,8 @@ SYMBOLS_SPEC = [
     ("loxone_presence", "EKMC1603111"),
     ("loxone_presence", "HLK-LD2410C"),
     ("loxone_presence", "VEML7700-TT"),
+    ("Sensor_Gas", "SCD41-D-R2"),
+    ("loxone_presence", "SGP41-D-R4"),
     ("Mechanical", "MountingHole"),
     ("power", "+24V"),
     ("power", "+5V"),
@@ -168,7 +170,7 @@ class SchBuilder:
             ref_pos = (x + 6.35, y - 3.81)
             val_pos = (x + 6.35, y + 3.81)
             just = " (justify left)"
-        elif lib_id == "loxone_presence:HLK-LD2410C":
+        elif lib_id in ("loxone_presence:HLK-LD2410C", "loxone_presence:SGP41-D-R4", "Sensor_Gas:SCD41-D-R2"):
             ref_pos = (x + 7.62, y - 3.81)
             val_pos = (x + 7.62, y + 3.81)
             just = " (justify left)"
@@ -630,6 +632,46 @@ sb.text("7. MOUNTING HOLES (4x M2.5 NPTH)", 208.28, 175.26)
 for i in range(4):
     sb.add_comp("Mechanical:MountingHole", f"H{i+1}", "M2.5_NPTH", 215.90 + i * 10.16, 182.88, rot=0,
                 footprint="MountingHole:MountingHole_2.7mm_M2.5", in_bom="no", on_board="yes")
+
+# ==============================================================================
+# BLOCK 8: OPTIONAL AIR QUALITY SENSORS (I2C: SCD41 CO2 0x62 + SGP41 VOC/NOx 0x59)
+# ==============================================================================
+sb.text("8. OPTIONAL AIR QUALITY (SCD41 CO2 + SGP41 VOC/NOx)", 309.88, 81.28)
+
+# 8a. Sensirion SCD41 (CO2 photoacoustic NDIR, I2C 0x62)
+u7 = sb.add_comp("Sensor_Gas:SCD41-D-R2", "U7", "SCD41-D-R2", 317.50, 104.14, rot=0,
+                 footprint="Sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm",
+                 lcsc="C3659294", mpn="SCD41-D-R2")
+sb.add_pwr("+3V3", u7["7"][0], u7["7"][1])
+sb.add_pwr("GND", u7["6"][0], u7["6"][1])
+stub_label(u7["10"], 12.70, "I2C_SDA")
+stub_label(u7["9"], 12.70, "I2C_SCL")
+c18 = sb.add_comp("Device:C", "C18", "100nF", 304.80, 104.14, rot=0,
+                  footprint="Capacitor_SMD:C_0603_1608Metric", lcsc="C14663", mpn="CL10B104KB8NNNC")
+sb.wire_ortho(c18["1"], u7["7"], horiz_first=False)
+sb.junction(u7["7"])
+sb.add_pwr("GND", c18["2"][0], c18["2"][1])
+
+# 8b. Sensirion SGP41 (VOC + NOx index, I2C 0x59)
+u8 = sb.add_comp("loxone_presence:SGP41-D-R4", "U8", "SGP41-D-R4", 317.50, 144.78, rot=0,
+                 footprint="loxone_presence:Sensirion_SGP41_DFN-6-1EP_2.44x2.44mm_P0.8mm",
+                 lcsc="C3659325", mpn="SGP41-D-R4")
+# Tie VDD (1) + VDDH (5) to +3V3
+sb.wire(u8["1"], u8["5"])
+sb.junction(u8["1"])
+sb.add_pwr("+3V3", u8["1"][0], u8["1"][1])
+# Tie VSS (2) + EP (7) to GND
+sb.wire(u8["2"], u8["7"])
+sb.junction(u8["2"])
+sb.add_pwr("GND", u8["2"][0], u8["2"][1])
+stub_label(u8["3"], -12.70, "I2C_SDA")
+stub_label(u8["6"], -12.70, "I2C_SCL")
+sb.no_connect(u8["4"])
+c19 = sb.add_comp("Device:C", "C19", "100nF", 332.74, 144.78, rot=0,
+                  footprint="Capacitor_SMD:C_0603_1608Metric", lcsc="C14663", mpn="CL10B104KB8NNNC")
+sb.wire_ortho(u8["5"], c19["1"], horiz_first=True)
+sb.junction(u8["5"])
+sb.add_pwr("GND", c19["2"][0], c19["2"][1])
 
 # Assemble final .kicad_sch
 lib_section = "\n".join("    " + b.replace("\n", "\n    ") for b in lib_blocks.values())

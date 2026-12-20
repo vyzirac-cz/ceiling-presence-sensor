@@ -28,7 +28,7 @@ Drop-in 50 mm circular ceiling presence sensor combining **PIR** (instant trigge
 | **Power Cascade** | `24 V → 5 V` synchronous buck `LMR36510ADDA` (`400 kHz`, `22 µH`, `100 kΩ / 24.9 kΩ = 5.016 V`) → low-noise LDO `TLV75533PDBV` (`3.3 V / 500 mA`) | Verified |
 | **EMC DC-DC Loops** | Locked on `B.Cu` (`0` vias): `SW` = `5.37 mm` (`1.0 mm` wide), `BOOT` = `1.72 mm`, `FB` = `10.84 mm` (uncut `In1.Cu` GND plane) | Verified |
 | **MCU & RF** | `ESP32-C6-MINI-1-N4` (Wi-Fi 6, RISC-V, onboard PCB antenna flush with board edge + 4-layer RF keepout) | Verified |
-| **Sensors** | Panasonic `EKMC1603111` PIR (with milled thermal isolation slot) + Hi-Link `HLK-LD2410C` (UART `256000` baud) + Vishay `VEML7700-TT` (`I2C 0x10`) | Verified |
+| **Sensors** | Panasonic `EKMC1603111` PIR (with milled thermal isolation slot) + Hi-Link `HLK-LD2410C` (UART `256000` baud) + Vishay `VEML7700-TT` (`I2C 0x10`) + optional Sensirion `SCD41` CO₂ (`I2C 0x62`, `C3659294`) & `SGP41` VOC/NOx (`I2C 0x59`, `C3659325`) | Verified |
 | **KiCad ERC / DRC** | **ERC:** `0` Errors, `0` Warnings · **DRC:** `0` shorts, `0` clearance, `0` unconnected (`100 %` routed, Freerouting `1000.00`) | Passed |
 
 ---
@@ -38,7 +38,7 @@ Drop-in 50 mm circular ceiling presence sensor combining **PIR** (instant trigge
 All production files are in [`hardware/jlcpcb/`](hardware/jlcpcb/):
 - **Gerbers + Excellon Drill (4-layer):** [`loxone-presence-sensor-gerbers.zip`](hardware/jlcpcb/loxone-presence-sensor-gerbers.zip)
 - **BOM (with LCSC codes):** [`bom_jlcpcb.csv`](hardware/jlcpcb/bom_jlcpcb.csv)
-- **CPL (Pick-and-Place, 36 SMD parts):** [`cpl_jlcpcb.csv`](hardware/jlcpcb/cpl_jlcpcb.csv)
+- **CPL (Pick-and-Place, 40 SMD parts):** [`cpl_jlcpcb.csv`](hardware/jlcpcb/cpl_jlcpcb.csv)
 - **3D STEP (AP214 for FreeCAD enclosure):** [`hardware/step/loxone-presence-sensor.step`](hardware/step/loxone-presence-sensor.step)
 
 ### Manual THT Parts (4 parts soldered after JLCPCB PCBA)

@@ -3594,6 +3594,255 @@
           (pin bidirectional line (at -7.62 -2.54 0) (length 2.54) (name "SDA" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
         )
       )
+    (symbol "Sensor_Gas:SCD41-D-R2"
+    		(exclude_from_sim no)
+    		(in_bom yes)
+    		(on_board yes)
+    		(in_pos_files yes)
+    		(duplicate_pin_numbers_are_jumpers no)
+    		(property "Reference" "U"
+    			(at -7.62 6.35 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Value" "SCD41-D-R2"
+    			(at 6.985 6.35 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Footprint" "Sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Datasheet" "https://sensirion.com/media/documents/E0F04247/631EF271/CD_DS_SCD40_SCD41_Datasheet_D1.pdf"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Description" "Photoacoustic CO2 sensor, 40 000 ppm, I2C, 2.4-5.5 V, High accuracy  400 - 5000 ppm"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_keywords" "CO2 sensor I2C"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_fp_filters" "Sensirion*SCD4?*"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(symbol "SCD41-D-R2_0_1"
+    			(rectangle
+    				(start 7.62 5.08)
+    				(end -7.62 -5.08)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type background)
+    				)
+    			)
+    		)
+    		(symbol "SCD41-D-R2_1_1"
+    			(pin power_in line
+    				(at 0 -7.62 90)
+    				(length 2.54)
+    				(name "GND"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "6"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin power_in line
+    				(at 0 7.62 270)
+    				(length 2.54)
+    				(name "VDD"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "7"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin input line
+    				(at 10.16 0 180)
+    				(length 2.54)
+    				(name "SCL"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "9"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin bidirectional line
+    				(at 10.16 2.54 180)
+    				(length 2.54)
+    				(name "SDA"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "10"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 0 7.62 270)
+    				(length 2.54)
+    				(hide yes)
+    				(name "VDD"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "19"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 0 -7.62 90)
+    				(length 2.54)
+    				(hide yes)
+    				(name "GND"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "20"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 0 -7.62 90)
+    				(length 2.54)
+    				(hide yes)
+    				(name "GND"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "21"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    		)
+    		(embedded_fonts no)
+    	)
+    (symbol "loxone_presence:SGP41-D-R4"
+        (exclude_from_sim no)
+        (in_bom yes)
+        (on_board yes)
+        (property "Reference" "U" (at 0 8.89 0) (effects (font (size 1.27 1.27))))
+        (property "Value" "SGP41-D-R4" (at 0 -8.89 0) (effects (font (size 1.27 1.27))))
+        (property "Footprint" "loxone_presence:Sensirion_SGP41_DFN-6-1EP_2.44x2.44mm_P0.8mm" (at 0 -11.43 0) (effects (font (size 1.27 1.27)) hide))
+        (property "Datasheet" "https://sensirion.com/media/documents/5FE8673C/61E96F50/Sensirion_Gas_Sensors_Datasheet_SGP41.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+        (property "Description" "Sensirion VOC and NOx Gas Sensor, I2C 0x59, DFN-6" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+        (symbol "SGP41-D-R4_0_1"
+          (rectangle (start -6.35 7.62) (end 6.35 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))
+        )
+        (symbol "SGP41-D-R4_1_1"
+          (pin power_in line (at -2.54 10.16 270) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+          (pin power_in line (at 2.54 10.16 270) (length 2.54) (name "VDDH" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+          (pin power_in line (at -2.54 -10.16 90) (length 2.54) (name "VSS" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+          (pin passive line (at 2.54 -10.16 90) (length 2.54) (name "EP" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+          (pin bidirectional line (at -8.89 2.54 0) (length 2.54) (name "SDA" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+          (pin input line (at -8.89 -2.54 0) (length 2.54) (name "SCL" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+          (pin no_connect line (at 8.89 0 180) (length 2.54) (name "NC" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+        )
+      )
     (symbol "Mechanical:MountingHole"
     		(pin_names
     			(offset 1.016)
@@ -5610,6 +5859,153 @@
     (property "Datasheet" "~" (at 246.38 182.88 0) (effects (font (size 1.27 1.27)) hide))
 
     (instances (project "loxone-presence-sensor" (path "/e5b3f8c0-1111-4444-8888-000000000001" (reference "H4") (unit 1))))
+  )
+  (text "8. OPTIONAL AIR QUALITY (SCD41 CO2 + SGP41 VOC/NOx)" (exclude_from_sim no) (at 309.88 81.28 0)
+    (effects (font (size 2.00 2.00) bold) (justify left)) (uuid "110b7c7a-4554-5d06-a012-103d3c5cc69e"))
+  (symbol (lib_id "Sensor_Gas:SCD41-D-R2") (at 317.50 104.14 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "b8aafa3e-01bf-5fe1-a268-5ff5511570d8")
+    (property "Reference" "U7" (at 325.12 100.33 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "SCD41-D-R2" (at 325.12 107.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm" (at 317.50 109.22 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 317.50 104.14 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C3659294" (at 317.50 104.14 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "SCD41-D-R2" (at 317.50 104.14 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "6" (uuid "0224a461-151f-5cbc-9f13-bf062a1a51c3"))
+    (pin "7" (uuid "e4636285-2f82-5daa-9dfe-3f5e150036c3"))
+    (pin "9" (uuid "2bdf2009-2a1a-529c-b425-0dd6dab44f1b"))
+    (pin "10" (uuid "96e022e2-9f37-520e-8d40-b5e56c1f8acb"))
+    (pin "19" (uuid "a72e1128-49ae-5cb3-817a-11fb3148ceae"))
+    (pin "20" (uuid "bc832edd-8ddf-513d-b015-1580f1f6f13e"))
+    (pin "21" (uuid "a006736a-714c-5c00-b614-f0597e58c29b"))
+    (instances (project "loxone-presence-sensor" (path "/e5b3f8c0-1111-4444-8888-000000000001" (reference "U7") (unit 1))))
+  )
+  (symbol (lib_id "power:+3V3") (at 317.50 96.52 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "c45639fc-e9ee-5883-a55b-112c14e2afd0")
+    (property "Reference" "#PWR046" (at 317.50 96.52 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "+3V3" (at 317.50 93.98 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 317.50 96.52 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 317.50 96.52 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "e2b0900f-57b7-5c64-a114-8444386af416")) 
+    (instances (project "loxone-presence-sensor" (path "/e5b3f8c0-1111-4444-8888-000000000001" (reference "#PWR046") (unit 1))))
+  )
+  (symbol (lib_id "power:GND") (at 317.50 111.76 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "d59efd2d-158c-5bcd-a6b3-29f4b7d1608c")
+    (property "Reference" "#PWR047" (at 317.50 111.76 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND" (at 317.50 109.22 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 317.50 111.76 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 317.50 111.76 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "bbde8f65-924c-5bca-8e5c-ce16658f62e0")) 
+    (instances (project "loxone-presence-sensor" (path "/e5b3f8c0-1111-4444-8888-000000000001" (reference "#PWR047") (unit 1))))
+  )
+  (wire (pts (xy 327.66 101.60) (xy 340.36 101.60)) (stroke (width 0) (type default)) (uuid "b15f7a07-a64a-523b-9b8a-f31157cfe678"))
+  (label "I2C_SDA" (at 340.36 101.60 0) (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "aab387b4-6f81-55d6-914c-dadf5c9aa028"))
+  (wire (pts (xy 327.66 104.14) (xy 340.36 104.14)) (stroke (width 0) (type default)) (uuid "3f232d75-72b0-5811-ab35-f3f1b3ecf77f"))
+  (label "I2C_SCL" (at 340.36 104.14 0) (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "74f359f1-3f68-5425-b791-8986f9596f4e"))
+  (symbol (lib_id "Device:C") (at 304.80 104.14 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "177737fc-213a-59db-a7d4-b9d84f8ef192")
+    (property "Reference" "C18" (at 307.34 102.87 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100nF" (at 307.34 105.41 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 304.80 109.22 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 304.80 104.14 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C14663" (at 304.80 104.14 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "CL10B104KB8NNNC" (at 304.80 104.14 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "05d75a0b-558a-500a-928b-8fc82beea881"))
+    (pin "2" (uuid "534e213f-a89e-56d1-8276-dc57117d78f7"))
+    (instances (project "loxone-presence-sensor" (path "/e5b3f8c0-1111-4444-8888-000000000001" (reference "C18") (unit 1))))
+  )
+  (wire (pts (xy 304.80 100.33) (xy 304.80 96.52)) (stroke (width 0) (type default)) (uuid "66f149a9-848a-5528-a1eb-703b09af26bf"))
+  (wire (pts (xy 304.80 96.52) (xy 317.50 96.52)) (stroke (width 0) (type default)) (uuid "c97a9f8c-e956-5f04-8811-0cac21603c92"))
+  (junction (at 317.50 96.52) (diameter 0) (color 0 0 0 0) (uuid "f983e9b6-82fb-5598-8020-337f80b69118"))
+  (symbol (lib_id "power:GND") (at 304.80 107.95 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "f3d4f2c4-bc26-578d-b19f-6af1d29096f0")
+    (property "Reference" "#PWR048" (at 304.80 107.95 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND" (at 304.80 105.41 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 304.80 107.95 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 304.80 107.95 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "dbd34219-d43e-5ea0-a7a1-35aac8e0833c")) 
+    (instances (project "loxone-presence-sensor" (path "/e5b3f8c0-1111-4444-8888-000000000001" (reference "#PWR048") (unit 1))))
+  )
+  (symbol (lib_id "loxone_presence:SGP41-D-R4") (at 317.50 144.78 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "2e65240e-3373-5848-8b3e-39aa09dd9672")
+    (property "Reference" "U8" (at 325.12 140.97 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "SGP41-D-R4" (at 325.12 148.59 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "loxone_presence:Sensirion_SGP41_DFN-6-1EP_2.44x2.44mm_P0.8mm" (at 317.50 149.86 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 317.50 144.78 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C3659325" (at 317.50 144.78 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "SGP41-D-R4" (at 317.50 144.78 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "ee861942-e85d-504d-b5c9-4d45e03dcb46"))
+    (pin "5" (uuid "f6bd7ad5-2e99-5081-91fc-76679857d469"))
+    (pin "2" (uuid "7714bc24-ea37-57c9-b76d-6938aa2b07a4"))
+    (pin "7" (uuid "b076126e-28b4-50c4-81a4-1813ff076f7c"))
+    (pin "3" (uuid "46c81ec9-ac16-5e25-905a-de54a9b1eac8"))
+    (pin "6" (uuid "4f727ba5-0230-5819-bd45-eaa5873df5b5"))
+    (pin "4" (uuid "ee198665-3bbe-5ee4-89be-7d1fb4c40675"))
+    (instances (project "loxone-presence-sensor" (path "/e5b3f8c0-1111-4444-8888-000000000001" (reference "U8") (unit 1))))
+  )
+  (wire (pts (xy 314.96 134.62) (xy 320.04 134.62)) (stroke (width 0) (type default)) (uuid "b01fdf78-73f5-5293-b41e-2a3b4e53adde"))
+  (junction (at 314.96 134.62) (diameter 0) (color 0 0 0 0) (uuid "4b05c459-6277-5419-8739-feceeed835a6"))
+  (symbol (lib_id "power:+3V3") (at 314.96 134.62 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "e04e8d8b-2168-5e6d-9cb5-f95f6a806bd7")
+    (property "Reference" "#PWR049" (at 314.96 134.62 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "+3V3" (at 314.96 132.08 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 314.96 134.62 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 314.96 134.62 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "2c50e147-43b3-59b8-b9b0-c4c8db7bf5ba")) 
+    (instances (project "loxone-presence-sensor" (path "/e5b3f8c0-1111-4444-8888-000000000001" (reference "#PWR049") (unit 1))))
+  )
+  (wire (pts (xy 314.96 154.94) (xy 320.04 154.94)) (stroke (width 0) (type default)) (uuid "f9ac2844-ebf0-5be0-b11b-1b294f972f7f"))
+  (junction (at 314.96 154.94) (diameter 0) (color 0 0 0 0) (uuid "4b2c253f-8bb9-5b1f-b3bb-b7bb4bf2f6dc"))
+  (symbol (lib_id "power:GND") (at 314.96 154.94 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "d41692aa-4d26-584c-a317-1ea4bae969fa")
+    (property "Reference" "#PWR050" (at 314.96 154.94 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND" (at 314.96 152.40 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 314.96 154.94 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 314.96 154.94 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "c2e3a2ce-d5ff-54d8-a04d-75a09da287d0")) 
+    (instances (project "loxone-presence-sensor" (path "/e5b3f8c0-1111-4444-8888-000000000001" (reference "#PWR050") (unit 1))))
+  )
+  (wire (pts (xy 308.61 142.24) (xy 295.91 142.24)) (stroke (width 0) (type default)) (uuid "428015e7-38f9-5eb8-8793-47cb9f37d8f8"))
+  (label "I2C_SDA" (at 295.91 142.24 0) (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d625cfcf-407d-5938-a88b-19f548aa55a3"))
+  (wire (pts (xy 308.61 147.32) (xy 295.91 147.32)) (stroke (width 0) (type default)) (uuid "47e9693c-1fe3-531a-a9ef-584f9ddeaa63"))
+  (label "I2C_SCL" (at 295.91 147.32 0) (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1506fa93-f759-5574-bed2-6bbe53466736"))
+  (no_connect (at 326.39 144.78) (uuid "f2d7ab14-7a87-572a-9a26-19da39616d3e"))
+  (symbol (lib_id "Device:C") (at 332.74 144.78 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "c3fcfbe2-9af9-520a-9416-007952dc181d")
+    (property "Reference" "C19" (at 335.28 143.51 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100nF" (at 335.28 146.05 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 332.74 149.86 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~" (at 332.74 144.78 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C14663" (at 332.74 144.78 0) (effects (font (size 1.27 1.27)) hide))
+    (property "MPN" "CL10B104KB8NNNC" (at 332.74 144.78 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "fcb051b0-078b-53e4-bcce-9b0b4c3537db"))
+    (pin "2" (uuid "c080d872-1c3e-56c2-bc27-3031b6715276"))
+    (instances (project "loxone-presence-sensor" (path "/e5b3f8c0-1111-4444-8888-000000000001" (reference "C19") (unit 1))))
+  )
+  (wire (pts (xy 320.04 134.62) (xy 332.74 134.62)) (stroke (width 0) (type default)) (uuid "a197977b-74b4-5ac8-8191-b3db28c76c64"))
+  (wire (pts (xy 332.74 134.62) (xy 332.74 140.97)) (stroke (width 0) (type default)) (uuid "b1e6fa8c-4c43-576a-8faa-e43e70f2e068"))
+  (junction (at 320.04 134.62) (diameter 0) (color 0 0 0 0) (uuid "5c50b59a-17c6-56a4-a889-6a826010b58c"))
+  (symbol (lib_id "power:GND") (at 332.74 148.59 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "57a58425-fab2-52a1-b315-eec428eaa9f2")
+    (property "Reference" "#PWR051" (at 332.74 148.59 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND" (at 332.74 146.05 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 332.74 148.59 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 332.74 148.59 0) (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "8f186b2c-49bb-5113-8868-29e45fdd8968")) 
+    (instances (project "loxone-presence-sensor" (path "/e5b3f8c0-1111-4444-8888-000000000001" (reference "#PWR051") (unit 1))))
   )
   (sheet_instances
     (path "/" (page "1"))
