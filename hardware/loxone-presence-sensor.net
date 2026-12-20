@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/vyzirac/git/ceiling-presence-sensor/hardware/loxone-presence-sensor.kicad_sch")
-		(date "2026-12-20T13:26:44")
+		(date "2026-12-20T13:39:17")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -1309,6 +1309,204 @@
 			)
 		)
 		(comp
+			(ref "C20")
+			(value "1uF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C15849")
+				(field
+					(name "MPN") "CL10A105KB8NNNC")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C15849")
+			)
+			(property
+				(name "MPN")
+				(value "CL10A105KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a27d10ef-b8a0-5526-b02d-76d1fde19b5f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C21")
+			(value "10uF")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C15850")
+				(field
+					(name "MPN") "CL21A106KAYNNNE")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C15850")
+			)
+			(property
+				(name "MPN")
+				(value "CL21A106KAYNNNE")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "38dc6ac5-7f7b-56d7-815c-46183e61f515")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C22")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "MPN") "CL10B104KB8NNNC")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B104KB8NNNC")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "38f07179-7f8e-57fb-b131-5d3e19e1f3f8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "D1")
 			(value "SS34")
 			(footprint "Diode_SMD:D_SMA")
@@ -2055,6 +2253,140 @@
 			)
 		)
 		(comp
+			(ref "Q1")
+			(value "AO3401A")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "LCSC") "C15127")
+				(field
+					(name "MPN") "AO3401A")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "AO3401A")
+				(description "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23")
+			)
+			(property
+				(name "LCSC")
+				(value "C15127")
+			)
+			(property
+				(name "MPN")
+				(value "AO3401A")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "P-Channel MOSFET")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b905b80d-cca1-58c4-9e8a-c58986d4aa89")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q2")
+			(value "2N7002")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "LCSC") "C8545")
+				(field
+					(name "MPN") "2N7002")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "Q_NMOS_GSD")
+				(description "N-MOSFET transistor, gate/source/drain")
+			)
+			(property
+				(name "LCSC")
+				(value "C8545")
+			)
+			(property
+				(name "MPN")
+				(value "2N7002")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "transistor NMOS N-MOS N-MOSFET")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0176dab6-a9ef-5451-9514-9b96f6ce7a84")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "R1")
 			(value "100k")
 			(footprint "Resistor_SMD:R_0603_1608Metric")
@@ -2502,6 +2834,336 @@
 				(tstamps "/")
 			)
 			(tstamps "6110bd70-c72f-59e4-befd-cbcec83e34bd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25803")
+				(field
+					(name "MPN") "0603WAF1003T5E")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25803")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1003T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d935abbe-b28c-530f-aad8-fc4293e2c653")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R9")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25803")
+				(field
+					(name "MPN") "0603WAF1003T5E")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25803")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1003T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "87929382-09e0-5951-9d88-10e4183f171a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R10")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25803")
+				(field
+					(name "MPN") "0603WAF1003T5E")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25803")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1003T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1b62fb1b-b1d3-50e0-a891-405b1f784131")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R11")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "MPN") "0603WAF1002T5E")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1002T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "387af213-903d-56ea-ba94-4d66f689c7b4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R12")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C21190")
+				(field
+					(name "MPN") "0603WAF1001T5E")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C21190")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1001T5E")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bc4e10bf-5f71-50e0-bbbe-9cb1e194b763")
 			(units
 				(unit
 					(name "A")
@@ -3300,6 +3962,81 @@
 						)
 						(pin
 							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U9")
+			(value "TLV75533PDBV")
+			(footprint "Package_TO_SOT_SMD:SOT-23-5")
+			(fields
+				(field
+					(name "LCSC") "C404027")
+				(field
+					(name "MPN") "TLV75533PDBVR")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Regulator_Linear")
+				(part "TLV75533PDBV")
+				(description "500mA Low Dropout Voltage Regulator, Fixed Output 3.3V, SOT-23-5")
+			)
+			(property
+				(name "LCSC")
+				(value "C404027")
+			)
+			(property
+				(name "MPN")
+				(value "TLV75533PDBVR")
+			)
+			(property
+				(name "Sheetname")
+				(value "loxone-presence-sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "loxone-presence-sensor.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "LDO Regulator Fixed Positive")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5da6a7bb-0ac5-50db-8109-92a0b7b1e663")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
 						)
 					)
 				)
@@ -4207,6 +4944,80 @@
 			)
 		)
 		(libpart
+			(lib "Transistor_FET")
+			(part "AO3401A")
+			(description "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23")
+			(docs "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf")
+			(footprints
+				(fp "SOT?23*")
+			)
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "AO3401A")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet") "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf")
+				(field
+					(name "Description") "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Transistor_FET")
+			(part "Q_NMOS_GSD")
+			(description "N-MOSFET transistor, gate/source/drain")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "Q_NMOS_GSD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "N-MOSFET transistor, gate/source/drain")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
 			(lib "loxone_presence")
 			(part "EKMC1603111")
 			(description "Panasonic PaPIRs Digital Motion Sensor, 170uA, White Lens")
@@ -4420,6 +5231,10 @@
 			(uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_sym")
 		)
 		(library
+			(logical "Transistor_FET")
+			(uri "${KICAD10_SYMBOL_DIR}/Transistor_FET.kicad_sym")
+		)
+		(library
 			(logical "loxone_presence")
 			(uri "${KIPRJMOD}/loxone_presence.kicad_sym")
 		)
@@ -4445,6 +5260,120 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "OUT_5")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "3V3_3")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "2")
+			(name "+5V")
+			(class "Default")
+			(node
+				(ref "C20")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "IN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "EN_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U9")
+				(pin "1")
+				(pinfunction "IN_1")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "3")
+			(name "+24V")
+			(class "Default")
+			(node
+				(ref "F1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/+3V3_SENS")
+			(class "Default")
+			(node
 				(ref "C14")
 				(pin "1")
 				(pintype "passive")
@@ -4465,18 +5394,12 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C9")
+				(ref "C21")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
-				(ref "J3")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R4")
+				(ref "C22")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -4489,18 +5412,6 @@
 				(ref "R6")
 				(pin "1")
 				(pintype "passive")
-			)
-			(node
-				(ref "U2")
-				(pin "5")
-				(pinfunction "OUT_5")
-				(pintype "power_out")
-			)
-			(node
-				(ref "U3")
-				(pin "3")
-				(pinfunction "3V3_3")
-				(pintype "power_in")
 			)
 			(node
 				(ref "U4")
@@ -4538,10 +5449,16 @@
 				(pinfunction "VDDH_5")
 				(pintype "power_in")
 			)
+			(node
+				(ref "U9")
+				(pin "5")
+				(pinfunction "OUT_5")
+				(pintype "power_out")
+			)
 		)
 		(net
-			(code "2")
-			(name "+5V")
+			(code "5")
+			(name "/+5V_RADAR")
 			(class "Default")
 			(node
 				(ref "C15")
@@ -4554,42 +5471,15 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C6")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C7")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C8")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "L1")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R2")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U2")
-				(pin "1")
-				(pinfunction "IN_1")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U2")
+				(ref "Q1")
 				(pin "3")
-				(pinfunction "EN_3")
-				(pintype "input")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
 			)
 			(node
 				(ref "U5")
@@ -4599,23 +5489,7 @@
 			)
 		)
 		(net
-			(code "3")
-			(name "+24V")
-			(class "Default")
-			(node
-				(ref "F1")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "4")
+			(code "6")
 			(name "/BOOT")
 			(class "Default")
 			(node
@@ -4638,7 +5512,7 @@
 			)
 		)
 		(net
-			(code "5")
+			(code "7")
 			(name "/I2C_SCL")
 			(class "Default")
 			(node
@@ -4672,7 +5546,7 @@
 			)
 		)
 		(net
-			(code "6")
+			(code "8")
 			(name "/I2C_SDA")
 			(class "Default")
 			(node
@@ -4706,7 +5580,7 @@
 			)
 		)
 		(net
-			(code "7")
+			(code "9")
 			(name "/PIR_OUT")
 			(class "Default")
 			(node
@@ -4723,7 +5597,29 @@
 			)
 		)
 		(net
-			(code "8")
+			(code "10")
+			(name "/RADAR_5V_EN")
+			(class "Default")
+			(node
+				(ref "Q2")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "R10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "27")
+				(pinfunction "IO21_27")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "11")
 			(name "/RADAR_OUT")
 			(class "Default")
 			(node
@@ -4740,7 +5636,7 @@
 			)
 		)
 		(net
-			(code "9")
+			(code "12")
 			(name "/RESET")
 			(class "Default")
 			(node
@@ -4767,7 +5663,29 @@
 			)
 		)
 		(net
-			(code "10")
+			(code "13")
+			(name "/SENS_3V3_EN")
+			(class "Default")
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "26")
+				(pinfunction "IO20_26")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U9")
+				(pin "3")
+				(pinfunction "EN_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "14")
 			(name "/UART1_RX")
 			(class "Default")
 			(node
@@ -4784,24 +5702,23 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "15")
 			(name "/UART1_TX")
 			(class "Default")
+			(node
+				(ref "R12")
+				(pin "1")
+				(pintype "passive")
+			)
 			(node
 				(ref "U3")
 				(pin "15")
 				(pinfunction "IO6_15")
 				(pintype "bidirectional")
 			)
-			(node
-				(ref "U5")
-				(pin "2")
-				(pinfunction "RXD_2")
-				(pintype "input")
-			)
 		)
 		(net
-			(code "12")
+			(code "16")
 			(name "/USB_D+")
 			(class "Default")
 			(node
@@ -4818,7 +5735,7 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "17")
 			(name "/USB_D-")
 			(class "Default")
 			(node
@@ -4835,7 +5752,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "18")
 			(name "GND")
 			(class "Default")
 			(node
@@ -4899,6 +5816,21 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C20")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C21")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C22")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C3")
 				(pin "2")
 				(pintype "passive")
@@ -4953,7 +5885,28 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "Q2")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -5161,9 +6114,15 @@
 				(pinfunction "EP_7")
 				(pintype "passive")
 			)
+			(node
+				(ref "U9")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
 		)
 		(net
-			(code "15")
+			(code "19")
 			(name "Net-(D1-A)")
 			(class "Default")
 			(node
@@ -5179,7 +6138,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "20")
 			(name "Net-(D1-K)")
 			(class "Default")
 			(node
@@ -5201,7 +6160,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "21")
 			(name "Net-(D3-A)")
 			(class "Default")
 			(node
@@ -5217,7 +6176,29 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "22")
+			(name "Net-(Q1-G)")
+			(class "Default")
+			(node
+				(ref "Q1")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "Q2")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
 			(name "Net-(U1-BOOT)")
 			(class "Default")
 			(node
@@ -5233,7 +6214,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "24")
 			(name "Net-(U1-EN)")
 			(class "Default")
 			(node
@@ -5249,7 +6230,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "25")
 			(name "Net-(U1-FB)")
 			(class "Default")
 			(node
@@ -5270,7 +6251,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "26")
 			(name "Net-(U1-SW)")
 			(class "Default")
 			(node
@@ -5292,7 +6273,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "27")
 			(name "Net-(U1-VCC)")
 			(class "Default")
 			(node
@@ -5308,7 +6289,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "28")
 			(name "Net-(U1-VIN)")
 			(class "Default")
 			(node
@@ -5344,7 +6325,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "29")
 			(name "Net-(U3-IO18)")
 			(class "Default")
 			(node
@@ -5360,7 +6341,23 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "30")
+			(name "Net-(U5-RXD)")
+			(class "Default")
+			(node
+				(ref "R12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "2")
+				(pinfunction "RXD_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "31")
 			(name "unconnected-(J1-Pin_3-Pad3)")
 			(class "Default")
 			(node
@@ -5371,7 +6368,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "32")
 			(name "unconnected-(J1-Pin_4-Pad4)")
 			(class "Default")
 			(node
@@ -5382,7 +6379,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "33")
 			(name "unconnected-(U1-PG-Pad4)")
 			(class "Default")
 			(node
@@ -5393,7 +6390,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "34")
 			(name "unconnected-(U2-NC-Pad4)")
 			(class "Default")
 			(node
@@ -5404,7 +6401,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "35")
 			(name "unconnected-(U3-IO4-Pad9)")
 			(class "Default")
 			(node
@@ -5415,7 +6412,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "36")
 			(name "unconnected-(U3-IO5-Pad10)")
 			(class "Default")
 			(node
@@ -5426,7 +6423,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "37")
 			(name "unconnected-(U3-IO8-Pad22)")
 			(class "Default")
 			(node
@@ -5437,7 +6434,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "38")
 			(name "unconnected-(U3-IO14-Pad19)")
 			(class "Default")
 			(node
@@ -5448,7 +6445,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "39")
 			(name "unconnected-(U3-IO15-Pad20)")
 			(class "Default")
 			(node
@@ -5459,7 +6456,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "40")
 			(name "unconnected-(U3-IO19-Pad25)")
 			(class "Default")
 			(node
@@ -5470,29 +6467,7 @@
 			)
 		)
 		(net
-			(code "35")
-			(name "unconnected-(U3-IO20-Pad26)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "26")
-				(pinfunction "IO20_26")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "36")
-			(name "unconnected-(U3-IO21-Pad27)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "27")
-				(pinfunction "IO21_27")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "37")
+			(code "41")
 			(name "unconnected-(U3-IO22-Pad28)")
 			(class "Default")
 			(node
@@ -5503,7 +6478,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "42")
 			(name "unconnected-(U3-IO23-Pad29)")
 			(class "Default")
 			(node
@@ -5514,7 +6489,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "43")
 			(name "unconnected-(U3-NC-Pad4)")
 			(class "Default")
 			(node
@@ -5525,7 +6500,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "44")
 			(name "unconnected-(U3-NC-Pad7)")
 			(class "Default")
 			(node
@@ -5536,7 +6511,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "45")
 			(name "unconnected-(U3-NC-Pad21)")
 			(class "Default")
 			(node
@@ -5547,7 +6522,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "46")
 			(name "unconnected-(U3-NC-Pad32)")
 			(class "Default")
 			(node
@@ -5558,7 +6533,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "47")
 			(name "unconnected-(U3-NC-Pad33)")
 			(class "Default")
 			(node
@@ -5569,7 +6544,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "48")
 			(name "unconnected-(U3-NC-Pad34)")
 			(class "Default")
 			(node
@@ -5580,7 +6555,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "49")
 			(name "unconnected-(U3-NC-Pad35)")
 			(class "Default")
 			(node
@@ -5591,7 +6566,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "50")
 			(name "unconnected-(U3-RXD0-Pad30)")
 			(class "Default")
 			(node
@@ -5602,7 +6577,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "51")
 			(name "unconnected-(U3-TXD0-Pad31)")
 			(class "Default")
 			(node
@@ -5613,11 +6588,22 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "52")
 			(name "unconnected-(U8-NC-Pad4)")
 			(class "Default")
 			(node
 				(ref "U8")
+				(pin "4")
+				(pinfunction "NC_4")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "53")
+			(name "unconnected-(U9-NC-Pad4)")
+			(class "Default")
+			(node
+				(ref "U9")
 				(pin "4")
 				(pinfunction "NC_4")
 				(pintype "no_connect")

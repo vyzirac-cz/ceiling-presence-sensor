@@ -1,52 +1,92 @@
 ** Drc report for loxone-presence-sensor.kicad_pcb **
-** Created on 2026-12-20T13:28:37 **
+** Created on 2026-12-20T13:50:24 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 36 DRC violations **
+** Found 51 DRC violations **
 [courtyards_overlap]: Courtyards overlap
     Rule: omezení nastavení desky dvorek; error
-    @(107.2000 mm, 102.8000 mm): Pouzdro C3
+    @(98.0000 mm, 80.8000 mm): Pouzdro J3
+    @(107.5000 mm, 80.8000 mm): Pouzdro SW1
+[courtyards_overlap]: Courtyards overlap
+    Rule: omezení nastavení desky dvorek; error
+    @(101.0000 mm, 96.0000 mm): Pouzdro R12
+    @(100.5000 mm, 94.0000 mm): Pouzdro C10
+[courtyards_overlap]: Courtyards overlap
+    Rule: omezení nastavení desky dvorek; error
+    @(98.0000 mm, 103.0000 mm): Pouzdro C5
     @(102.5000 mm, 104.5000 mm): Pouzdro U1
-[courtyards_overlap]: Courtyards overlap
-    Rule: omezení nastavení desky dvorek; error
-    @(84.5000 mm, 93.5000 mm): Pouzdro U4
-    @(101.0000 mm, 92.5000 mm): Pouzdro U5
-[courtyards_overlap]: Courtyards overlap
-    Rule: omezení nastavení desky dvorek; error
-    @(108.8000 mm, 106.8000 mm): Pouzdro R1
-    @(111.5000 mm, 105.2000 mm): Pouzdro C2
-[courtyards_overlap]: Courtyards overlap
-    Rule: omezení nastavení desky dvorek; error
-    @(96.2000 mm, 105.5000 mm): Pouzdro C4
-    @(93.5000 mm, 102.6000 mm): Pouzdro L1
-[courtyards_overlap]: Courtyards overlap
-    Rule: omezení nastavení desky dvorek; error
-    @(101.0000 mm, 92.5000 mm): Pouzdro U5
-    @(113.5446 mm, 82.6638 mm): Pouzdro H2
-[pth_inside_courtyard]: PTH inside courtyard
-    Local override; error
-    @(95.9200 mm, 99.0000 mm): PTH ploška 1 [/UART1_RX] na U5
-    @(93.5000 mm, 102.6000 mm): Pouzdro L1
 [npth_inside_courtyard]: NPTH inside courtyard
     Local override; error
     @(113.5446 mm, 82.6638 mm): NPTH ploška z H2
     @(107.5000 mm, 80.8000 mm): Pouzdro SW1
 [courtyards_overlap]: Courtyards overlap
     Rule: omezení nastavení desky dvorek; error
-    @(107.5000 mm, 80.8000 mm): Pouzdro SW1
-    @(98.0000 mm, 80.8000 mm): Pouzdro J3
+    @(92.2000 mm, 116.2000 mm): Pouzdro C22
+    @(92.2000 mm, 113.2000 mm): Pouzdro C21
+[courtyards_overlap]: Courtyards overlap
+    Rule: omezení nastavení desky dvorek; error
+    @(100.5000 mm, 91.0000 mm): Pouzdro C9
+    @(100.5000 mm, 94.0000 mm): Pouzdro C10
 [courtyards_overlap]: Courtyards overlap
     Rule: omezení nastavení desky dvorek; error
     @(105.5000 mm, 113.5000 mm): Pouzdro F1
     @(96.2500 mm, 117.0000 mm): Pouzdro J1
+[courtyards_overlap]: Courtyards overlap
+    Rule: omezení nastavení desky dvorek; error
+    @(113.5446 mm, 82.6638 mm): Pouzdro H2
+    @(101.0000 mm, 92.5000 mm): Pouzdro U5
+[courtyards_overlap]: Courtyards overlap
+    Rule: omezení nastavení desky dvorek; error
+    @(107.2000 mm, 102.8000 mm): Pouzdro C3
+    @(102.5000 mm, 104.5000 mm): Pouzdro U1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(95.9200 mm, 99.0000 mm): PTH ploška 1 [/UART1_RX] na U5
+    @(93.5000 mm, 102.6000 mm): Pouzdro L1
+[courtyards_overlap]: Courtyards overlap
+    Rule: omezení nastavení desky dvorek; error
+    @(101.0000 mm, 92.5000 mm): Pouzdro U5
+    @(84.5000 mm, 93.5000 mm): Pouzdro U4
+[courtyards_overlap]: Courtyards overlap
+    Rule: omezení nastavení desky dvorek; error
+    @(108.8000 mm, 106.8000 mm): Pouzdro R1
+    @(111.5000 mm, 105.2000 mm): Pouzdro C2
 [npth_inside_courtyard]: NPTH inside courtyard
     Local override; error
     @(120.3980 mm, 108.2413 mm): NPTH ploška z H4
     @(113.5000 mm, 92.5000 mm): Pouzdro U3
 [courtyards_overlap]: Courtyards overlap
     Rule: omezení nastavení desky dvorek; error
-    @(102.5000 mm, 104.5000 mm): Pouzdro U1
-    @(98.0000 mm, 103.0000 mm): Pouzdro C5
+    @(89.0000 mm, 107.5000 mm): Pouzdro Q2
+    @(93.5000 mm, 102.6000 mm): Pouzdro L1
+[courtyards_overlap]: Courtyards overlap
+    Rule: omezení nastavení desky dvorek; error
+    @(96.2000 mm, 105.5000 mm): Pouzdro C4
+    @(93.5000 mm, 102.6000 mm): Pouzdro L1
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(107.9349 mm, 121.8009 mm): Prokov [GND] na F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(106.0046 mm, 77.5905 mm): Prokov [GND] na F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(77.5905 mm, 93.9954 mm): Prokov [GND] na F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(116.4049 mm, 116.4049 mm): Prokov [GND] na F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(76.8883 mm, 102.0220 mm): Prokov [GND] na F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(83.5951 mm, 83.5951 mm): Prokov [GND] na F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(97.9780 mm, 123.1117 mm): Prokov [GND] na F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(90.1953 mm, 121.0263 mm): Prokov [GND] na F.Cu - B.Cu
 [silk_edge_clearance]: Potisk oříznutý hranou desky (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0000 mm)
     Rule: omezení nastavení desky potisk; warning
     @(100.0000 mm, 100.0000 mm): Kružnice na Edge.Cuts
@@ -78,15 +118,19 @@
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(90.6500 mm, 107.6500 mm): Obdélník z U8 na F.Silkscreen
-    @(93.1000 mm, 108.2000 mm): Ploška 6 [/I2C_SCL] z U8 na F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(90.6500 mm, 107.6500 mm): Obdélník z U8 na F.Silkscreen
     @(93.1000 mm, 109.8000 mm): Ploška 4 [unconnected-(U8-NC-Pad4)] z U8 na F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(90.6500 mm, 107.6500 mm): Obdélník z U8 na F.Silkscreen
-    @(93.1000 mm, 109.0000 mm): Ploška 5 [+3V3] z U8 na F.Cu
+    @(93.1000 mm, 109.0000 mm): Ploška 5 [/+3V3_SENS] z U8 na F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(90.6500 mm, 107.6500 mm): Obdélník z U8 na F.Silkscreen
+    @(93.1000 mm, 108.2000 mm): Ploška 6 [/I2C_SCL] z U8 na F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(90.6500 mm, 107.6500 mm): Obdélník z U8 na F.Silkscreen
+    @(90.9000 mm, 109.0000 mm): Ploška 2 [GND] z U8 na F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(90.6500 mm, 107.6500 mm): Obdélník z U8 na F.Silkscreen
@@ -94,27 +138,43 @@
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(90.6500 mm, 107.6500 mm): Obdélník z U8 na F.Silkscreen
-    @(90.9000 mm, 108.2000 mm): Ploška 1 [+3V3] z U8 na F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(90.6500 mm, 107.6500 mm): Obdélník z U8 na F.Silkscreen
-    @(90.9000 mm, 109.0000 mm): Ploška 2 [GND] z U8 na F.Cu
-[silk_overlap]: Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0000 mm)
+    @(90.9000 mm, 108.2000 mm): Ploška 1 [/+3V3_SENS] z U8 na F.Cu
+[silk_overlap]: Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0976 mm)
     Rule: omezení nastavení desky potisk; warning
     @(100.0000 mm, 121.0000 mm): Text DPS 'LOXONE 200358' na B.Silkscreen
     @(100.0000 mm, 120.6000 mm): Pole reference J1
-[silk_overlap]: Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0900 mm)
-    Rule: omezení nastavení desky potisk; warning
-    @(96.0594 mm, 106.0100 mm): Segment z C4 na B.Silkscreen
-    @(90.2000 mm, 105.8000 mm): Segment z L1 na B.Silkscreen
 [silk_overlap]: Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0000 mm)
     Rule: omezení nastavení desky potisk; warning
-    @(105.5000 mm, 115.3300 mm): Pole reference F1
     @(94.3000 mm, 119.6500 mm): Obdélník z J1 na B.Silkscreen
+    @(105.5000 mm, 115.3300 mm): Pole reference F1
 [silk_overlap]: Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0000 mm)
     Rule: omezení nastavení desky potisk; warning
     @(94.3000 mm, 119.6500 mm): Obdélník z J1 na B.Silkscreen
     @(104.8979 mm, 114.4100 mm): Segment z F1 na B.Silkscreen
+[silk_overlap]: Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0344 mm)
+    Rule: omezení nastavení desky potisk; warning
+    @(84.5000 mm, 109.9000 mm): Pole reference Q1
+    @(84.2627 mm, 109.9775 mm): Segment z R9 na B.Silkscreen
+[silk_overlap]: Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0900 mm)
+    Rule: omezení nastavení desky potisk; warning
+    @(96.0594 mm, 106.0100 mm): Segment z C4 na B.Silkscreen
+    @(90.2000 mm, 105.8000 mm): Segment z L1 na B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(98.5100 mm, 103.1406 mm): Segment z C5 na B.Silkscreen
+    @(99.6250 mm, 102.5950 mm): Ploška 8 [Net-(U1-SW)] z U1 na B.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(84.5000 mm, 109.9000 mm): Pole reference Q1
+    @(85.3250 mm, 110.5000 mm): Ploška 2 [Net-(Q1-G)] z R9 na B.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(84.5000 mm, 109.9000 mm): Pole reference Q1
+    @(83.6750 mm, 110.5000 mm): Ploška 1 [+5V] z R9 na B.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(98.0000 mm, 84.7800 mm): Pole reference J3
+    @(97.5000 mm, 85.1750 mm): Ploška 2 [/I2C_SCL] z R6 na B.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(90.2000 mm, 105.8000 mm): Segment z L1 na B.Silkscreen
@@ -125,20 +185,8 @@
     @(96.9750 mm, 105.5000 mm): Ploška 2 [GND] z C4 na B.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
-    @(98.0000 mm, 84.7800 mm): Pole reference J3
-    @(97.5000 mm, 85.1750 mm): Ploška 2 [/I2C_SCL] z R6 na B.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
     @(96.8000 mm, 99.4000 mm): Segment z L1 na B.Silkscreen
     @(95.9200 mm, 99.0000 mm): PTH ploška 1 [/UART1_RX] na U5
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(94.3000 mm, 119.6500 mm): Obdélník z J1 na B.Silkscreen
-    @(104.1000 mm, 113.5000 mm): Ploška 1 [+24V] z F1 na B.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(98.5100 mm, 103.1406 mm): Segment z C5 na B.Silkscreen
-    @(99.6250 mm, 102.5950 mm): Ploška 8 [Net-(U1-SW)] z U1 na B.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(96.8000 mm, 101.1000 mm): Segment z L1 na B.Silkscreen
@@ -147,6 +195,10 @@
     Local override; warning
     @(96.8000 mm, 105.8000 mm): Segment z L1 na B.Silkscreen
     @(96.9750 mm, 105.5000 mm): Ploška 2 [GND] z C4 na B.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(94.3000 mm, 119.6500 mm): Obdélník z J1 na B.Silkscreen
+    @(104.1000 mm, 113.5000 mm): Ploška 1 [+24V] z F1 na B.Cu
 
 ** Found 0 unconnected pads **
 

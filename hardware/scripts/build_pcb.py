@@ -267,11 +267,24 @@ def main():
         "J3":  (98.0,  80.8,   0, "B"),
         "SW1": (107.5, 80.8,   0, "B"),
 
-        # BOTTOM (B.Cu) 5V -> 3.3V LDO (mid-center, clear of U4 & U5 pins)
-        "U2":  (97.0,  93.0,   0, "B"),
-        "C8":  (93.5,  93.0,  90, "B"),
-        "C9":  (100.5, 91.5,  90, "B"),
-        "C10": (100.5, 94.8,  90, "B"),
+        # BOTTOM (B.Cu) 5V -> 3.3V MCU LDO (always-on) + Switched +3V3_SENS LDO (U9) + Switched +5V_RADAR (Q1/Q2)
+        "U2":  (97.0,  92.5,   0, "B"),
+        "C8":  (93.5,  92.5,  90, "B"),
+        "C9":  (100.5, 91.0,  90, "B"),
+        "C10": (100.5, 94.0,  90, "B"),
+        # Switched +5V_RADAR high-side switch (AO3401A + 2N7002) — well clear of PIR thermal slot (y>=107)
+        "Q1":  (84.5, 107.5,   0, "B"),
+        "Q2":  (89.0, 107.5,   0, "B"),
+        "R9":  (84.5, 110.5,   0, "B"),
+        "R10": (92.2, 107.5,  90, "B"),
+        "R11": (81.2, 107.5,  90, "B"),
+        "R12": (101.0, 96.0,   0, "B"),
+        # Switched +3V3_SENS LDO (U9 TLV75533PDBV with active discharge) in open lower-left area
+        "U9":  (88.5, 114.2,   0, "B"),
+        "C20": (84.5, 114.2,  90, "B"),
+        "R8":  (84.5, 117.2,  90, "B"),
+        "C21": (92.2, 113.2,  90, "B"),
+        "C22": (92.2, 116.2,  90, "B"),
 
         # BOTTOM (B.Cu) 24V -> 5V Buck (LMR36510ADDA, rot=180: SW/BOOT left -> L1, VIN/PGND right -> C3/C1/C2)
         "L1":  (93.5, 102.6, 180, "B"),   # 22uH inductor rot=180: pad 1 (SW) faces RIGHT directly into U1.8!
@@ -323,7 +336,7 @@ def main():
         # Keep silkscreen clean and DRC-compliant (>= 0.8mm height, hide refs on crowded passives if needed)
         fp.Reference().SetTextSize(pt(0.8, 0.8))
         fp.Reference().SetTextThickness(int(0.15 * MM))
-        fp.Reference().SetVisible(ref in ("U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "J1", "J3", "SW1", "F1", "D1", "D2", "L1"))
+        fp.Reference().SetVisible(ref in ("U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "Q1", "Q2", "J1", "J3", "SW1", "F1", "D1", "D2", "L1"))
         fp.Value().SetVisible(False)
         for pad in fp.Pads():
             nname = pad_net_map.get((ref, pad.GetName()))
@@ -387,13 +400,20 @@ def main():
     ], 0.8, locked=True)
     add_track(board, net_objs["Net-(U1-VIN)"], pcbnew.B_Cu, c1_p1, c2_p1, 0.8, locked=True)
 
-    # 3. Copper planes: In1.Cu = GND, In2.Cu = +3V3 (auto-respects 4-layer RF Keepout!)
+    # 3. Copper planes: In1.Cu = 100% SOLID unbroken GND plane, In2.Cu = +3V3
     plane_poly = [
         (CX + (R_BOARD - 0.4) * math.cos(math.radians(a)), CY + (R_BOARD - 0.4) * math.sin(math.radians(a)))
         for a in range(0, 360, 10)
     ]
     add_zone(board, net_objs["GND"], pcbnew.In1_Cu, plane_poly, clearance_mm=0.25)
     add_zone(board, net_objs["+3V3"], pcbnew.In2_Cu, plane_poly, clearance_mm=0.25)
+
+    # 3b. Perimeter GND via stitching ring (Faraday shield at r=23.2mm, skipping RF keepout & mounting holes)
+    for deg in (-165, -135, -95, -75, -35, 18, 45, 70, 95, 115, 135, 175):
+        vx = CX + 23.2 * math.cos(math.radians(deg))
+        vy = CY + 23.2 * math.sin(math.radians(deg))
+        if vx < 118.5:  # strictly outside RF keepout
+            add_via(board, net_objs["GND"], vx, vy, 0.6, 0.3, locked=True)
 
     # 4. Silkscreen markings for Loxone 200358 plug
     add_silk_text(board, "LOXONE 200358", 100.0, 121.0, pcbnew.B_SilkS, 0.8, 0.15)

@@ -1,13 +1,15 @@
 //! DIY Loxone Ceiling Presence Sensor — ESP32-C6 (Rust no_std, esp-hal + embassy).
 //!
 //! Hardware pinout (matches hardware/loxone-presence-sensor.kicad_sch):
-//! - GPIO0  : I2C_SDA (VEML7700, 4.7k pull-up)
-//! - GPIO1  : I2C_SCL (VEML7700, 4.7k pull-up)
-//! - GPIO2  : PIR_OUT (Panasonic EKMC1603111, rising-edge interrupt)
+//! - GPIO0  : I2C_SDA (VEML7700 0x10, SCD41 0x62, SGP41 0x59; 4.7k pull-ups on +3V3_SENS)
+//! - GPIO1  : I2C_SCL (4.7k pull-ups on +3V3_SENS)
+//! - GPIO2  : PIR_OUT (Panasonic EKMC1603111, rising-edge interrupt, powered from +3V3_SENS)
 //! - GPIO3  : RADAR_OUT (HLK-LD2410C binary backup output)
-//! - GPIO6  : UART1_TX -> HLK-LD2410C RXD (256000 baud)
+//! - GPIO6  : UART1_TX -> 1k anti-backpower -> HLK-LD2410C RXD (256000 baud)
 //! - GPIO7  : UART1_RX <- HLK-LD2410C TXD (256000 baud)
 //! - GPIO18 : STATUS_LED (diagnostic, off during normal run)
+//! - GPIO20 : SENS_3V3_EN -> U9 TLV75533PDBV EN (+3V3_SENS with active output discharge)
+//! - GPIO21 : RADAR_5V_EN -> Q2/Q1 high-side switch (+5V_RADAR with 10k discharge)
 
 #![no_std]
 #![no_main]
@@ -64,6 +66,14 @@ async fn main(spawner: Spawner) {
 
     let mut status_led = Output::new(peripherals.GPIO18, Level::Low);
     status_led.set_low(); // Diagnostic LED off during normal operation
+
+    // Power-enable pins for switched sensor rails (start OFF -> clean power-on reset)
+    let mut sens_3v3_en = Output::new(peripherals.GPIO20, Level::Low);
+    let mut radar_5v_en = Output::new(peripherals.GPIO21, Level::Low);
+    Timer::after(Duration::from_millis(100)).await; // Ensure full discharge of +3V3_SENS & +5V_RADAR
+    sens_3v3_en.set_high(); // Enable U9 (+3V3_SENS: PIR, VEML7700, SCD41, SGP41 + I2C pull-ups)
+    radar_5v_en.set_high(); // Enable Q1/Q2 (+5V_RADAR: HLK-LD2410C)
+    Timer::after(Duration::from_millis(50)).await; // Wait for rails & I2C pull-ups to stabilize
 
     // Wi-Fi init (strictly WIFI_PS_NONE for <5 ms UDP latency)
     let mut rng = Rng::new(peripherals.RNG);

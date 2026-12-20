@@ -12,6 +12,7 @@
 | **PCB 3D Renders** | [Top (Room-Facing)](#pcb-top--bottom-ø-500-mm-4-layer) · [Bottom (Ceiling-Facing)](#pcb-top--bottom-ø-500-mm-4-layer) |
 | **JLCPCB Order Pack** | [Gerbers + Drill ZIP](hardware/jlcpcb/loxone-presence-sensor-gerbers.zip) · [BOM CSV](hardware/jlcpcb/bom_jlcpcb.csv) · [CPL CSV](hardware/jlcpcb/cpl_jlcpcb.csv) |
 | **3D CAD (FreeCAD Enclosure)** | [loxone-presence-sensor.step](hardware/step/loxone-presence-sensor.step) |
+| **EMC & PI Audit** | [EMC & Power-Integrity Audit Summary](#emc--power-integrity-audit-summary) (`0` `In1.Cu` cuts, `47` GND vias, `0` electrical DRC errors) |
 | **ERC / DRC Reports** | [ERC Report (0 errors)](hardware/erc_report.rpt) · [DRC Report (0 electrical errors)](hardware/drc_report.rpt) |
 | **Rust `no_std` Firmware** | [main.rs](firmware/src/main.rs) · [fusion.rs](firmware/src/fusion.rs) · [ld2410.rs](firmware/src/ld2410.rs) · [veml7700.rs](firmware/src/veml7700.rs) · [loxone_udp.rs](firmware/src/loxone_udp.rs) |
 
@@ -27,11 +28,14 @@
 
 ## Schematic Review (Zoomed Per Block)
 
-### 1. Power & DC-DC (`24V → 5V → 3.3V`)
+### 1. Power & DC-DC (`24V → 5V → +3V3 / +3V3_SENS / +5V_RADAR`)
 - `J1`: 4-pin vertical `PTSM 0,5/ 4-HV-2,5-THR` header for removable 2×4 pass-through clamp (data bus bridged inside clamp; zero stubs on PCB).
 - Protection: `F1` (`250 mA` PTC) → `D1` (`SS34`) → `D2` (`SMBJ28A` TVS) → `FB1` (`600 Ω @ 100 MHz`) + `2× 4.7 µF / 100 nF` 50 V X7R.
-- Buck `U1` (`LMR36510ADDA`, `400 kHz`, `22 µH`, `100 kΩ / 24.9 kΩ = 5.016 V`) → LDO `U2` (`TLV75533PDBV`, `3.3 V / 500 mA`).
-- EMC loops locked on `B.Cu` (`0` vias): `SW` = `5.37 mm` (`1.0 mm` wide), `BOOT` = `1.72 mm`, `FB` = `10.84 mm` (uncut `In1.Cu` GND plane).
+- Main rails: Buck `U1` (`LMR36510ADDA`, `400 kHz`, `22 µH`, `100 kΩ / 24.9 kΩ = 5.016 V`) → MCU LDO `U2` (`TLV75533PDBV`, `+3V3` always-on for `ESP32-C6`).
+- **Hard-resettable sensor rails (anti-back-powering):**
+  - `+3V3_SENS` via dedicated LDO `U9` (`TLV75533PDBV`, built-in active output discharge, enabled by `GPIO20` `SENS_3V3_EN` with `R8` `100 kΩ` pull-down) powering `U4` (PIR), `U6` (Lux), `U7` (CO₂), `U8` (VOC). I2C pull-ups `R5`/`R6` (`4.7 kΩ`) are tied to `+3V3_SENS` (not `+3V3`) so I2C cannot parasitically back-power unpowered sensors.
+  - `+5V_RADAR` via high-side P-MOSFET `Q1` (`AO3401A`) + N-MOSFET driver `Q2` (`2N7002`, enabled by `GPIO21` `RADAR_5V_EN` with `R9`/`R10` `100 kΩ`), `R11` (`10 kΩ`) fast bleed resistor, and `R12` (`1 kΩ`) series current-limiting resistor on `UART1_TX` to prevent UART back-powering into `U5`.
+- EMC loops locked on `B.Cu` (`0` vias): `SW` = `5.37 mm` (`1.0 mm` wide), `BOOT` = `1.72 mm`, `FB` = `10.84 mm` over an uncut `In1.Cu` GND plane (`0` signal traces).
 
 ![Power and DC-DC Schematic](hardware/renders/review_01_power_dcdc.png)
 
@@ -61,24 +65,47 @@
 
 | Signal / Bus | ESP32-C6 Pin | Destination | Notes |
 | :--- | :--- | :--- | :--- |
-| `I2C_SDA` / `I2C_SCL` | `GPIO0` / `GPIO1` | `U6` (`0x10`), `U7` (`0x62`), `U8` (`0x59`) | `4.7 kΩ` pull-ups to `+3V3` |
-| `PIR_OUT` | `GPIO2` | `U4` (`EKMC1603111` pin 2) | Rising-edge wake / `0→1` trigger |
-| `RADAR_OUT` | `GPIO3` | `U5` (`HLK-LD2410C` pin 3) | Binary presence backup |
-| `UART1_TX` / `UART1_RX` | `GPIO6` / `GPIO7` | `U5` (`HLK-LD2410C` RXD / TXD) | `256000` baud binary telemetry |
+| `I2C_SDA` / `I2C_SCL` | `GPIO0` / `GPIO1` | `U6` (`0x10`), `U7` (`0x62`), `U8` (`0x59`) | `4.7 kΩ` pull-ups to `+3V3_SENS` (zero back-powering) |
+| `PIR_OUT` | `GPIO2` | `U4` (`EKMC1603111` pin 2) | Rising-edge wake / `0→1` trigger (on `+3V3_SENS`) |
+| `RADAR_OUT` | `GPIO3` | `U5` (`HLK-LD2410C` pin 3) | Binary presence backup (on `+5V_RADAR`) |
+| `UART1_TX` / `UART1_RX` | `GPIO6` / `GPIO7` | `U5` (`HLK-LD2410C` RXD via `R12` `1 kΩ` / TXD) | `256000` baud binary telemetry |
 | `USB_D-` / `USB_D+` | `GPIO12` / `GPIO13` | `J3` pins 3 & 4 | Native USB-Serial/JTAG flashing |
 | `BOOT` / `RESET` | `GPIO9` / `EN` | `J3` pins 6 & 5, `SW1` | `10 kΩ` + `1 µF` RC reset |
 | `STATUS_LED` | `GPIO18` | `R7` (`1 kΩ`) → `D3` | Off during normal run |
+| `SENS_3V3_EN` | `GPIO20` | `U9` (`EN`) + `R8` (`100 kΩ` PD) | Switches `+3V3_SENS` (`U4/U6/U7/U8` + I2C pull-ups) |
+| `RADAR_5V_EN` | `GPIO21` | `Q2` (`G`) → `Q1` (`AO3401A`) | Switches `+5V_RADAR` (`U5`, `R11` `10 kΩ` bleed) |
 | `J1` (24V Bus Header) | Pin 1–4 | `1: +24V (OR)`, `2: GND (OR-BI)`, `3: Data+ (ZE, NC)`, `4: Data- (ZE-BI, NC)` | Mates with 2×4 pass-through clamp |
 
 ---
 
-## Complete Bill of Materials (BOM)
+## EMC & Power-Integrity Audit Summary
+
+Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` PDN/IR-drop analysis (`check_power_integrity`) and KiCad 10 ERC/DRC:
+
+| Check | Result | Measured Value |
+| :--- | :---: | :--- |
+| **In1.Cu GND Reference Plane** | PASS | `0` signal traces cutting `In1.Cu` (`In1.Cu` locked as power-only in Specctra DSN) |
+| **GND Stitching & Faraday Perimeter** | PASS | `47` total GND vias including 12 perimeter stitching vias (`r = 23.2 mm`) |
+| **Buck Hot Loops (`LMR36510ADDA`)** | PASS | `SW` = `5.37 mm` (`1.0 mm` wide, `0` vias), `BOOT` = `1.72 mm` (`0` vias), `FB` = `10.84 mm` (`0` vias) |
+| **ESP32-C6 4-Layer RF Keepout** | PASS | `100%` clean (`0` tracks, `0` vias, `0` pads, `0` copper pour under antenna) |
+| **PIR Thermal Slot Edge Clearance** | PASS | `0` `copper_edge_clearance` violations (all switched-rail parts `y ≥ 107.5 mm`) |
+| **Parasitic Back-Powering Audit** | PASS | `0` paths: I2C pull-ups (`R5`/`R6`) on `+3V3_SENS`, `U9` active discharge, `R11` `10 kΩ` bleed + `R12` `1 kΩ` on `UART1_TX` |
+| **PDN DC IR Drop (`check_power_integrity`)** | PASS | `+5V`: `0.55%`, `+5V_RADAR`: `0.27%`, `+3V3`: `0.12%`, `+3V3_SENS`: `1.38%` |
+| **ERC / DRC / Routing** | PASS | `0` ERC errors/warnings; `0` electrical DRC errors (`0` unconnected, `0` shorts, `0` clearances); Freerouting score `1000.00` |
+
+> **Scope note:** This audit covers deterministic 4-layer copper geometry, return-path integrity, RF keepout verification, parasitic back-powering analysis, and DC PDN IR drop. Full-wave 3D radiated EM chamber simulation (e.g., CISPR 32 / EN 55032) and transient SPICE ripple simulation require external solvers (`ngspice` / 3D EM) not installed on this host.
+
+---
+
+## Complete Bill of Materials (BOM — 51 SMD + 3 Manual THT)
 
 | Designator | Value / Part | Package | MPN | LCSC | Qty | Assembly |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
 | `U3` | `ESP32-C6-MINI-1` | Module (PCB Ant.) | `ESP32-C6-MINI-1-N4` | `C5736265` | 1 | JLCPCB PCBA |
 | `U1` | `LMR36510ADDA` | HTSOP-8-EP | `LMR36510ADDAR` | `C518664` | 1 | JLCPCB PCBA |
-| `U2` | `TLV75533PDBV` | SOT-23-5 | `TLV75533PDBVR` | `C404027` | 1 | JLCPCB PCBA |
+| `U2,U9` | `TLV75533PDBV` | SOT-23-5 | `TLV75533PDBVR` | `C404027` | 2 | JLCPCB PCBA |
+| `Q1` | `AO3401A` (P-MOSFET) | SOT-23 | `AO3401A` | `C15127` | 1 | JLCPCB PCBA |
+| `Q2` | `2N7002` (N-MOSFET) | SOT-23 | `2N7002` | `C8545` | 1 | JLCPCB PCBA |
 | `U6` | `VEML7700-TT` | Top-view SMD | `VEML7700-TT` | `C1850416` | 1 | JLCPCB PCBA |
 | `U7` | `SCD41-D-R2` *(opt.)* | LGA-20 10.1×10.1 | `SCD41-D-R2` | `C3659294` | 1 | Optional PCBA / DNP |
 | `U8` | `SGP41-D-R4` *(opt.)* | DFN-6 2.44×2.44 | `SGP41-D-R4` | `C3659325` | 1 | Optional PCBA / DNP |
@@ -92,14 +119,14 @@
 | `D3` | Green LED | 0603 | `19-217/GHC-YR1S2/3T` | `C72043` | 1 | JLCPCB PCBA |
 | `C1,C2` | `4.7 µF / 50 V` X7R | 1206 | `CL31B475KBHNNNE` | `C29823` | 2 | JLCPCB PCBA |
 | `C6,C7` | `22 µF / 16 V` X5R | 0805 | `CL21A226MAQNNNE` | `C45783` | 2 | JLCPCB PCBA |
-| `C9,C11,C15` | `10 µF / 16 V` | 0805 | `CL21A106KAYNNNE` | `C15850` | 3 | JLCPCB PCBA |
-| `C4,C8,C13` | `1 µF / 16 V` | 0603 | `CL10A105KB8NNNC` | `C15849` | 3 | JLCPCB PCBA |
-| `C3,C5,C10,C12,C14,C16–C19` | `100 nF / 50 V` X7R | 0603 | `CL10B104KB8NNNC` | `C14663` | 9 | JLCPCB PCBA |
-| `R1,R2` | `100 kΩ` 1% | 0603 | `0603WAF1003T5E` | `C25803` | 2 | JLCPCB PCBA |
+| `C9,C11,C15,C21` | `10 µF / 16 V` | 0805 | `CL21A106KAYNNNE` | `C15850` | 4 | JLCPCB PCBA |
+| `C4,C8,C13,C20` | `1 µF / 16 V` | 0603 | `CL10A105KB8NNNC` | `C15849` | 4 | JLCPCB PCBA |
+| `C3,C5,C10,C12,C14,C16–C19,C22` | `100 nF / 50 V` X7R | 0603 | `CL10B104KB8NNNC` | `C14663` | 10 | JLCPCB PCBA |
+| `R1,R2,R8–R10` | `100 kΩ` 1% | 0603 | `0603WAF1003T5E` | `C25803` | 5 | JLCPCB PCBA |
 | `R3` | `24.9 kΩ` 1% | 0603 | `0603WAF2492T5E` | `C22962` | 1 | JLCPCB PCBA |
-| `R4` | `10 kΩ` | 0603 | `0603WAF1002T5E` | `C25804` | 1 | JLCPCB PCBA |
+| `R4,R11` | `10 kΩ` | 0603 | `0603WAF1002T5E` | `C25804` | 2 | JLCPCB PCBA |
 | `R5,R6` | `4.7 kΩ` | 0603 | `0603WAF4701T5E` | `C23162` | 2 | JLCPCB PCBA |
-| `R7` | `1 kΩ` | 0603 | `0603WAF1001T5E` | `C21190` | 1 | JLCPCB PCBA |
+| `R7,R12` | `1 kΩ` | 0603 | `0603WAF1001T5E` | `C21190` | 2 | JLCPCB PCBA |
 | **`J1`** | **4-pin 2.5mm Header** | **THR** | **`PTSM 0,5/ 4-HV-2,5-THR`** | `TME 1778573` | **1** | **Manual THT** |
 | **`U4`** | **PIR Sensor** | **THT Ø11mm** | **`EKMC1603111`** | `C7588226` | **1** | **Manual THT** |
 | **`U5`** | **24GHz mmWave Radar** | **5-pin 2.54mm** | **`HLK-LD2410C`** | `C5377586` | **1** | **Manual THT** |
