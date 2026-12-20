@@ -8,14 +8,16 @@
 //! - GPIO6  : UART1_TX -> 1k anti-backpower -> HLK-LD2410C RXD (256000 baud)
 //! - GPIO7  : UART1_RX <- HLK-LD2410C TXD (256000 baud)
 //! - GPIO18 : STATUS_LED (diagnostic, off during normal run)
-//! - GPIO19 : WDT_DIS (J2 2-pin jumper to GND + 10k R13 pull-up: Low/inserted = WDT disabled for debug)
+//! - GPIO19 : WDT_WDI -> External HW Watchdog U10 (TPS3823-33DBVR, 1.6 s timeout, 2.93 V BOD)
+//!            Remove physical jumper J2 (WDT_EN) to isolate U10 /RESET from EN during JTAG debug.
 //! - GPIO20 : SENS_3V3_EN -> U9 TLV75533PDBV EN (+3V3_SENS with active output discharge)
 //! - GPIO21 : RADAR_5V_EN -> Q2/Q1 high-side switch (+5V_RADAR with 10k discharge)
 //!
-//! Two-level Hardware Watchdog with All-Task ALIVE Supervision:
-//! 1. Silicon MCU WDT (TIMG0 MWDT, 15 s): fed every 5 s ONLY when ALL 5 supervised tasks
-//!    (wifi, pir, radar, i2c, fusion) have checked into ALIVE_BITS within the window.
-//!    Disabled automatically whenever debug jumper J2 (WDT_DIS, GPIO19) is inserted (Low).
+//! External Silicon HW Watchdog + All-Task ALIVE Supervision:
+//! 1. U10 (TPS3823-33DBVR): toggled on GPIO19 (WDT_WDI) every 400 ms while ALL 5 tasks
+//!    (wifi, pir, radar, i2c, fusion) check into ALIVE_BITS within every 5 s window.
+//!    If any task hangs, toggling stops -> U10 asserts 200 ms hard RESET on EN within 1.6 s.
+//!    In ROM bootloader / USB-JTAG flashing, GPIO19 is Hi-Z so TPS3823 auto-pauses.
 //! 2. Sensor-rail HW power-cycle watchdog (watchdog_task):
 //!    - Power-cycles +3V3_SENS (GPIO20 Low 250 ms -> High) after 3 consecutive I2C errors.
 //!    - Power-cycles +5V_RADAR (GPIO21 Low 300 ms -> High) if UART1 silent > 10 s.
@@ -43,9 +45,8 @@ use esp_backtrace as _;
 use esp_hal::clock::CpuClock;
 use esp_hal::gpio::{Input, Level, Output, Pull};
 use esp_hal::i2c::master::{Config as I2cConfig, I2c};
-use esp_hal::peripherals::TIMG0;
 use esp_hal::rng::Rng;
-use esp_hal::timer::timg::{MwdtStage, TimerGroup, Wdt};
+use esp_hal::timer::timg::TimerGroup;
 use esp_hal::uart::{Config as UartConfig, Uart};
 use esp_wifi::wifi::{
     ClientConfiguration, Configuration, PowerSaveMode, WifiController, WifiDevice, WifiEvent,
@@ -68,7 +69,9 @@ const ALIVE_FUSION: u32 = 1 << 4;
 const REQUIRED_ALIVE_MASK: u32 =
     ALIVE_WIFI | ALIVE_PIR | ALIVE_RADAR | ALIVE_I2C | ALIVE_FUSION;
 
-const WDT_SUPERVISION_PERIOD_SECS: u64 = 5;
+// TPS3823-33DBVR timeout is 0.9 s min / 1.6 s typ -> toggle WDI every 400 ms
+const WDI_TOGGLE_MS: u64 = 400;
+const ALIVE_WINDOW_TICKS: u32 = 12; // 12 * 400 ms = 4.8 s supervision window
 const I2C_FAIL_RESET_THRESHOLD: u32 = 3;
 const RADAR_SILENCE_RESET_MS: u32 = 10_000;
 const RADAR_RESET_COOLDOWN_MS: u32 = 15_000;
@@ -104,18 +107,10 @@ async fn main(spawner: Spawner) {
     let timg1 = TimerGroup::new(peripherals.TIMG1);
     esp_hal_embassy::init(timg0.timer0);
 
-    // Hardware WDT Disable jumper (J2 on GPIO19: Low = jumper inserted -> WDT disabled for debug)
-    let wdt_dis_pin = Input::new(peripherals.GPIO19, Pull::Up);
-
-    // Configure hardware MCU watchdog (TIMG0 MWDT, 15 s silicon reset); only enable if J2 is open
-    let mut hw_wdt = timg0.wdt;
-    hw_wdt.set_timeout(MwdtStage::Stage0, esp_hal::time::Duration::from_secs(15));
-    if wdt_dis_pin.is_high() {
-        hw_wdt.enable();
-        hw_wdt.feed();
-    } else {
-        hw_wdt.disable();
-    }
+    // External HW Watchdog WDI pin (U10 TPS3823-33DBVR on GPIO19)
+    // Remained Hi-Z during ROM boot (TPS3823 paused); driving it now arms the 1.6 s HW timer.
+    let mut wdt_wdi = Output::new(peripherals.GPIO19, Level::Low);
+    wdt_wdi.toggle();
 
     let mut status_led = Output::new(peripherals.GPIO18, Level::Low);
     status_led.set_low(); // Diagnostic LED off during normal operation
@@ -127,9 +122,7 @@ async fn main(spawner: Spawner) {
     sens_3v3_en.set_high(); // Enable U9 (+3V3_SENS: PIR, VEML7700, SCD41, SGP41 + I2C pull-ups)
     radar_5v_en.set_high(); // Enable Q1/Q2 (+5V_RADAR: HLK-LD2410C)
     Timer::after(Duration::from_millis(50)).await; // Wait for rails & I2C pull-ups to stabilize
-    if wdt_dis_pin.is_high() {
-        hw_wdt.feed();
-    }
+    wdt_wdi.toggle();
 
     // Wi-Fi init (strictly WIFI_PS_NONE for <5 ms UDP latency)
     let mut rng = Rng::new(peripherals.RNG);
@@ -137,6 +130,7 @@ async fn main(spawner: Spawner) {
     let (wifi_iface, mut wifi_ctrl) =
         esp_wifi::wifi::new_with_mode(&wifi_init, peripherals.WIFI, WifiStaDevice).unwrap();
     let _ = wifi_ctrl.set_power_saving(PowerSaveMode::None);
+    wdt_wdi.toggle();
 
     let net_config = embassy_net::Config::dhcpv4(Default::default());
     let seed = (rng.random() as u64) << 32 | (rng.random() as u64);
@@ -173,7 +167,7 @@ async fn main(spawner: Spawner) {
     spawner.spawn(i2c_sensors_task(i2c0)).ok();
     spawner.spawn(fusion_and_net_task(stack)).ok();
     spawner
-        .spawn(watchdog_task(hw_wdt, wdt_dis_pin, sens_3v3_en, radar_5v_en))
+        .spawn(watchdog_task(wdt_wdi, sens_3v3_en, radar_5v_en))
         .ok();
 }
 
@@ -415,54 +409,48 @@ async fn fusion_and_net_task(stack: embassy_net::Stack<'static>) {
     }
 }
 
-/// Task 7: ALIVE Supervision + Two-level Hardware Watchdog (bypassed when J2 WDT_DIS is inserted).
+/// Task 7: External TPS3823-33DBVR HW Watchdog driver + All-Task ALIVE Supervision + Rail Recovery.
 #[embassy_executor::task]
 async fn watchdog_task(
-    mut hw_wdt: Wdt<TIMG0>,
-    wdt_dis_pin: Input<'static>,
+    mut wdt_wdi: Output<'static>,
     mut sens_3v3_en: Output<'static>,
     mut radar_5v_en: Output<'static>,
 ) {
-    let mut wdt_enabled = wdt_dis_pin.is_high();
+    let mut ticks: u32 = 0;
+    let mut system_healthy = true;
     let mut last_radar_reset_ms: u32 = 0;
 
     loop {
-        Timer::after(Duration::from_secs(WDT_SUPERVISION_PERIOD_SECS)).await;
+        Timer::after(Duration::from_millis(WDI_TOGGLE_MS)).await;
+        ticks += 1;
 
-        // Debug jumper J2 (GPIO19): Low = jumper inserted -> disable both MCU WDT & rail resets
-        if wdt_dis_pin.is_low() {
-            if wdt_enabled {
-                hw_wdt.disable();
-                wdt_enabled = false;
-            }
-            ALIVE_BITS.store(0, Ordering::Relaxed);
-            continue;
-        } else if !wdt_enabled {
-            hw_wdt.enable();
-            hw_wdt.feed();
-            wdt_enabled = true;
-            ALIVE_BITS.store(0, Ordering::Relaxed);
-            continue;
+        // Evaluate All-Task ALIVE Supervision every 4.8 s (12 * 400 ms)
+        if ticks >= ALIVE_WINDOW_TICKS {
+            ticks = 0;
+            let seen = ALIVE_BITS.swap(0, Ordering::AcqRel);
+            system_healthy = (seen & REQUIRED_ALIVE_MASK) == REQUIRED_ALIVE_MASK;
         }
 
-        // 1. All-Task ALIVE Supervision: feed TIMG0 MWDT ONLY if ALL 5 tasks checked in!
-        let seen = ALIVE_BITS.swap(0, Ordering::AcqRel);
-        if (seen & REQUIRED_ALIVE_MASK) == REQUIRED_ALIVE_MASK {
-            hw_wdt.feed();
+        // Toggle external TPS3823-33DBVR WDI ONLY while all 5 tasks are alive!
+        // If any task stalls, toggling stops -> U10 asserts 200 ms hard RESET within 1.6 s.
+        if system_healthy {
+            wdt_wdi.toggle();
         }
-        // If any task bit is missing, hw_wdt.feed() is intentionally skipped -> silicon reset at 15 s!
 
-        // 2. Hard power-cycle +3V3_SENS (U9 active discharge) if I2C bus stalls
+        // Hard power-cycle +3V3_SENS (U9 active discharge) if I2C bus stalls
         if I2C_FAIL_STREAK.load(Ordering::Relaxed) >= I2C_FAIL_RESET_THRESHOLD {
             sens_3v3_en.set_low();
             Timer::after(Duration::from_millis(250)).await;
             sens_3v3_en.set_high();
+            if system_healthy {
+                wdt_wdi.toggle();
+            }
             Timer::after(Duration::from_millis(50)).await;
             I2C_FAIL_STREAK.store(0, Ordering::Relaxed);
             I2C_REINIT.signal(());
         }
 
-        // 3. Hard power-cycle +5V_RADAR (Q1/Q2 + 10k bleed) if radar UART stops
+        // Hard power-cycle +5V_RADAR (Q1/Q2 + 10k bleed) if radar UART stops
         let now_ms = Instant::now().as_millis() as u32;
         let last_rx = RADAR_LAST_RX_MS.load(Ordering::Relaxed);
         if now_ms.wrapping_sub(last_rx) > RADAR_SILENCE_RESET_MS
@@ -471,6 +459,9 @@ async fn watchdog_task(
             radar_5v_en.set_low();
             Timer::after(Duration::from_millis(300)).await;
             radar_5v_en.set_high();
+            if system_healthy {
+                wdt_wdi.toggle();
+            }
             Timer::after(Duration::from_millis(100)).await;
             let t = Instant::now().as_millis() as u32;
             RADAR_LAST_RX_MS.store(t, Ordering::Relaxed);

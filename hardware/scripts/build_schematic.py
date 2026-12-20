@@ -99,6 +99,7 @@ SYMBOLS_SPEC = [
     ("Switch", "SW_Push"),
     ("Regulator_Switching", "LMR36510ADDA"),
     ("Regulator_Linear", "TLV75533PDBV"),
+    ("Power_Supervisor", "TPS3823-xxDBV"),
     ("Transistor_FET", "AO3401A"),
     ("Transistor_FET", "Q_NMOS_GSD"),
     ("RF_Module", "ESP32-C6-MINI-1"),
@@ -596,7 +597,7 @@ stub_label(u3["23"], -15.24, "BOOT")        # GPIO9
 # Right-side signals on U3
 stub_label(u3["17"], 15.24, "USB_D-")       # GPIO12
 stub_label(u3["18"], 15.24, "USB_D+")       # GPIO13
-stub_label(u3["25"], 15.24, "WDT_DIS")      # GPIO19 -> J2 WDT disable jumper (Low = disable WDT)
+stub_label(u3["25"], 15.24, "WDT_WDI")      # GPIO19 -> U10 TPS3823-33DBVR WDI (toggle < 1.6 s)
 stub_label(u3["26"], 15.24, "SENS_3V3_EN")  # GPIO20 -> U9 EN (+3V3_SENS)
 stub_label(u3["27"], 15.24, "RADAR_5V_EN")  # GPIO21 -> Q2 gate (+5V_RADAR)
 
@@ -652,19 +653,30 @@ sb.label("BOOT", (sw1_l[0] - 5.08, sw1_l[1]))
 sb.wire(sw1_r, (sw1_r[0] + 5.08, sw1_r[1]))
 sb.add_pwr("GND", sw1_r[0] + 5.08, sw1_r[1])
 
-# Debug Watchdog Disable Jumper (J2: insert shunt = WDT_DIS Low -> disable WDT for debug)
-j2 = sb.add_comp("Connector_Generic:Conn_01x02", "J2", "WDT_DIS", 287.02, 127.00, rot=0,
+# External Hardware Watchdog & 2.93V Brown-Out Supervisor (U10 TPS3823-33DBVR + J2 WDT_EN jumper)
+# Remove J2 shunt to physically isolate /RESET from ESP32-C6 EN during JTAG debugging.
+u10 = sb.add_comp("Power_Supervisor:TPS3823-xxDBV", "U10", "TPS3823-33DBVR", 281.94, 152.40, rot=0,
+                  footprint="Package_TO_SOT_SMD:SOT-23-5", lcsc="C53437", mpn="TPS3823-33DBVR")
+sb.add_pwr("+3V3", u10["5"][0], u10["5"][1])
+sb.add_pwr("GND", u10["2"][0], u10["2"][1])
+c23 = sb.add_comp("Device:C", "C23", "100nF", 271.78, 139.70, rot=0,
+                  footprint="Capacitor_SMD:C_0603_1608Metric", lcsc="C14663", mpn="CL10B104KB8NNNC")
+sb.wire_ortho(c23["1"], u10["5"], horiz_first=False)
+sb.junction(u10["5"])
+sb.add_pwr("GND", c23["2"][0], c23["2"][1])
+sb.no_connect(u10["3"])  # ~MR has internal 52k pull-up
+stub_label(u10["4"], -7.62, "WDT_WDI")
+# 1k series resistor R13 (prevents push-pull contention with J3 RESET) -> J2 WDT_EN jumper -> RESET (EN)
+r13 = sb.add_comp("Device:R", "R13", "1k", 297.18, u10["1"][1], rot=90,
+                  footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C21190", mpn="0603WAF1001T5E")
+r13_l, r13_r = lr_pins(r13)
+sb.wire(u10["1"], r13_l)
+j2 = sb.add_comp("Connector_Generic:Conn_01x02", "J2", "WDT_EN", 309.88, u10["1"][1], rot=0,
                  footprint="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left",
                  lcsc="C2685143", mpn="PM254-1-02-S-8.5")
-sb.wire(j2["1"], (j2["1"][0] - 12.70, j2["1"][1]))
-sb.label("WDT_DIS", (j2["1"][0] - 12.70, j2["1"][1]))
-r13 = sb.add_comp("Device:R", "R13", "10k", j2["1"][0] - 5.08, j2["1"][1] - 7.62, rot=0,
-                  footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C25804", mpn="0603WAF1002T5E")
-sb.add_pwr("+3V3", r13["1"][0], r13["1"][1])
-sb.wire(r13["2"], (j2["1"][0] - 5.08, j2["1"][1]))
-sb.junction((j2["1"][0] - 5.08, j2["1"][1]))
-sb.wire(j2["2"], (j2["2"][0] - 7.62, j2["2"][1]))
-sb.add_pwr("GND", j2["2"][0] - 7.62, j2["2"][1])
+sb.wire(r13_r, j2["1"])
+sb.wire(j2["2"], (j2["2"][0] - 5.08, j2["2"][1]))
+sb.label("RESET", (j2["2"][0] - 5.08, j2["2"][1]))
 
 # ==============================================================================
 # BLOCK 6: SENSORS (PIR EKMC1603111, RADAR HLK-LD2410C, LUX VEML7700-TT)

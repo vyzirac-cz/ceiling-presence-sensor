@@ -12,6 +12,10 @@ fp-info-cache
 firmware/target/
 **/*.rs.bk
 
+# Security — NEVER commit Secure Boot signing keys
+*.pem
+secure_boot_signing_key*
+
 # OS / editor
 .DS_Store
 __pycache__/

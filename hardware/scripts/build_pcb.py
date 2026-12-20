@@ -263,11 +263,13 @@ def main():
         "R7":  (89.0,  84.5,   0, "B"),
         "D3":  (92.5,  84.5,   0, "B"),
 
-        # BOTTOM (B.Cu) Debug JST-SH 6-pin + BOOT button + WDT_DIS jumper (J2 + R13)
+        # BOTTOM (B.Cu) Debug JST-SH 6-pin + BOOT button + External HW Watchdog (U10 TPS3823-33DBVR + J2 WDT_EN)
         "J3":  (98.0,  80.8,   0, "B"),
         "SW1": (107.5, 80.8,   0, "B"),
-        "J2":  (107.5, 119.0,  0, "B"),   # 2.54mm SMD 1x2 WDT disable jumper (insert shunt = WDT off)
-        "R13": (104.0, 120.5,  0, "B"),   # 10k pull-up for WDT_DIS (GPIO19)
+        "U10": (79.5,  101.5,  0, "B"),   # TPS3823-33DBVR HW watchdog + 2.93V supervisor (1.6s timeout)
+        "C23": (79.5,  98.2,   0, "B"),   # 100nF U10 decoupling
+        "J2":  (110.0, 119.3,  0, "B"),   # 2.54mm SMD 1x2 WDT_EN jumper (clear of J1 & D1 housings!)
+        "R13": (83.0,  100.2, 90, "B"),   # 1k series on U10 /RESET -> J2 -> RESET (right next to U10)
 
         # BOTTOM (B.Cu) 5V -> 3.3V MCU LDO (always-on) + Switched +3V3_SENS LDO (U9) + Switched +5V_RADAR (Q1/Q2)
         "U2":  (97.0,  92.5,   0, "B"),
@@ -338,7 +340,7 @@ def main():
         # Keep silkscreen clean and DRC-compliant (>= 0.8mm height, hide refs on crowded passives if needed)
         fp.Reference().SetTextSize(pt(0.8, 0.8))
         fp.Reference().SetTextThickness(int(0.15 * MM))
-        fp.Reference().SetVisible(ref in ("U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "Q1", "Q2", "J1", "J2", "J3", "SW1", "F1", "D1", "D2", "L1"))
+        fp.Reference().SetVisible(ref in ("U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "U10", "Q1", "Q2", "J1", "J2", "J3", "SW1", "F1", "D1", "D2", "L1"))
         fp.Value().SetVisible(False)
         for pad in fp.Pads():
             nname = pad_net_map.get((ref, pad.GetName()))
