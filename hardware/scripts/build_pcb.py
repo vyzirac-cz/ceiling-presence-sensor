@@ -268,7 +268,7 @@ def main():
         "SW1": (107.5, 80.8,   0, "B"),
         "U10": (79.5,  101.5,  0, "B"),   # TPS3823-33DBVR HW watchdog + 2.93V supervisor (1.6s timeout)
         "C23": (79.5,  98.2,   0, "B"),   # 100nF U10 decoupling
-        "J2":  (110.0, 119.3,  0, "B"),   # 2.54mm SMD 1x2 WDT_EN jumper (clear of J1 & D1 housings!)
+        "J2":  (109.2, 118.5,  0, "B"),   # 2.54mm SMD 1x2 WDT_EN jumper (clear of J1, D1 & board edge!)
         "R13": (83.0,  100.2, 90, "B"),   # 1k series on U10 /RESET -> J2 -> RESET (right next to U10)
 
         # BOTTOM (B.Cu) 5V -> 3.3V MCU LDO (always-on) + Switched +3V3_SENS LDO (U9) + Switched +5V_RADAR (Q1/Q2)
