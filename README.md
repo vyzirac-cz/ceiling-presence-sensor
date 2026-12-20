@@ -14,7 +14,7 @@
 | **3D CAD (FreeCAD Enclosure)** | [loxone-presence-sensor.step](hardware/step/loxone-presence-sensor.step) |
 | **EMC & PI Audit** | [EMC & Power-Integrity Audit Summary](#emc--power-integrity-audit-summary) (`0` `In1.Cu` cuts, `47` GND vias, `0` electrical DRC errors) |
 | **ERC / DRC Reports** | [ERC Report (0 errors)](hardware/erc_report.rpt) · [DRC Report (0 electrical errors)](hardware/drc_report.rpt) |
-| **Rust `no_std` Firmware** | [main.rs](firmware/src/main.rs) · [fusion.rs](firmware/src/fusion.rs) · [ld2410.rs](firmware/src/ld2410.rs) · [veml7700.rs](firmware/src/veml7700.rs) · [air_quality.rs](firmware/src/air_quality.rs) · [loxone_udp.rs](firmware/src/loxone_udp.rs) |
+| **Rust `no_std` Firmware** | [main.rs](firmware/src/main.rs) · [fusion.rs](firmware/src/fusion.rs) · [ld2410.rs](firmware/src/ld2410.rs) · [veml7700.rs](firmware/src/veml7700.rs) · [air_quality.rs](firmware/src/air_quality.rs) · [ota.rs](firmware/src/ota.rs) · [loxone_udp.rs](firmware/src/loxone_udp.rs) |
 
 ---
 
@@ -155,11 +155,14 @@ Runs 7 cooperative async Embassy tasks on the single RISC-V core with **All-Task
 3. **Sensor-Rail Power-Cycle Watchdog (`watchdog_task`):**
    - Pulls `GPIO20` (`SENS_3V3_EN`) `Low` for `250 ms` (`U9` active discharge) after `3` consecutive I2C errors, then re-initializes `VEML7700` + optional `SCD41`/`SGP41`.
    - Pulls `GPIO21` (`RADAR_5V_EN`) `Low` for `300 ms` (`R11` `10 kΩ` bleed) if `HLK-LD2410C` UART1 goes silent for `> 10 s`.
-4. **Secure Boot V2 (ECDSA-P256) Pipeline:** prepared in [partitions.csv](firmware/partitions.csv) and [sign_and_flash.sh](firmware/scripts/sign_and_flash.sh) (`keygen` → `sign` → `flash`; `*.pem` is `.gitignore`d — never commit private keys; note that burning ESP32-C6 Secure Boot / Flash Encryption eFuses is irreversible).
+4. **Secure Boot V2 + Authenticated PC-Push Wi-Fi OTA (`ota.rs`, TCP `:8080`):**
+   - Challenge-response authentication using a fresh **32-byte hardware TRNG nonce** + constant-time **HMAC-SHA256** (`OTA_PSK`) verified *before* any flash erase (plus `5 s` rate-limit backoff on failed auth), full-stream **SHA-256** integrity check, and **ECDSA-P256 Secure Boot V2** verification by the bootloader on reboot.
+   - Automatic **anti-brick rollback**: `watchdog_task` confirms `otadata` as `Valid` only after `~30 s` (`6` healthy ALIVE windows); any crash triggers `U10` (`TPS3823`) reset → automatic rollback to the previous slot.
+   - Push from your PC: `OTA_PSK="YourSecret" ./scripts/sign_and_flash.sh ota <sensor_ip>` (see [partitions.csv](firmware/partitions.csv) and [sign_and_flash.sh](firmware/scripts/sign_and_flash.sh)).
 
 ```bash
 cd firmware
-WIFI_SSID="YourSSID" WIFI_PASSWORD="YourPassword" ROOM_ID="obyvak" cargo run --release
+WIFI_SSID="YourSSID" WIFI_PASSWORD="YourPassword" OTA_PSK="YourOtaSecret" ROOM_ID="obyvak" cargo run --release
 ```
 - Target: `riscv32imac-unknown-none-elf` (`esp-hal` + `embassy`, `PowerSaveMode::None`)
 - UDP telemetry on port `7000`: `<room_id>_p=<0|1>;<room_id>_l=<lux>` (+ optional `;<room_id>_co2=<ppm>;<room_id>_voc=<raw>`, `40 ms` edge duplicate + `20 s` heartbeat)

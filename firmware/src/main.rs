@@ -29,6 +29,7 @@ mod air_quality;
 mod fusion;
 mod ld2410;
 mod loxone_udp;
+mod ota;
 mod veml7700;
 
 use core::net::Ipv4Addr;
@@ -57,6 +58,7 @@ use static_cell::StaticCell;
 const WIFI_SSID: &str = env!("WIFI_SSID");
 const WIFI_PASSWORD: &str = env!("WIFI_PASSWORD");
 const ROOM_ID: &str = env!("ROOM_ID");
+const OTA_PSK: &str = env!("OTA_PSK");
 const LOXONE_PORT: u16 = 7000;
 const LOXONE_IP: Ipv4Addr = Ipv4Addr::new(192, 168, 1, 10);
 
@@ -166,6 +168,7 @@ async fn main(spawner: Spawner) {
     spawner.spawn(radar_task(uart1, radar_out_pin)).ok();
     spawner.spawn(i2c_sensors_task(i2c0)).ok();
     spawner.spawn(fusion_and_net_task(stack)).ok();
+    spawner.spawn(ota_server_task(stack, rng)).ok();
     spawner
         .spawn(watchdog_task(wdt_wdi, sens_3v3_en, radar_5v_en))
         .ok();
@@ -409,7 +412,25 @@ async fn fusion_and_net_task(stack: embassy_net::Stack<'static>) {
     }
 }
 
-/// Task 7: External TPS3823-33DBVR HW Watchdog driver + All-Task ALIVE Supervision + Rail Recovery.
+/// Task 7: Authenticated PC-Push Wi-Fi OTA Server (TCP :8080, HMAC-SHA256 + TRNG nonce).
+#[embassy_executor::task]
+async fn ota_server_task(stack: embassy_net::Stack<'static>, mut rng: Rng) {
+    let mut rx_buf = [0u8; 2048];
+    let mut tx_buf = [0u8; 256];
+    loop {
+        let mut socket = embassy_net::tcp::TcpSocket::new(stack, &mut rx_buf, &mut tx_buf);
+        socket.set_timeout(Some(Duration::from_secs(15)));
+        if socket.accept(ota::OTA_PORT).await.is_ok() {
+            if ota::handle_ota_session(&mut socket, &mut rng, OTA_PSK.as_bytes()).await {
+                esp_hal::reset::software_reset();
+            }
+        }
+        socket.close();
+        Timer::after(Duration::from_millis(200)).await;
+    }
+}
+
+/// Task 8: External TPS3823-33DBVR HW Watchdog driver + All-Task ALIVE Supervision + Rail Recovery.
 #[embassy_executor::task]
 async fn watchdog_task(
     mut wdt_wdi: Output<'static>,
@@ -417,6 +438,8 @@ async fn watchdog_task(
     mut radar_5v_en: Output<'static>,
 ) {
     let mut ticks: u32 = 0;
+    let mut healthy_windows: u32 = 0;
+    let mut ota_confirmed = false;
     let mut system_healthy = true;
     let mut last_radar_reset_ms: u32 = 0;
 
@@ -428,7 +451,19 @@ async fn watchdog_task(
         if ticks >= ALIVE_WINDOW_TICKS {
             ticks = 0;
             let seen = ALIVE_BITS.swap(0, Ordering::AcqRel);
-            system_healthy = (seen & REQUIRED_ALIVE_MASK) == REQUIRED_ALIVE_MASK;
+            if ota::OTA_IN_PROGRESS.load(Ordering::Acquire) {
+                system_healthy = true;
+            } else {
+                system_healthy = (seen & REQUIRED_ALIVE_MASK) == REQUIRED_ALIVE_MASK;
+                if system_healthy && !ota_confirmed {
+                    healthy_windows += 1;
+                    // After ~30 s (6 healthy windows) confirm OTA image valid (cancels rollback)
+                    if healthy_windows >= 6 {
+                        ota::confirm_running_image_valid();
+                        ota_confirmed = true;
+                    }
+                }
+            }
         }
 
         // Toggle external TPS3823-33DBVR WDI ONLY while all 5 tasks are alive!
