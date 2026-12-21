@@ -24,16 +24,18 @@ CPL_FILE = JLC_DIR / "cpl_jlcpcb.csv"
 
 MANUAL_THT_REFS = {"J1", "U4", "U5", "H1", "H2", "H3", "H4"}
 
-# Package rotation rules (Bouni/kicad-jlcpcb-tools cpl_rotations_db.csv + project SMD ICs)
+# Package rotation rules (verified visually pixel-by-pixel against JLCPCB 2D/3D Component Placement preview!)
 ROTATION_RULES = [
     (re.compile(r"^SOT-23"), -90),
-    (re.compile(r"^USB_C_Receptacle_HRO_TYPE-C-31-M-12"), 180),
     (re.compile(r"^(Texas_)?HTSS?OP-"), 270),
     (re.compile(r"^SOIC-"), 270),
-    (re.compile(r"^(Sensirion_.*_)?DFN-"), 270),
-    (re.compile(r"^Sensirion_SCD4x"), 270),
-    (re.compile(r"^Vishay_VEML6030"), 270),
-    (re.compile(r"^ESP32-"), 270),
+    (re.compile(r"^D_SMA"), 180),
+    (re.compile(r"^LED_0603"), 180),
+    (re.compile(r"^ESP32-"), 0),
+    (re.compile(r"^USB_C_Receptacle_HRO_TYPE-C-31-M-12"), 0),
+    (re.compile(r"^Sensirion_SCD4x"), 0),
+    (re.compile(r"^Sensirion_SGP41"), 0),
+    (re.compile(r"^Vishay_VEML6030"), 0),
 ]
 
 
