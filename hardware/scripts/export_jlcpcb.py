@@ -36,6 +36,7 @@ ROTATION_RULES = [
     (re.compile(r"^Sensirion_SCD4x"), 0),
     (re.compile(r"^Sensirion_SGP41"), 0),
     (re.compile(r"^Vishay_VEML6030"), 0),
+    (re.compile(r"^HiLink_HLK-LD2410C"), 180),
 ]
 
 

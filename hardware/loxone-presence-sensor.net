@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/vyzirac/git/ceiling-presence-sensor/hardware/loxone-presence-sensor.kicad_sch")
-		(date "2026-12-21T14:55:17")
+		(date "2026-12-21T15:40:50")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -5317,9 +5317,9 @@
 			(footprint "loxone_presence:HiLink_HLK-LD2410C")
 			(fields
 				(field
-					(name "LCSC") "C5377586")
+					(name "LCSC") "C19723500")
 				(field
-					(name "MPN") "HLK-LD2410C")
+					(name "MPN") "HLK-LD2410C-P")
 				(field
 					(name "Footprint") "loxone_presence:HiLink_HLK-LD2410C")
 				(field
@@ -5336,11 +5336,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C5377586")
+				(value "C19723500")
 			)
 			(property
 				(name "MPN")
-				(value "HLK-LD2410C")
+				(value "HLK-LD2410C-P")
 			)
 			(property
 				(name "Sheetname")

@@ -771,7 +771,7 @@ for cap in (c28, c14):
 
 # 6b. 24GHz mmWave Radar HLK-LD2410C (U5, powered from switched +5V_RADAR + 1k series R12 on RXD)
 u5 = sb.add_comp("loxone_presence:HLK-LD2410C", "U5", "HLK-LD2410C", 48.26, 139.70, rot=0,
-                 footprint="loxone_presence:HiLink_HLK-LD2410C", lcsc="C5377586", mpn="HLK-LD2410C")
+                 footprint="loxone_presence:HiLink_HLK-LD2410C", lcsc="C19723500", mpn="HLK-LD2410C-P")
 sb.wire(u5["5"], (u5["5"][0], u5["5"][1] - 2.54))
 sb.label("+5V_RADAR", (u5["5"][0], u5["5"][1] - 2.54))
 sb.add_pwr("GND", u5["4"][0], u5["4"][1])
