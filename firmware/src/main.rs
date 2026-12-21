@@ -128,7 +128,7 @@ async fn main(spawner: Spawner) {
 
     // Wi-Fi init (strictly WIFI_PS_NONE for <5 ms UDP latency)
     let mut rng = Rng::new(peripherals.RNG);
-    let wifi_init = esp_wifi::init(timg1.timer0, rng, peripherals.RADIO_CLK).unwrap();
+    let wifi_init = esp_wifi::init(timg1.timer0, rng.clone(), peripherals.RADIO_CLK).unwrap();
     let (wifi_iface, mut wifi_ctrl) =
         esp_wifi::wifi::new_with_mode(&wifi_init, peripherals.WIFI, WifiStaDevice).unwrap();
     let _ = wifi_ctrl.set_power_saving(PowerSaveMode::None);
@@ -282,12 +282,13 @@ async fn radar_task(mut uart: Uart<'static, esp_hal::Async>, radar_out: Input<'s
     }
 }
 
-/// Task 5: I2C0 sensors on +3V3_SENS (VEML7700 + optional SCD41/SGP41, ALIVE_I2C <= 3 s).
+/// Task 5: I2C0 sensors on +3V3_SENS (VEML6030 + optional SCD41/SGP41, ALIVE_I2C <= 3 s).
 /// Re-initializes automatically when watchdog_task power-cycles +3V3_SENS.
 #[embassy_executor::task]
 async fn i2c_sensors_task(mut i2c: I2c<'static, esp_hal::Blocking>) {
     let mut scd41_present = false;
     let mut sgp41_present = false;
+    let mut sgp41_cond_remaining: u8 = 0;
     let mut need_init = true;
     let mut raw2 = [0u8; 2];
     let mut raw3 = [0u8; 3];
@@ -302,14 +303,19 @@ async fn i2c_sensors_task(mut i2c: I2c<'static, esp_hal::Blocking>) {
             scd41_present = i2c
                 .write(air_quality::SCD41_ADDR, &air_quality::SCD41_START_PERIODIC)
                 .is_ok();
+            // SGP41 datasheet mandates running execute_conditioning (0x2612) for <= 10 s after power-on
             sgp41_present = i2c
-                .write(air_quality::SGP41_ADDR, &air_quality::SGP41_MEASURE_RAW)
+                .write(
+                    air_quality::SGP41_ADDR,
+                    &air_quality::SGP41_EXECUTE_CONDITIONING,
+                )
                 .is_ok();
+            sgp41_cond_remaining = if sgp41_present { 2 } else { 0 }; // +2 cycles x 3 s = 6..9 s <= 10 s
             Timer::after(Duration::from_millis(120)).await;
             need_init = false;
         }
 
-        // Primary lux sensor (VEML7700) — drives I2C bus health counter
+        // Primary lux sensor (VEML6030 @ 0x10) — drives I2C bus health counter
         if i2c
             .write_read(veml7700::VEML7700_ADDR, &[veml7700::data_reg()], &mut raw2)
             .is_ok()
@@ -320,39 +326,52 @@ async fn i2c_sensors_task(mut i2c: I2c<'static, esp_hal::Blocking>) {
             I2C_FAIL_STREAK.fetch_add(1, Ordering::Relaxed);
         }
 
-        // Optional SCD41 CO2 (0x62)
+        // Optional SCD41 CO2 (0x62) — Sensirion Table 12 requires >= 1 ms between command write and read!
         if scd41_present
             && i2c
-                .write_read(
-                    air_quality::SCD41_ADDR,
-                    &air_quality::SCD41_DATA_READY,
-                    &mut raw3,
-                )
-                .is_ok()
-            && air_quality::scd41_is_ready(raw3)
-            && i2c
-                .write_read(
-                    air_quality::SCD41_ADDR,
-                    &air_quality::SCD41_READ_MEAS,
-                    &mut raw9,
-                )
+                .write(air_quality::SCD41_ADDR, &air_quality::SCD41_DATA_READY)
                 .is_ok()
         {
-            if let Some(co2) = air_quality::scd41_decode_co2(raw9) {
-                CO2_PPM.store(co2 as u32, Ordering::Relaxed);
+            Timer::after(Duration::from_millis(2)).await;
+            if i2c.read(air_quality::SCD41_ADDR, &mut raw3).is_ok()
+                && air_quality::scd41_is_ready(raw3)
+                && i2c
+                    .write(air_quality::SCD41_ADDR, &air_quality::SCD41_READ_MEAS)
+                    .is_ok()
+            {
+                Timer::after(Duration::from_millis(2)).await;
+                if i2c.read(air_quality::SCD41_ADDR, &mut raw9).is_ok() {
+                    if let Some(co2) = air_quality::scd41_decode_co2(raw9) {
+                        CO2_PPM.store(co2 as u32, Ordering::Relaxed);
+                    }
+                }
             }
         }
 
-        // Optional SGP41 VOC (0x59)
-        if sgp41_present
-            && i2c
+        // Optional SGP41 VOC (0x59) — finish initial <= 10 s conditioning before measure_raw_signals
+        if sgp41_present {
+            if sgp41_cond_remaining > 0 {
+                sgp41_cond_remaining -= 1;
+                if i2c
+                    .write(
+                        air_quality::SGP41_ADDR,
+                        &air_quality::SGP41_EXECUTE_CONDITIONING,
+                    )
+                    .is_ok()
+                {
+                    Timer::after(Duration::from_millis(50)).await;
+                    let mut cond_voc = [0u8; 3];
+                    let _ = i2c.read(air_quality::SGP41_ADDR, &mut cond_voc);
+                }
+            } else if i2c
                 .write(air_quality::SGP41_ADDR, &air_quality::SGP41_MEASURE_RAW)
                 .is_ok()
-        {
-            Timer::after(Duration::from_millis(50)).await;
-            if i2c.read(air_quality::SGP41_ADDR, &mut raw6).is_ok() {
-                if let Some(voc) = air_quality::sgp41_decode_voc_raw(raw6) {
-                    VOC_RAW.store(voc as u32, Ordering::Relaxed);
+            {
+                Timer::after(Duration::from_millis(50)).await;
+                if i2c.read(air_quality::SGP41_ADDR, &mut raw6).is_ok() {
+                    if let Some(voc) = air_quality::sgp41_decode_voc_raw(raw6) {
+                        VOC_RAW.store(voc as u32, Ordering::Relaxed);
+                    }
                 }
             }
         }
@@ -415,7 +434,7 @@ async fn fusion_and_net_task(stack: embassy_net::Stack<'static>) {
 /// Task 7: Authenticated PC-Push Wi-Fi OTA Server (TCP :8080, HMAC-SHA256 + TRNG nonce).
 #[embassy_executor::task]
 async fn ota_server_task(stack: embassy_net::Stack<'static>, mut rng: Rng) {
-    let mut rx_buf = [0u8; 2048];
+    let mut rx_buf = [0u8; 4096];
     let mut tx_buf = [0u8; 256];
     loop {
         let mut socket = embassy_net::tcp::TcpSocket::new(stack, &mut rx_buf, &mut tx_buf);

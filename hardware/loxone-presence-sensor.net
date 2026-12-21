@@ -2,25 +2,25 @@
 	(version "E")
 	(design
 		(source "/home/vyzirac/git/ceiling-presence-sensor/hardware/loxone-presence-sensor.kicad_sch")
-		(date "2026-12-20T20:06:51")
+		(date "2026-12-21T07:03:26")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
 			(name "/")
 			(tstamps "/")
 			(title_block
-				(title "Loxone DIY Ceiling Presence Sensor (Tree Pass-Through + ESP32-C6)")
+				(title "DIY Ceiling Presence + Air Quality Sensor (ESP32-C6 + USB-C)")
 				(company "DIY / Antigravity")
-				(rev "1.0")
-				(date "2026-12-20")
+				(rev "2.1")
+				(date "2026-12-21")
 				(source "loxone-presence-sensor.kicad_sch")
 				(comment
 					(number "1")
-					(value "50mm 4-layer circular PCB | PIR EKMC1603111 + 24GHz HLK-LD2410C + VEML7700")
+					(value "50mm 4-layer circular PCB | PIR EKMC1601111 + 24GHz HLK-LD2410C + VEML6030 + SCD41/SGP41")
 				)
 				(comment
 					(number "2")
-					(value "24V->5V LMR36510ADDA + 5V->3.3V TLV75533PDBV | Mirrored PTSM pass-through")
+					(value "24V->5V LMR36510ADDA + USB-C OR-ing + Switched Sensor Rails + TPS3823 HW Watchdog")
 				)
 				(comment
 					(number "3")
@@ -4514,13 +4514,13 @@
 		)
 		(comp
 			(ref "U4")
-			(value "EKMC1603111")
+			(value "EKMC1601111")
 			(footprint "loxone_presence:Panasonic_EKMC1603111")
 			(fields
 				(field
-					(name "LCSC") "C7588226")
+					(name "LCSC") "C2684441")
 				(field
-					(name "MPN") "EKMC1603111")
+					(name "MPN") "EKMC1601111")
 				(field
 					(name "Footprint") "loxone_presence:Panasonic_EKMC1603111")
 				(field
@@ -4537,11 +4537,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C7588226")
+				(value "C2684441")
 			)
 			(property
 				(name "MPN")
-				(value "EKMC1603111")
+				(value "EKMC1601111")
 			)
 			(property
 				(name "Sheetname")
@@ -7181,8 +7181,8 @@
 			)
 			(node
 				(ref "D2")
-				(pin "1")
-				(pinfunction "A1_1")
+				(pin "2")
+				(pinfunction "A2_2")
 				(pintype "passive")
 			)
 			(node
@@ -7526,8 +7526,8 @@
 			)
 			(node
 				(ref "D2")
-				(pin "2")
-				(pinfunction "A2_2")
+				(pin "1")
+				(pinfunction "A1_1")
 				(pintype "passive")
 			)
 			(node

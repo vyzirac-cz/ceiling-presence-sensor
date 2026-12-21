@@ -51,7 +51,7 @@
 
 ### 3. Sensors (PIR + 24GHz Radar + Lux + Optional CO₂ / VOC)
 - Shared I2C bus (`GPIO0` SDA / `GPIO1` SCL): **top-view `VEML6030`** (`0x10`, `ADDR=GND`, `2×2×0.87 mm`, register-compatible with `VEML7700`) + optional **`SCD41`** CO₂ (`0x62`, local `C26` `10 µF` + `C18` `100 nF` for `205 mA` IR pulse) + optional **`SGP41`** VOC/NOx (`0x59`, `R17` `10 Ω` + `C19` `100 nF` VDD RC filter, `C27` `1 µF` VDDH, pin `4` tied to `GND`).
-- `U4` (`EKMC1603111` PIR) on `GPIO2` (sole `0→1` trigger, thermally isolated by milled PCB slot).
+- `U4` (`EKMC1601111` PIR, standard `Ø 9.5 mm` white lens / `Ø 11 mm` base) on `GPIO2` (sole `0→1` trigger, thermally isolated by milled PCB slot).
 - `U5` (`HLK-LD2410C` 24GHz mmWave) on `UART1` (`GPIO6/7`, `256000` baud) + backup `GPIO3`.
 
 ![Sensors and Air Quality Schematic](hardware/renders/review_03_sensors_aq.png)
@@ -70,7 +70,7 @@
 | Signal / Bus | ESP32-C6 Pin | Destination | Notes |
 | :--- | :--- | :--- | :--- |
 | `I2C_SDA` / `I2C_SCL` | `GPIO0` / `GPIO1` | `U6` (`0x10`), `U7` (`0x62`), `U8` (`0x59`) | `4.7 kΩ` pull-ups to `+3V3_SENS` (zero back-powering) |
-| `PIR_OUT` | `GPIO2` | `U4` (`EKMC1603111` pin 2) | Rising-edge wake / `0→1` trigger (on `+3V3_SENS`) |
+| `PIR_OUT` | `GPIO2` | `U4` (`EKMC1601111` pin 2) | Rising-edge wake / `0→1` trigger (on `+3V3_SENS`) |
 | `RADAR_OUT` | `GPIO3` | `U5` (`HLK-LD2410C` pin 3) | Binary presence backup (on `+5V_RADAR`) |
 | `UART1_TX` / `UART1_RX` | `GPIO6` / `GPIO7` | `U5` (`HLK-LD2410C` RXD via `R12` `1 kΩ` / TXD) | `256000` baud binary telemetry |
 | `USB_D-` / `USB_D+` | `GPIO12` / `GPIO13` | `J3` USB-C (`A7/B7`, `A6/B6`) | Native USB-Serial/JTAG flashing & debugging (`ΔL = 9.15 mm`) |
@@ -139,7 +139,7 @@ Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` P
 | `R7,R12,R13` | `1 kΩ` | 0603 | `0603WAF1001T5E` | `C21190` | 3 | JLCPCB PCBA |
 | `R17` | `10 Ω` (SGP41 RC) | 0603 | `0603WAF100JT5E` | `C22859` | 1 | JLCPCB PCBA |
 | **`J1`** | **4-pin 2.5mm Header** | **THR** | **`PTSM 0,5/ 4-HV-2,5-THR`** | `TME 1778573` | **1** | **Manual THT** |
-| **`U4`** | **PIR Sensor** | **THT Ø11mm** | **`EKMC1603111`** | `C7588226` | **1** | **Manual THT** |
+| **`U4`** | **PIR Sensor (Std. Ø9.5mm Lens)** | **THT Ø11mm** | **`EKMC1601111`** | `C2684441` / `TME` | **1** | **Manual THT** |
 | **`U5`** | **24GHz mmWave Radar** | **5-pin 2.54mm** | **`HLK-LD2410C`** | `C5377586` | **1** | **Manual THT** |
 
 ---

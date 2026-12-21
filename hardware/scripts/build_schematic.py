@@ -342,15 +342,14 @@ sb.wire((96.52, y_rail), f1_l)
 sb.wire(f1_r, d1_a)
 sb.wire(d1_k, fb1_l)
 
-# TVS SMBJ28A after D1 (node +24V_PROT)
+# TVS SMBJ28A after D1 (node +24V_PROT): rot=270 puts Pin 1 (Cathode K) on TOP (+24V_PROT) and Pin 2 (Anode A) on BOTTOM (GND)!
 tvs_x = 124.46
-d2 = sb.add_comp("Device:D_TVS", "D2", "SMBJ28A", tvs_x, y_rail + 10.16, rot=90,
+d2 = sb.add_comp("Device:D_TVS", "D2", "SMBJ28A", tvs_x, y_rail + 10.16, rot=270,
                  footprint="Diode_SMD:D_SMB", lcsc="C113997", mpn="SMBJ28A")
-# D_TVS vertical: top & bottom pins
-d2_top, d2_bot = sorted(d2.values(), key=lambda t: t[1])
+assert d2["1"][1] < d2["2"][1], f"D2 SMBJ28A cathode (pin 1) must be on top (+24V_PROT), got {d2}"
 sb.junction((tvs_x, y_rail))
-sb.wire((tvs_x, y_rail), d2_top)
-sb.add_pwr("GND", d2_bot[0], d2_bot[1])
+sb.wire((tvs_x, y_rail), d2["1"])
+sb.add_pwr("GND", d2["2"][0], d2["2"][1])
 
 # Input bulk/decoupling caps after FB1 (+24V_FILT)
 c1 = sb.add_comp("Device:C", "C1", "4.7uF_50V", 142.24, y_rail + 10.16, rot=0,
@@ -737,13 +736,13 @@ sb.wire(j2["2"], (j2["2"][0] - 5.08, j2["2"][1]))
 sb.label("RESET", (j2["2"][0] - 5.08, j2["2"][1]))
 
 # ==============================================================================
-# BLOCK 6: SENSORS (PIR EKMC1603111, RADAR HLK-LD2410C, LUX VEML7700-TT)
+# BLOCK 6: SENSORS (PIR EKMC1601111, RADAR HLK-LD2410C, LUX VEML6030)
 # ==============================================================================
 sb.text("6. SENSORS (PIR + 24GHz mmWave RADAR + LUX)", 20.32, 81.28)
 
-# 6a. PIR EKMC1603111 (U4, powered from switched +3V3_SENS)
-u4 = sb.add_comp("loxone_presence:EKMC1603111", "U4", "EKMC1603111", 35.56, 101.60, rot=0,
-                 footprint="loxone_presence:Panasonic_EKMC1603111", lcsc="C7588226", mpn="EKMC1603111")
+# 6a. PIR EKMC1601111 (U4, standard Ø9.5mm white lens / Ø11mm base, powered from switched +3V3_SENS)
+u4 = sb.add_comp("loxone_presence:EKMC1603111", "U4", "EKMC1601111", 35.56, 101.60, rot=0,
+                 footprint="loxone_presence:Panasonic_EKMC1603111", lcsc="C2684441", mpn="EKMC1601111")
 sb.wire(u4["1"], (u4["1"][0], u4["1"][1] - 2.54))
 sb.label("+3V3_SENS", (u4["1"][0], u4["1"][1] - 2.54))
 sb.add_pwr("GND", u4["3"][0], u4["3"][1])
@@ -876,12 +875,12 @@ sch = f"""(kicad_sch
   (uuid "{ROOT_UUID}")
   (paper "A3")
   (title_block
-    (title "Loxone DIY Ceiling Presence Sensor (Tree Pass-Through + ESP32-C6)")
-    (date "2026-12-20")
-    (rev "1.0")
+    (title "DIY Ceiling Presence + Air Quality Sensor (ESP32-C6 + USB-C)")
+    (date "2026-12-21")
+    (rev "2.1")
     (company "DIY / Antigravity")
-    (comment 1 "50mm 4-layer circular PCB | PIR EKMC1603111 + 24GHz HLK-LD2410C + VEML7700")
-    (comment 2 "24V->5V LMR36510ADDA + 5V->3.3V TLV75533PDBV | Mirrored PTSM pass-through")
+    (comment 1 "50mm 4-layer circular PCB | PIR EKMC1601111 + 24GHz HLK-LD2410C + VEML6030 + SCD41/SGP41")
+    (comment 2 "24V->5V LMR36510ADDA + USB-C OR-ing + Switched Sensor Rails + TPS3823 HW Watchdog")
   )
   (lib_symbols
 {lib_section}

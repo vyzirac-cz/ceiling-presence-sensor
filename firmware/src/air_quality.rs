@@ -15,6 +15,10 @@ pub const SCD41_DATA_READY: [u8; 2] = [0xE4, 0xB8];
 /// SCD41 command: read_measurement (0xEC05) -> 9 bytes (CO2+CRC, T+CRC, RH+CRC)
 pub const SCD41_READ_MEAS: [u8; 2] = [0xEC, 0x05];
 
+/// SGP41 command: execute_conditioning (0x2612) — mandatory for <= 10 s after power-on / reset
+/// before calling measure_raw_signals (0x2619), with default 50% RH (0x8000, CRC 0xA2) & 25 C (0x6666, CRC 0x93).
+pub const SGP41_EXECUTE_CONDITIONING: [u8; 8] = [0x26, 0x12, 0x80, 0x00, 0xA2, 0x66, 0x66, 0x93];
+
 /// SGP41 command: measure_raw_signals (0x2619) with default 50% RH (0x8000, CRC 0xA2)
 /// and 25 C (0x6666, CRC 0x93) compensation parameters.
 pub const SGP41_MEASURE_RAW: [u8; 8] = [0x26, 0x19, 0x80, 0x00, 0xA2, 0x66, 0x66, 0x93];

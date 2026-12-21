@@ -65,8 +65,9 @@ fn commit_otadata_pending(flash: &mut FlashStorage, target_offset: u32, next_seq
     entry[0..4].copy_from_slice(&next_seq.to_le_bytes());
     // Bytes 24..28: ota_state = 0x0000_0000 (ESP_OTA_IMG_NEW -> PendingVerify)
     entry[24..28].copy_from_slice(&0u32.to_le_bytes());
-    // Bytes 28..32: CRC32 of seq (IEEE CRC32)
-    let crc = crc32_ieee(&entry[0..4]);
+    // Bytes 28..32: ESP-IDF bootloader CRC32 of ota_seq:
+    // esp_rom_crc32_le(UINT32_MAX, &ota_seq, 4) pre-inverts crc = ~UINT32_MAX = 0x0000_0000!
+    let crc = esp_rom_crc32_le_u32_max(&entry[0..4]);
     entry[28..32].copy_from_slice(&crc.to_le_bytes());
     flash.write(otadata_sector, &entry).is_ok()
 }
@@ -95,8 +96,12 @@ pub fn confirm_running_image_valid() {
     }
 }
 
-fn crc32_ieee(data: &[u8]) -> u32 {
-    let mut crc: u32 = 0xFFFF_FFFF;
+/// Exact bit-for-bit match to ESP32-C6 ROM `esp_rom_crc32_le(UINT32_MAX, buf, len)` used by
+/// ESP-IDF's `bootloader_common_ota_select_crc` to validate `otadata` sectors.
+/// Note: ROM `esp_rom_crc32_le(crc, buf, len)` starts with `crc = ~crc`, so passing
+/// `UINT32_MAX` (`0xFFFF_FFFF`) initializes the internal shift register to `0x0000_0000`.
+fn esp_rom_crc32_le_u32_max(data: &[u8]) -> u32 {
+    let mut crc: u32 = !0xFFFF_FFFFu32; // 0x0000_0000
     for &b in data {
         crc ^= b as u32;
         for _ in 0..8 {
@@ -176,7 +181,7 @@ pub async fn handle_ota_session(
     let (target_offset, next_seq) = select_inactive_slot(&mut flash);
     let mut hasher = Sha256::new();
     let mut written: u32 = 0;
-    let mut buf = [0u8; 1024];
+    let mut buf = [0u8; 4096]; // 4 KB NOR flash sector-aligned streaming writes
 
     while written < img_size {
         let remaining = (img_size - written) as usize;

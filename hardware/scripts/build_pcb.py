@@ -234,7 +234,7 @@ def main():
     # Zero-overlap placement across 50.0mm circular PCB (center 100, 100, R=25)
     placements = {
         # TOP (F.Cu) sensors — room-facing
-        "U4":  (84.5,  93.5,   0, "F"),   # PIR EKMC1603111 (Ø11mm, THT)
+        "U4":  (84.5,  93.5,   0, "F"),   # PIR EKMC1601111 (Ø11mm base / Ø9.5mm lens, THT)
         "U5":  (101.0, 92.5,   0, "F"),   # HLK-LD2410C (22x16mm, THT pins at y=99.0, x=95.92..106.08)
         "U6":  (98.5,  78.2,   0, "F"),   # VEML6030 Top-View 2x2mm OPLGA-6 (exact match to Ø4.5mm Lux aperture!)
         "C14": (82.5, 101.0,   0, "F"),   # 100nF PIR decoupling
@@ -313,7 +313,7 @@ def main():
         "C1":  (111.6, 102.8,  0, "B"),   # 4.7uF 50V VIN
         "C2":  (111.6, 105.6,  0, "B"),   # 4.7uF 50V VIN
         "FB1": (116.2, 104.2, 90, "B"),   # Ferrite bead
-        "D2":  (112.8, 109.2,  0, "B"),   # SMBJ28A TVS shifted 2.2mm left -> 5.06mm clear of H4 M2.5 screw head!
+        "D2":  (112.8, 109.2, 180, "B"),  # SMBJ28A TVS (Cathode pin 1 right toward +24V_PROT, Anode pin 2 left to GND!)
         "D1":  (113.8, 113.6,  0, "B"),   # SS34 Schottky clear of J2!
         "F1":  (106.2, 113.2,  0, "B"),   # 250mA PTC fuse clear of J1 silkscreen!
 
@@ -455,7 +455,9 @@ def main():
             add_track(board, net_objs["GND"], pcbnew.B_Cu, (vx, vy), (ax_in, ay_in), 0.35, locked=True)
 
     # 4. Silkscreen markings (placed cleanly clear of all refs & board edge!)
-    add_silk_text(board, "LOXONE 200358", 100.0, 121.6, pcbnew.B_SilkS, 0.8, 0.15)
+    add_silk_text(board, "+24V", 95.8, 120.4, pcbnew.B_SilkS, 0.7, 0.14)
+    add_silk_text(board, "GND", 99.1, 120.4, pcbnew.B_SilkS, 0.7, 0.14)
+    add_silk_text(board, "LOXONE 200358", 100.0, 122.0, pcbnew.B_SilkS, 0.8, 0.15)
     add_silk_text(board, "PRESENCE + AQ v2.0", 115.5, 90.0, pcbnew.F_SilkS, 0.8, 0.15)
 
     # Fill planes & save
