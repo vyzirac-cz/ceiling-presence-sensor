@@ -45,6 +45,10 @@ def is_soldered_pad(pad) -> bool:
 
 
 def get_soldered_pad_center_mm(fp) -> tuple[float, float]:
+    # Circular THT PIR (U4) has 3 asymmetric pins on a 5.08mm P.C.D. (pad bbox shifts Y by +1.27mm); use body origin!
+    if str(fp.GetReference()) == "U4":
+        pos = fp.GetPosition()
+        return pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y)
     pads = [p for p in fp.Pads() if is_soldered_pad(p)]
     if not pads:
         pos = fp.GetPosition()
