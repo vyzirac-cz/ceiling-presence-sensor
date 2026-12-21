@@ -252,8 +252,9 @@ def main():
         "R17": (88.4,  109.0, 90, "F"),   # 10R SGP41 VDD RC filter resistor
         "C19": (92.0,  112.5,  0, "F"),   # 100nF SGP41 VDD RC filter cap
 
-        # BOTTOM (B.Cu) Single Loxone Touch Tree 4-pin vertical header (PTSM 0,5/ 4-HV-2,5-THR for Clamp 200358)
-        "J1":  (96.25, 117.0,  0, "B"),   # Centered at x=96.25..103.75, y=117.0
+        # BOTTOM (B.Cu) Phoenix Contact MCV 1,5/4-G-3,5 (1843622) vertical 3.5mm header for TFMC 1,5/4-ST-3,5 twin plug
+        # Back wall (+3.0mm) faces +Y edge; TFMC twin push-in body extends inward (-Y) -> 0.000mm3 clash in 0° & 20°!
+        "J1":  (96.50, 117.2,  0, "B"),   # Pins at x=96.5, 100.0, 103.5, 107.0; body x=94.0..109.4, y=113.0..120.2
 
         # BOTTOM (B.Cu) ESP32-C6-MINI-1: rot=90 -> antenna points RIGHT (+X) flush with x=125 edge!
         "U3":  (113.5, 92.5,  90, "B"),
@@ -279,7 +280,7 @@ def main():
         "SW1": (106.4, 81.2,  90, "B"),   # BOOT button rotated 90 deg -> 6.39mm clear of H2 M2.5 screw head!
         "U10": (79.5,  101.5,  0, "B"),   # TPS3823-33DBVR HW watchdog + 2.93V supervisor (1.6s timeout)
         "C23": (79.5,  98.2,   0, "B"),   # 100nF U10 decoupling
-        "J2":  (108.5, 118.6,  0, "B"),   # 2.54mm SMD 1x2 WDT_EN jumper (clear of D1 & J1!)
+        "J2":  (111.8, 117.2,  0, "B"),   # 2.54mm SMD 1x2 WDT_EN jumper (clear of MCV J1 & D1!)
         "R13": (79.5,  105.0,  0, "B"),   # 1k series on U10 /RESET -> J2 -> RESET
 
         # BOTTOM (B.Cu) 5V -> 3.3V MCU LDO (always-on) + Switched +3V3_SENS LDO (U9) + Switched +5V_RADAR (Q1/Q2)
@@ -318,7 +319,7 @@ def main():
         "FB1": (116.2, 104.2, 90, "B"),   # Ferrite bead
         "D2":  (112.8, 109.2, 180, "B"),  # SMBJ28A TVS (Cathode pin 1 right toward +24V_PROT, Anode pin 2 left to GND!)
         "D1":  (113.8, 113.6,  0, "B"),   # SS310 100V/3A Schottky (clear of J2!)
-        "F1":  (106.5, 112.9,  0, "B"),   # 300mA/60V 1812 PTC fuse (mSMD030-60V, rated above 45.4V SMBJ28A clamp!)
+        "F1":  (106.5, 112.4,  0, "B"),   # 300mA/60V 1812 PTC fuse (2.0mm below U1-FB y=110.4, clear of MCV J1!)
 
         # 4x M2.5 Mounting Holes on R=22.0mm (3.0mm from edge, clear of all parts)
         "H1":  (CX + 22.0 * math.cos(math.radians(-115)), CY + 22.0 * math.sin(math.radians(-115)), 0, "F"),
@@ -327,16 +328,16 @@ def main():
         "H4":  (CX + 22.0 * math.cos(math.radians(22)),   CY + 22.0 * math.sin(math.radians(22)),   0, "F"),
 
         # 10x B.Cu Debug Test Points (1.0 mm SMD probe pads, strictly clear of Buck loops, RF keepout, PIR slot & M2.5 heads!)
-        "TP1":  ( 90.0, 120.0, 0, "B"),  # GND
+        "TP1":  ( 88.5, 119.8, 0, "B"),  # GND
         "TP2":  ( 86.5,  82.0, 0, "B"),  # +5V (post-OR-ing)
         "TP3":  (104.5,  86.0, 0, "B"),  # +3V3 (MCU always-on)
-        "TP4":  ( 93.5, 120.2, 0, "B"),  # +3V3_SENS (switched LDO U9)
+        "TP4":  ( 92.2, 119.8, 0, "B"),  # +3V3_SENS (switched LDO U9)
         "TP5":  ( 85.0, 110.5, 0, "B"),  # +5V_RADAR (switched Q1/Q2, 4.4mm clear of H3 M2.5 head)
         "TP6":  (101.0,  96.8, 0, "B"),  # I2C_SDA (GPIO0)
         "TP7":  (118.0, 102.0, 0, "B"),  # I2C_SCL (GPIO1)
         "TP8":  ( 81.5,  90.5, 0, "B"),  # PIR_OUT (GPIO2)
         "TP9":  ( 97.5,  97.0, 0, "B"),  # UART1_TX (GPIO6 -> Radar RXD)
-        "TP10": (100.5, 111.5, 0, "B"),  # UART1_RX (GPIO7 <- Radar TXD, >0.8mm clear of +24V & R2)
+        "TP10": ( 94.5, 111.8, 0, "B"),  # UART1_RX (GPIO7 <- Radar TXD, clear left of +24V & MCV J1)
     }
 
     pad_net_map = {}
@@ -366,11 +367,11 @@ def main():
         fp.Reference().SetTextThickness(int(0.15 * MM))
         fp.Reference().SetVisible(ref in ("U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "U10", "U11", "Q1", "Q2", "J1", "J2", "J3", "SW1", "F1", "D1", "D2", "D4", "D5", "L1") or ref.startswith("TP"))
         ref_pos_override = {
-            "J1":  (92.5, 118.5),
-            "F1":  (106.2, 111.4),
+            "J1":  (92.0, 117.2),
+            "F1":  (106.5, 109.0),
             "D1":  (118.0, 113.6),
             "D2":  (112.8, 106.9),
-            "J2":  (112.4, 119.5),
+            "J2":  (115.2, 117.2),
             "U3":  (114.0, 85.4),
             "Q1":  (87.4, 106.2),
             "Q2":  (91.6, 106.2),
@@ -470,10 +471,10 @@ def main():
             add_track(board, net_objs["GND"], pcbnew.B_Cu, (vx, vy), (ax_in, ay_in), 0.35, locked=True)
 
     # 4. Silkscreen markings (placed cleanly clear of all refs & board edge!)
-    add_silk_text(board, "+24V", 95.8, 120.4, pcbnew.B_SilkS, 0.7, 0.14)
-    add_silk_text(board, "GND", 99.1, 120.4, pcbnew.B_SilkS, 0.7, 0.14)
-    add_silk_text(board, "LOXONE 200358", 100.0, 122.0, pcbnew.B_SilkS, 0.8, 0.15)
-    add_silk_text(board, "PRESENCE + AQ v2.2", 115.5, 90.0, pcbnew.F_SilkS, 0.8, 0.15)
+    add_silk_text(board, "+24V", 96.5, 121.3, pcbnew.B_SilkS, 0.8, 0.15)
+    add_silk_text(board, "GND", 100.0, 121.3, pcbnew.B_SilkS, 0.8, 0.15)
+    add_silk_text(board, "TFMC 1.5", 101.8, 122.7, pcbnew.B_SilkS, 0.8, 0.15)
+    add_silk_text(board, "PRESENCE + AQ v2.3", 115.5, 90.0, pcbnew.F_SilkS, 0.8, 0.15)
 
     # Fill planes & save
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())

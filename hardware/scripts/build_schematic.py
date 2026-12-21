@@ -286,14 +286,14 @@ class SchBuilder:
 sb = SchBuilder()
 
 # ==============================================================================
-# BLOCK 1: LOXONE TREE HEADER (J1 = PTSM 0,5/4-HV-2,5-THR for Loxone Clamp 200358)
-# Pass-through bridging happens inside the removable 2x4 Loxone Clamp Tree 200358!
+# BLOCK 1: PHOENIX MCV 1,5/4-G-3,5 (1843622) FOR TWIN PUSH-IN PLUG TFMC 1,5/4-ST-3,5 (1772634)
+# Pass-through bridging (+24V, GND, TREE+, TREE-) happens inside the removable 2x4 TFMC plug!
 # ==============================================================================
-sb.text("1. LOXONE TREE CONNECTOR (CLAMP 200358)", 20.32, 20.32)
+sb.text("1. 24V BUS HEADER (PHOENIX MCV 1,5/4-G-3,5 + TFMC TWIN PLUG)", 20.32, 20.32)
 
-fp_ptsm = "loxone_presence:Phoenix_PTSM_0.5_4-HV-2.5-THR"
-j1 = sb.add_comp("Connector_Generic:Conn_01x04", "J1", "J_LOXONE_TREE", 48.26, 40.64, rot=0,
-                 footprint=fp_ptsm, lcsc="DNP_TME_1778573", mpn="PTSM 0,5/ 4-HV-2,5-THR")
+fp_mcv = "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_4-G-3.5_1x04_P3.50mm_Vertical"
+j1 = sb.add_comp("Connector_Generic:Conn_01x04", "J1", "MCV_1.5_4-G-3.5", 48.26, 40.64, rot=0,
+                 footprint=fp_mcv, lcsc="DNP_PHOENIX_1843622", mpn="MCV 1,5/ 4-G-3,5")
 
 # Pin 1 = +24V (OR), Pin 2 = GND (OR-BI), Pin 3 = TREE+ (ZE, NC on PCB), Pin 4 = TREE- (ZE-BI, NC on PCB)
 sb.wire(j1["1"], (j1["1"][0] - 10.16, j1["1"][1]))
@@ -313,7 +313,7 @@ sb.add_pwr("PWR_FLAG", j1["2"][0] - 15.24, j1["2"][1] + 12.70)
 sb.no_connect(j1["3"])
 sb.no_connect(j1["4"])
 sb.text("Pin 1: +24V (OR)  |  Pin 2: GND (OR-BI)", 20.32, 60.96, size=1.1)
-sb.text("Pin 3/4: TREE+/TREE- bridged inside Loxone 200358 plug (NC on PCB)", 20.32, 63.50, size=1.1)
+sb.text("Pin 3/4: TREE+/TREE- bridged inside TFMC 1,5/4-ST-3,5 twin plug (NC on PCB)", 20.32, 63.50, size=1.1)
 
 # ==============================================================================
 # BLOCK 2: INPUT PROTECTION & 24V -> 5V BUCK (LMR36510ADDA, 400kHz)
@@ -921,7 +921,7 @@ sch = f"""(kicad_sch
   (title_block
     (title "DIY Ceiling Presence + Air Quality Sensor (ESP32-C6 + USB-C)")
     (date "2026-12-21")
-    (rev "2.2")
+    (rev "2.3")
     (company "DIY / Antigravity")
     (comment 1 "50mm 4-layer circular PCB | PIR EKMC1601111 + 24GHz HLK-LD2410C + VEML6030 + SCD41/SGP41")
     (comment 2 "24V->5V LMR36510ADDA + USB-C OR-ing + Switched Sensor Rails + TPS3823 HW Watchdog")

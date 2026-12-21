@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/vyzirac/git/ceiling-presence-sensor/hardware/loxone-presence-sensor.kicad_sch")
-		(date "2026-12-21T14:16:10")
+		(date "2026-12-21T14:37:34")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -11,7 +11,7 @@
 			(title_block
 				(title "DIY Ceiling Presence + Air Quality Sensor (ESP32-C6 + USB-C)")
 				(company "DIY / Antigravity")
-				(rev "2.2")
+				(rev "2.3")
 				(date "2026-12-21")
 				(source "loxone-presence-sensor.kicad_sch")
 				(comment
@@ -2632,15 +2632,15 @@
 		)
 		(comp
 			(ref "J1")
-			(value "J_LOXONE_TREE")
-			(footprint "loxone_presence:Phoenix_PTSM_0.5_4-HV-2.5-THR")
+			(value "MCV_1.5_4-G-3.5")
+			(footprint "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_4-G-3.5_1x04_P3.50mm_Vertical")
 			(fields
 				(field
-					(name "LCSC") "DNP_TME_1778573")
+					(name "LCSC") "DNP_PHOENIX_1843622")
 				(field
-					(name "MPN") "PTSM 0,5/ 4-HV-2,5-THR")
+					(name "MPN") "MCV 1,5/ 4-G-3,5")
 				(field
-					(name "Footprint") "loxone_presence:Phoenix_PTSM_0.5_4-HV-2.5-THR")
+					(name "Footprint") "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_4-G-3.5_1x04_P3.50mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -2655,11 +2655,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "DNP_TME_1778573")
+				(value "DNP_PHOENIX_1843622")
 			)
 			(property
 				(name "MPN")
-				(value "PTSM 0,5/ 4-HV-2,5-THR")
+				(value "MCV 1,5/ 4-G-3,5")
 			)
 			(property
 				(name "Sheetname")

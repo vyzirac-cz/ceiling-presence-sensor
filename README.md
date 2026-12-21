@@ -29,7 +29,7 @@
 ## Schematic Review (Zoomed Per Block)
 
 ### 1. Power & DC-DC (`24V → 5V → +3V3 / +3V3_SENS / +5V_RADAR`)
-- `J1`: 4-pin vertical `PTSM 0,5/ 4-HV-2,5-THR` header for removable 2×4 pass-through clamp (data bus bridged inside clamp; zero stubs on PCB).
+- `J1`: 4-pin vertical **`Phoenix Contact MCV 1,5/ 4-G-3,5`** (`1843622`, `3.5 mm` pitch, `8 A`) mating with twin push-in pass-through plug **`TFMC 1,5/ 4-ST-3,5`** (`1772634`, 8 push-in slots for incoming/outgoing `+24V`, `GND`, `TREE+`, `TREE-`; unplugging sensor keeps bus intact).
 - Protection: `F1` (`300 mA / 60 V` 1812 PTC `mSMD030-60V`) → `D1` (`SS310` 100 V / 3 A) → `D2` (`SMBJ28A` TVS, `45.4 V` clamp) → `FB1` (`600 Ω @ 100 MHz`) + `2× 4.7 µF / 100 nF` 50 V X7R.
 - Main rails & **Dual-Power Schottky OR-ing (`24 V Bus` OR `5 V USB-C`)**:
   - Buck `U1` (`LMR36510ADDA`, `400 kHz`, `22 µH`, `R2 = 100 kΩ / R3 = 23.2 kΩ` → `5.31 V` before `D5`) → **`D5` (`SS34`)** → `+5V` (`~4.9–5.0 V`) with **`C25` (`22 µF` 0805)** post-OR-ing bulk reservoir (eliminates `+5V` droop when switching on `+5V_RADAR`).
@@ -153,7 +153,7 @@ Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` P
 | `R7,R12,R13` | `1 kΩ` | 0603 | `0603WAF1001T5E` | `C21190` | 3 | JLCPCB PCBA |
 | `R17` | `10 Ω` (SGP41 RC) | 0603 | `0603WAF100JT5E` | `C22859` | 1 | JLCPCB PCBA |
 | `R18` | `100 Ω` (PIR RC) | 0603 | `0603WAF1000T5E` | `C22775` | 1 | JLCPCB PCBA |
-| **`J1`** | **4-pin 2.5mm Header** | **THR** | **`PTSM 0,5/ 4-HV-2,5-THR`** | `TME 1778573` | **1** | **Manual THT** |
+| **`J1`** | **4-pin 3.5mm Header (+ TFMC 1,5/4-ST-3,5 plug)** | **THT 3.5mm** | **`MCV 1,5/ 4-G-3,5`** | `Phoenix 1843622` | **1** | **Manual THT** |
 | **`U4`** | **PIR Sensor (Std. Ø9.5mm Lens)** | **THT Ø11mm** | **`EKMC1601111`** | `C2684441` / `TME` | **1** | **Manual THT** |
 | **`U5`** | **24GHz mmWave Radar** | **5-pin 2.54mm** | **`HLK-LD2410C`** | `C5377586` | **1** | **Manual THT** |
 
