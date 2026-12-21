@@ -81,6 +81,19 @@
 | `RADAR_5V_EN` | `GPIO21` | `Q2` (`G`) → `Q1` (`AO3401A`) | Switches `+5V_RADAR` (`U5`, `R11` `10 kΩ` bleed) |
 | `J1` (24V Bus Header) | Pin 1–4 | `1: +24V (OR)`, `2: GND (OR-BI)`, `3: Data+ (ZE, NC)`, `4: Data- (ZE-BI, NC)` | Mates with 2×4 pass-through clamp |
 
+### Debug Test Points (`TP1–TP10`, `B.Cu` `1.0 mm` SMD Probe Pads, DNP)
+
+| Pad | Net | Purpose |
+| :-: | :--- | :--- |
+| `TP1` | `GND` | Reference ground clip / probe point |
+| `TP2` | `+5V` | Post-OR-ing main 5 V rail (`D4`/`D5` output: Buck `~5.0 V` or USB-C `~4.7 V`) |
+| `TP3` | `+3V3` | Always-on MCU rail (`U2` output, `3.30 V`) |
+| `TP4` | `+3V3_SENS` | Switched sensor rail (`U9` output — verifies `GPIO20` enable & active discharge) |
+| `TP5` | `+5V_RADAR` | Switched 24 GHz radar rail (`Q1` drain — verifies `GPIO21` & `R11` bleed) |
+| `TP6` / `TP7` | `I2C_SDA` / `I2C_SCL` | I²C bus (`VEML6030` `0x10`, `SCD41` `0x62`, `SGP41` `0x59`) for logic analyzer |
+| `TP8` | `PIR_OUT` | `EKMC1601111` PIR trigger pulse (`GPIO2`) |
+| `TP9` / `TP10` | `UART1_TX` / `UART1_RX` | `HLK-LD2410C` `256000` baud radar UART telemetry |
+
 ---
 
 ## EMC & Power-Integrity Audit Summary

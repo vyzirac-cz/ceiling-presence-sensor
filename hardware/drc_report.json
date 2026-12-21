@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-21T07:04:31",
+    "date": "2026-12-21T08:03:19",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -34,328 +34,6 @@
     "unconnected_items": [],
     "violations": [
         {
-            "description": "NPTH inside courtyard",
-            "items": [
-                {
-                    "description": "NPTH ploška z H4",
-                    "pos": {
-                        "x": 120.398045,
-                        "y": 108.241345
-                    },
-                    "uuid": "9540178a-0a9c-4074-98ec-d904263fb791"
-                },
-                {
-                    "description": "Pouzdro U3",
-                    "pos": {
-                        "x": 113.5,
-                        "y": 92.5
-                    },
-                    "uuid": "e8549f44-eea6-4492-917f-74b155e2a1cf"
-                }
-            ],
-            "severity": "error",
-            "type": "npth_inside_courtyard"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Pouzdro J3",
-                    "pos": {
-                        "x": 99.0,
-                        "y": 79.8
-                    },
-                    "uuid": "0984f680-88fc-4491-8646-807d12ce649c"
-                },
-                {
-                    "description": "Pouzdro R15",
-                    "pos": {
-                        "x": 102.6,
-                        "y": 86.4
-                    },
-                    "uuid": "b0d78ee9-37e8-4f36-805a-7a9df6dea6d5"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Pouzdro J3",
-                    "pos": {
-                        "x": 99.0,
-                        "y": 79.8
-                    },
-                    "uuid": "0984f680-88fc-4491-8646-807d12ce649c"
-                },
-                {
-                    "description": "Pouzdro R14",
-                    "pos": {
-                        "x": 95.4,
-                        "y": 86.4
-                    },
-                    "uuid": "cb26d79a-125c-4bc5-a3a3-917f409ae573"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Pouzdro L1",
-                    "pos": {
-                        "x": 92.2,
-                        "y": 103.9
-                    },
-                    "uuid": "130a5332-0924-45d3-9757-6c6a4e8871e1"
-                },
-                {
-                    "description": "Pouzdro C4",
-                    "pos": {
-                        "x": 96.6,
-                        "y": 106.8
-                    },
-                    "uuid": "61790737-dbf1-4975-beeb-5ac5630c9748"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Pouzdro L1",
-                    "pos": {
-                        "x": 92.2,
-                        "y": 103.9
-                    },
-                    "uuid": "130a5332-0924-45d3-9757-6c6a4e8871e1"
-                },
-                {
-                    "description": "Pouzdro Q2",
-                    "pos": {
-                        "x": 91.6,
-                        "y": 108.3
-                    },
-                    "uuid": "95eb2760-c2f1-44fe-af80-959c90bab7ae"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Pouzdro L1",
-                    "pos": {
-                        "x": 92.2,
-                        "y": 103.9
-                    },
-                    "uuid": "130a5332-0924-45d3-9757-6c6a4e8871e1"
-                },
-                {
-                    "description": "Pouzdro D5",
-                    "pos": {
-                        "x": 85.2,
-                        "y": 99.6
-                    },
-                    "uuid": "e59786f4-dbb7-45fc-85c0-8ddcd32597f2"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Pouzdro U1",
-                    "pos": {
-                        "x": 102.5,
-                        "y": 104.5
-                    },
-                    "uuid": "1585b1c4-23b4-4f77-9e4a-82f77777bbda"
-                },
-                {
-                    "description": "Pouzdro C3",
-                    "pos": {
-                        "x": 107.2,
-                        "y": 102.8
-                    },
-                    "uuid": "8367539a-a9d1-42b0-a529-d28c882df767"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Pouzdro U1",
-                    "pos": {
-                        "x": 102.5,
-                        "y": 104.5
-                    },
-                    "uuid": "1585b1c4-23b4-4f77-9e4a-82f77777bbda"
-                },
-                {
-                    "description": "Pouzdro C5",
-                    "pos": {
-                        "x": 98.0,
-                        "y": 103.0
-                    },
-                    "uuid": "f11981cb-d154-4d7e-8047-f7cf51208e27"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Pouzdro J2",
-                    "pos": {
-                        "x": 108.5,
-                        "y": 118.6
-                    },
-                    "uuid": "18ec912d-3df6-4062-879c-7c376fe10df9"
-                },
-                {
-                    "description": "Pouzdro J1",
-                    "pos": {
-                        "x": 96.25,
-                        "y": 117.0
-                    },
-                    "uuid": "61d6168d-b5ba-49f6-a967-19d82f2bac16"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Pouzdro U5",
-                    "pos": {
-                        "x": 101.0,
-                        "y": 92.5
-                    },
-                    "uuid": "304f7c45-b5b0-4208-9354-ae6b6c0a55ea"
-                },
-                {
-                    "description": "Pouzdro H2",
-                    "pos": {
-                        "x": 113.544552,
-                        "y": 82.663763
-                    },
-                    "uuid": "5a795863-be97-49ca-bf9e-005cb85286e6"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Pouzdro U5",
-                    "pos": {
-                        "x": 101.0,
-                        "y": 92.5
-                    },
-                    "uuid": "304f7c45-b5b0-4208-9354-ae6b6c0a55ea"
-                },
-                {
-                    "description": "Pouzdro U4",
-                    "pos": {
-                        "x": 84.5,
-                        "y": 93.5
-                    },
-                    "uuid": "5d28f25a-da4b-4c17-b1b8-b3d896bad385"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Pouzdro J1",
-                    "pos": {
-                        "x": 96.25,
-                        "y": 117.0
-                    },
-                    "uuid": "61d6168d-b5ba-49f6-a967-19d82f2bac16"
-                },
-                {
-                    "description": "Pouzdro F1",
-                    "pos": {
-                        "x": 106.2,
-                        "y": 113.2
-                    },
-                    "uuid": "74e2ca6c-4db7-4e0c-bb96-889f6f238cef"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Pouzdro D2",
-                    "pos": {
-                        "x": 112.8,
-                        "y": 109.2
-                    },
-                    "uuid": "87ba2ca1-e33c-486c-b2e4-0261b9d2ead6"
-                },
-                {
-                    "description": "Pouzdro R1",
-                    "pos": {
-                        "x": 108.2,
-                        "y": 107.2
-                    },
-                    "uuid": "9b09d97c-df1f-449e-95e6-f213cf071a0c"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Pouzdro R1",
-                    "pos": {
-                        "x": 108.2,
-                        "y": 107.2
-                    },
-                    "uuid": "9b09d97c-df1f-449e-95e6-f213cf071a0c"
-                },
-                {
-                    "description": "Pouzdro C2",
-                    "pos": {
-                        "x": 111.6,
-                        "y": 105.6
-                    },
-                    "uuid": "c8b1aa8c-98fe-44b0-9834-99e793a1a086"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
             "description": "Courtyards overlap",
             "items": [
                 {
@@ -364,7 +42,7 @@
                         "x": 95.0,
                         "y": 95.4
                     },
-                    "uuid": "9eed5571-fbd9-4ad9-983e-d50590d35d83"
+                    "uuid": "08c0611f-3568-42cf-b041-9755412b4a3b"
                 },
                 {
                     "description": "Pouzdro D4",
@@ -372,7 +50,99 @@
                         "x": 93.6,
                         "y": 90.8
                     },
-                    "uuid": "da562a0b-243d-44d5-87c5-e9865388c93b"
+                    "uuid": "7a16a543-f03f-4342-aa6e-f5f9fd8a1c1d"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro J1",
+                    "pos": {
+                        "x": 96.25,
+                        "y": 117.0
+                    },
+                    "uuid": "0b2c6e12-05b4-42be-a1a5-31b7e596ebe9"
+                },
+                {
+                    "description": "Pouzdro TP4",
+                    "pos": {
+                        "x": 93.5,
+                        "y": 120.2
+                    },
+                    "uuid": "48ce3427-ce5b-4d41-a858-30814c6bd632"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro J1",
+                    "pos": {
+                        "x": 96.25,
+                        "y": 117.0
+                    },
+                    "uuid": "0b2c6e12-05b4-42be-a1a5-31b7e596ebe9"
+                },
+                {
+                    "description": "Pouzdro F1",
+                    "pos": {
+                        "x": 106.2,
+                        "y": 113.2
+                    },
+                    "uuid": "837d02f2-e7ee-4e9d-a9b4-cdb2356ceda6"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro J1",
+                    "pos": {
+                        "x": 96.25,
+                        "y": 117.0
+                    },
+                    "uuid": "0b2c6e12-05b4-42be-a1a5-31b7e596ebe9"
+                },
+                {
+                    "description": "Pouzdro J2",
+                    "pos": {
+                        "x": 108.5,
+                        "y": 118.6
+                    },
+                    "uuid": "8c86ec24-9714-423a-9c06-b83d7996dcd2"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro R15",
+                    "pos": {
+                        "x": 102.6,
+                        "y": 86.4
+                    },
+                    "uuid": "0ca73e50-6853-4469-95d2-33bbb0420ac4"
+                },
+                {
+                    "description": "Pouzdro J3",
+                    "pos": {
+                        "x": 99.0,
+                        "y": 79.8
+                    },
+                    "uuid": "bcaea066-3d72-4065-a30d-c369ad902f4d"
                 }
             ],
             "severity": "error",
@@ -387,7 +157,7 @@
                         "x": 95.4,
                         "y": 86.4
                     },
-                    "uuid": "cb26d79a-125c-4bc5-a3a3-917f409ae573"
+                    "uuid": "47f7a2f4-1413-441a-a224-e3cc041221f5"
                 },
                 {
                     "description": "Pouzdro D4",
@@ -395,7 +165,7 @@
                         "x": 93.6,
                         "y": 90.8
                     },
-                    "uuid": "da562a0b-243d-44d5-87c5-e9865388c93b"
+                    "uuid": "7a16a543-f03f-4342-aa6e-f5f9fd8a1c1d"
                 }
             ],
             "severity": "error",
@@ -405,43 +175,20 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "Pouzdro SW1",
+                    "description": "Pouzdro R14",
                     "pos": {
-                        "x": 106.4,
-                        "y": 81.2
+                        "x": 95.4,
+                        "y": 86.4
                     },
-                    "uuid": "db9bc4b0-557f-4ff4-8629-23c2e49a4d02"
+                    "uuid": "47f7a2f4-1413-441a-a224-e3cc041221f5"
                 },
                 {
-                    "description": "Pouzdro U3",
+                    "description": "Pouzdro J3",
                     "pos": {
-                        "x": 113.5,
-                        "y": 92.5
+                        "x": 99.0,
+                        "y": 79.8
                     },
-                    "uuid": "e8549f44-eea6-4492-917f-74b155e2a1cf"
-                }
-            ],
-            "severity": "error",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Pouzdro R10",
-                    "pos": {
-                        "x": 91.6,
-                        "y": 111.3
-                    },
-                    "uuid": "decc2223-87e3-44c1-9dba-c948b811ea5f"
-                },
-                {
-                    "description": "Pouzdro C21",
-                    "pos": {
-                        "x": 92.2,
-                        "y": 113.2
-                    },
-                    "uuid": "e8e25087-80e4-4acc-b6f4-25e331b95959"
+                    "uuid": "bcaea066-3d72-4065-a30d-c369ad902f4d"
                 }
             ],
             "severity": "error",
@@ -456,7 +203,7 @@
                         "x": 92.2,
                         "y": 116.2
                     },
-                    "uuid": "e0e93602-4654-43c2-9e99-b00da463426e"
+                    "uuid": "52a79bc5-a263-4deb-9438-f42c516ed0b9"
                 },
                 {
                     "description": "Pouzdro C21",
@@ -464,7 +211,398 @@
                         "x": 92.2,
                         "y": 113.2
                     },
-                    "uuid": "e8e25087-80e4-4acc-b6f4-25e331b95959"
+                    "uuid": "b15f9c83-abf3-4dd1-b751-fa80a3c130b7"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro U5",
+                    "pos": {
+                        "x": 101.0,
+                        "y": 92.5
+                    },
+                    "uuid": "533217fb-426f-4d0b-8dec-2e54d8475bff"
+                },
+                {
+                    "description": "Pouzdro U4",
+                    "pos": {
+                        "x": 84.5,
+                        "y": 93.5
+                    },
+                    "uuid": "587c4107-078d-4691-9699-4641a9f63339"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro U5",
+                    "pos": {
+                        "x": 101.0,
+                        "y": 92.5
+                    },
+                    "uuid": "533217fb-426f-4d0b-8dec-2e54d8475bff"
+                },
+                {
+                    "description": "Pouzdro H2",
+                    "pos": {
+                        "x": 113.544552,
+                        "y": 82.663763
+                    },
+                    "uuid": "b019b870-086f-49b8-8687-36edff04fad6"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro SW1",
+                    "pos": {
+                        "x": 106.4,
+                        "y": 81.2
+                    },
+                    "uuid": "569617c1-04af-4da3-ae72-01f18a0aaad6"
+                },
+                {
+                    "description": "Pouzdro U3",
+                    "pos": {
+                        "x": 113.5,
+                        "y": 92.5
+                    },
+                    "uuid": "7a17f2f4-aa10-4fc2-9e7b-13e9ca2924d8"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro SW1",
+                    "pos": {
+                        "x": 106.4,
+                        "y": 81.2
+                    },
+                    "uuid": "569617c1-04af-4da3-ae72-01f18a0aaad6"
+                },
+                {
+                    "description": "Pouzdro TP3",
+                    "pos": {
+                        "x": 104.5,
+                        "y": 86.0
+                    },
+                    "uuid": "ce90a238-e386-49ea-b8bd-54acd17f6b40"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro Q2",
+                    "pos": {
+                        "x": 91.6,
+                        "y": 108.3
+                    },
+                    "uuid": "5d16cbfd-1ea1-4f81-98db-ab586b170320"
+                },
+                {
+                    "description": "Pouzdro L1",
+                    "pos": {
+                        "x": 92.2,
+                        "y": 103.9
+                    },
+                    "uuid": "77a40eea-773a-40dc-be31-3efd15d62584"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro D2",
+                    "pos": {
+                        "x": 112.8,
+                        "y": 109.2
+                    },
+                    "uuid": "5fc76bbd-cdc8-4669-a0de-1a7edd667dd2"
+                },
+                {
+                    "description": "Pouzdro R1",
+                    "pos": {
+                        "x": 108.2,
+                        "y": 107.2
+                    },
+                    "uuid": "d0cd4343-3252-42c8-ae93-581cfc63c6c7"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro U1",
+                    "pos": {
+                        "x": 102.5,
+                        "y": 104.5
+                    },
+                    "uuid": "610d480e-43bd-458d-86d1-cf47318892de"
+                },
+                {
+                    "description": "Pouzdro C5",
+                    "pos": {
+                        "x": 98.0,
+                        "y": 103.0
+                    },
+                    "uuid": "c9e9c24d-8c97-4660-9979-5c3d3584798b"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro U1",
+                    "pos": {
+                        "x": 102.5,
+                        "y": 104.5
+                    },
+                    "uuid": "610d480e-43bd-458d-86d1-cf47318892de"
+                },
+                {
+                    "description": "Pouzdro C3",
+                    "pos": {
+                        "x": 107.2,
+                        "y": 102.8
+                    },
+                    "uuid": "d7570559-217c-434c-8c8c-a3369b9345dc"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro C4",
+                    "pos": {
+                        "x": 96.6,
+                        "y": 106.8
+                    },
+                    "uuid": "66ea1157-540d-42c1-bcdb-4778ef28fcb6"
+                },
+                {
+                    "description": "Pouzdro L1",
+                    "pos": {
+                        "x": 92.2,
+                        "y": 103.9
+                    },
+                    "uuid": "77a40eea-773a-40dc-be31-3efd15d62584"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro L1",
+                    "pos": {
+                        "x": 92.2,
+                        "y": 103.9
+                    },
+                    "uuid": "77a40eea-773a-40dc-be31-3efd15d62584"
+                },
+                {
+                    "description": "Pouzdro D5",
+                    "pos": {
+                        "x": 85.2,
+                        "y": 99.6
+                    },
+                    "uuid": "83de71bc-0085-464b-8076-dbff32ee7195"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro R9",
+                    "pos": {
+                        "x": 87.4,
+                        "y": 111.3
+                    },
+                    "uuid": "787b0b83-1a35-453c-affb-db818d8bd1f6"
+                },
+                {
+                    "description": "Pouzdro TP5",
+                    "pos": {
+                        "x": 85.0,
+                        "y": 110.5
+                    },
+                    "uuid": "f18bdbbc-66cb-4cf2-8786-c80ca162be23"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "items": [
+                {
+                    "description": "NPTH ploška z H4",
+                    "pos": {
+                        "x": 120.398045,
+                        "y": 108.241345
+                    },
+                    "uuid": "769bfd1d-60ac-46fc-8c4c-e440c1db7a40"
+                },
+                {
+                    "description": "Pouzdro U3",
+                    "pos": {
+                        "x": 113.5,
+                        "y": 92.5
+                    },
+                    "uuid": "7a17f2f4-aa10-4fc2-9e7b-13e9ca2924d8"
+                }
+            ],
+            "severity": "error",
+            "type": "npth_inside_courtyard"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro R10",
+                    "pos": {
+                        "x": 91.6,
+                        "y": 111.3
+                    },
+                    "uuid": "82156ef1-8040-4faa-a337-e1ad9f9694cd"
+                },
+                {
+                    "description": "Pouzdro C21",
+                    "pos": {
+                        "x": 92.2,
+                        "y": 113.2
+                    },
+                    "uuid": "b15f9c83-abf3-4dd1-b751-fa80a3c130b7"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro C10",
+                    "pos": {
+                        "x": 101.6,
+                        "y": 94.8
+                    },
+                    "uuid": "acbffa0d-9a5a-4752-bac9-0b262319293f"
+                },
+                {
+                    "description": "Pouzdro TP6",
+                    "pos": {
+                        "x": 101.0,
+                        "y": 96.8
+                    },
+                    "uuid": "ccb72b38-59a3-4042-8d51-56835eb62e8f"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro Q1",
+                    "pos": {
+                        "x": 87.4,
+                        "y": 108.3
+                    },
+                    "uuid": "b9da2b54-6b39-47fd-b9c7-e17dd56f5a0f"
+                },
+                {
+                    "description": "Pouzdro TP5",
+                    "pos": {
+                        "x": 85.0,
+                        "y": 110.5
+                    },
+                    "uuid": "f18bdbbc-66cb-4cf2-8786-c80ca162be23"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro J3",
+                    "pos": {
+                        "x": 99.0,
+                        "y": 79.8
+                    },
+                    "uuid": "bcaea066-3d72-4065-a30d-c369ad902f4d"
+                },
+                {
+                    "description": "Pouzdro TP3",
+                    "pos": {
+                        "x": 104.5,
+                        "y": 86.0
+                    },
+                    "uuid": "ce90a238-e386-49ea-b8bd-54acd17f6b40"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Pouzdro R1",
+                    "pos": {
+                        "x": 108.2,
+                        "y": 107.2
+                    },
+                    "uuid": "d0cd4343-3252-42c8-ae93-581cfc63c6c7"
+                },
+                {
+                    "description": "Pouzdro C2",
+                    "pos": {
+                        "x": 111.6,
+                        "y": 105.6
+                    },
+                    "uuid": "e4462045-89c0-4e2b-9c91-be5c96605a7e"
                 }
             ],
             "severity": "error",
@@ -479,7 +617,7 @@
                         "x": 84.5,
                         "y": 93.5
                     },
-                    "uuid": "24ad0315-7052-4b58-8c35-219ebccb651f"
+                    "uuid": "06a98e92-2895-46b9-bc00-bc96c29ac9ed"
                 },
                 {
                     "description": "Obdélník z U5 na F.Silkscreen",
@@ -487,7 +625,7 @@
                         "x": 89.85,
                         "y": 84.35
                     },
-                    "uuid": "dcc78d55-9c63-4c49-b2e6-1f1d1d727322"
+                    "uuid": "76d55d45-8e5e-44aa-952d-67f42e60688b"
                 }
             ],
             "severity": "warning",
@@ -502,7 +640,7 @@
                         "x": 100.0,
                         "y": 100.0
                     },
-                    "uuid": "bc96dbb2-72a6-4309-8f20-e473d1a998f9"
+                    "uuid": "f3339e5e-0da7-4635-ac55-54156b4b2e57"
                 },
                 {
                     "description": "Segment z U3 na B.Silkscreen",
@@ -510,7 +648,7 @@
                         "x": 124.65,
                         "y": 85.75
                     },
-                    "uuid": "77cc0f51-b42d-4313-bdc8-82dc6b41ccc0"
+                    "uuid": "6a882a3c-cccd-4d46-8458-9442b77289f7"
                 }
             ],
             "severity": "warning",
@@ -525,7 +663,7 @@
                         "x": 100.0,
                         "y": 100.0
                     },
-                    "uuid": "bc96dbb2-72a6-4309-8f20-e473d1a998f9"
+                    "uuid": "f3339e5e-0da7-4635-ac55-54156b4b2e57"
                 },
                 {
                     "description": "Segment z U3 na B.Silkscreen",
@@ -533,7 +671,7 @@
                         "x": 124.65,
                         "y": 99.25
                     },
-                    "uuid": "837c5c88-b97f-4062-958f-3c8399169c93"
+                    "uuid": "72573fa5-c224-4022-9fd8-c8210630dc20"
                 }
             ],
             "severity": "warning",
@@ -548,7 +686,7 @@
                         "x": 95.8,
                         "y": 120.4
                     },
-                    "uuid": "134f11fc-6d4b-4dba-b2b3-fe6dfd46fb43"
+                    "uuid": "64410a6f-c9a5-4fe5-9cfb-18ece997a249"
                 }
             ],
             "severity": "warning",
@@ -563,53 +701,53 @@
                         "x": 99.1,
                         "y": 120.4
                     },
-                    "uuid": "922f4bb5-73db-4449-ac7e-a84b7e0f2d66"
+                    "uuid": "e39b0d62-9322-4278-95eb-fa9950ccbdd3"
                 }
             ],
             "severity": "warning",
             "type": "text_height"
         },
         {
-            "description": "Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0810 mm)",
+            "description": "Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0000 mm)",
             "items": [
-                {
-                    "description": "Text DPS 'PRESENCE + AQ v2.0' na F.Silkscreen",
-                    "pos": {
-                        "x": 115.5,
-                        "y": 90.0
-                    },
-                    "uuid": "a7760304-b516-443b-8543-0a51c5cc42e1"
-                },
                 {
                     "description": "Obdélník z U5 na F.Silkscreen",
                     "pos": {
                         "x": 89.85,
                         "y": 84.35
                     },
-                    "uuid": "dcc78d55-9c63-4c49-b2e6-1f1d1d727322"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0000 mm)",
-            "items": [
+                    "uuid": "76d55d45-8e5e-44aa-952d-67f42e60688b"
+                },
                 {
                     "description": "Kružnice z U4 na F.Silkscreen",
                     "pos": {
                         "x": 84.5,
                         "y": 93.5
                     },
-                    "uuid": "b834b1fc-eb90-443e-9837-7bd3f9b9ed01"
-                },
+                    "uuid": "cf2699ff-ba2c-4255-8d3c-b29815977246"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0810 mm)",
+            "items": [
                 {
                     "description": "Obdélník z U5 na F.Silkscreen",
                     "pos": {
                         "x": 89.85,
                         "y": 84.35
                     },
-                    "uuid": "dcc78d55-9c63-4c49-b2e6-1f1d1d727322"
+                    "uuid": "76d55d45-8e5e-44aa-952d-67f42e60688b"
+                },
+                {
+                    "description": "Text DPS 'PRESENCE + AQ v2.0' na F.Silkscreen",
+                    "pos": {
+                        "x": 115.5,
+                        "y": 90.0
+                    },
+                    "uuid": "ca2fa227-1f44-43fd-ba4f-28bcd5639961"
                 }
             ],
             "severity": "warning",
@@ -624,76 +762,7 @@
                         "x": 90.65,
                         "y": 107.65
                     },
-                    "uuid": "4494a28d-1338-423e-89d8-c8d3ba231e3c"
-                },
-                {
-                    "description": "Ploška 2 [GND] z U8 na F.Cu",
-                    "pos": {
-                        "x": 90.9,
-                        "y": 109.0
-                    },
-                    "uuid": "1c4774d7-6bda-4208-b407-f0cb3fc67e7b"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Obdélník z U8 na F.Silkscreen",
-                    "pos": {
-                        "x": 90.65,
-                        "y": 107.65
-                    },
-                    "uuid": "4494a28d-1338-423e-89d8-c8d3ba231e3c"
-                },
-                {
-                    "description": "Ploška 3 [/I2C_SDA] z U8 na F.Cu",
-                    "pos": {
-                        "x": 90.9,
-                        "y": 109.8
-                    },
-                    "uuid": "f8ee47b3-6791-40f3-9f1f-382fd37e9312"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Obdélník z U8 na F.Silkscreen",
-                    "pos": {
-                        "x": 90.65,
-                        "y": 107.65
-                    },
-                    "uuid": "4494a28d-1338-423e-89d8-c8d3ba231e3c"
-                },
-                {
-                    "description": "Ploška 1 [Net-(U8-VDD)] z U8 na F.Cu",
-                    "pos": {
-                        "x": 90.9,
-                        "y": 108.2
-                    },
-                    "uuid": "e1824b27-3830-4fda-bce8-d0b37e09b53d"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Obdélník z U8 na F.Silkscreen",
-                    "pos": {
-                        "x": 90.65,
-                        "y": 107.65
-                    },
-                    "uuid": "4494a28d-1338-423e-89d8-c8d3ba231e3c"
+                    "uuid": "d0af48ae-83aa-4c51-81c0-7a6173e344d7"
                 },
                 {
                     "description": "Ploška 4 [GND] z U8 na F.Cu",
@@ -701,7 +770,7 @@
                         "x": 93.1,
                         "y": 109.8
                     },
-                    "uuid": "38ad30f6-d4b0-4947-ad51-063dec0e8175"
+                    "uuid": "fc59a1f5-e6c4-4f09-bc0b-f9977ec8e7db"
                 }
             ],
             "severity": "warning",
@@ -716,7 +785,7 @@
                         "x": 90.65,
                         "y": 107.65
                     },
-                    "uuid": "4494a28d-1338-423e-89d8-c8d3ba231e3c"
+                    "uuid": "d0af48ae-83aa-4c51-81c0-7a6173e344d7"
                 },
                 {
                     "description": "Ploška 5 [/+3V3_SENS] z U8 na F.Cu",
@@ -724,7 +793,7 @@
                         "x": 93.1,
                         "y": 109.0
                     },
-                    "uuid": "88788f4a-7279-45e3-8c8c-5d3679cdb654"
+                    "uuid": "21eec9da-b883-4071-bb47-d98addc77be0"
                 }
             ],
             "severity": "warning",
@@ -739,7 +808,7 @@
                         "x": 90.65,
                         "y": 107.65
                     },
-                    "uuid": "4494a28d-1338-423e-89d8-c8d3ba231e3c"
+                    "uuid": "d0af48ae-83aa-4c51-81c0-7a6173e344d7"
                 },
                 {
                     "description": "Ploška 6 [/I2C_SCL] z U8 na F.Cu",
@@ -747,7 +816,76 @@
                         "x": 93.1,
                         "y": 108.2
                     },
-                    "uuid": "3682c1b5-a6d3-48d9-a691-2218a162a950"
+                    "uuid": "a9ccf0d0-200f-42ba-9176-976ac713deb7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Obdélník z U8 na F.Silkscreen",
+                    "pos": {
+                        "x": 90.65,
+                        "y": 107.65
+                    },
+                    "uuid": "d0af48ae-83aa-4c51-81c0-7a6173e344d7"
+                },
+                {
+                    "description": "Ploška 1 [Net-(U8-VDD)] z U8 na F.Cu",
+                    "pos": {
+                        "x": 90.9,
+                        "y": 108.2
+                    },
+                    "uuid": "84cda410-f7f4-4441-9bc6-f10f17feaf7a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Obdélník z U8 na F.Silkscreen",
+                    "pos": {
+                        "x": 90.65,
+                        "y": 107.65
+                    },
+                    "uuid": "d0af48ae-83aa-4c51-81c0-7a6173e344d7"
+                },
+                {
+                    "description": "Ploška 3 [/I2C_SDA] z U8 na F.Cu",
+                    "pos": {
+                        "x": 90.9,
+                        "y": 109.8
+                    },
+                    "uuid": "6113fbc5-db54-4184-a52b-2a12e2c56f37"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Obdélník z U8 na F.Silkscreen",
+                    "pos": {
+                        "x": 90.65,
+                        "y": 107.65
+                    },
+                    "uuid": "d0af48ae-83aa-4c51-81c0-7a6173e344d7"
+                },
+                {
+                    "description": "Ploška 2 [GND] z U8 na F.Cu",
+                    "pos": {
+                        "x": 90.9,
+                        "y": 109.0
+                    },
+                    "uuid": "ee1ec163-4f9e-4261-b1cd-8565d1c79242"
                 }
             ],
             "severity": "warning",
@@ -757,104 +895,12 @@
             "description": "Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0000 mm)",
             "items": [
                 {
-                    "description": "Pole reference D2",
-                    "pos": {
-                        "x": 112.8,
-                        "y": 106.9
-                    },
-                    "uuid": "18a51ed2-c4c9-40f9-979c-cecf520f6248"
-                },
-                {
-                    "description": "Segment z D2 na B.Silkscreen",
-                    "pos": {
-                        "x": 116.46,
-                        "y": 107.05
-                    },
-                    "uuid": "46b1f363-d491-4cf6-a7ab-90219cefe657"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0736 mm)",
-            "items": [
-                {
-                    "description": "Segment z C2 na B.Silkscreen",
-                    "pos": {
-                        "x": 110.888748,
-                        "y": 106.51
-                    },
-                    "uuid": "068ee81a-74f8-4c0e-a505-21805e2acabf"
-                },
-                {
-                    "description": "Pole reference D2",
-                    "pos": {
-                        "x": 112.8,
-                        "y": 106.9
-                    },
-                    "uuid": "18a51ed2-c4c9-40f9-979c-cecf520f6248"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0000 mm)",
-            "items": [
-                {
-                    "description": "Segment z L1 na B.Silkscreen",
-                    "pos": {
-                        "x": 88.9,
-                        "y": 107.1
-                    },
-                    "uuid": "6c47d97c-61ac-442c-9c14-04d32d4e736c"
-                },
-                {
-                    "description": "Segment z Q2 na B.Silkscreen",
-                    "pos": {
-                        "x": 92.36,
-                        "y": 107.74
-                    },
-                    "uuid": "7c8186b3-b480-4199-9f72-dc8c76f0bfc1"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0427 mm)",
-            "items": [
-                {
-                    "description": "Pole reference Q2",
-                    "pos": {
-                        "x": 91.6,
-                        "y": 106.2
-                    },
-                    "uuid": "28cc1c7e-6019-48b5-b334-d3ba2dac974a"
-                },
-                {
-                    "description": "Segment z Q2 na B.Silkscreen",
-                    "pos": {
-                        "x": 92.36,
-                        "y": 106.74
-                    },
-                    "uuid": "df371b54-dc58-472d-99a6-d8c4e5372a87"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_overlap"
-        },
-        {
-            "description": "Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0427 mm)",
-            "items": [
-                {
                     "description": "Segment z Q1 na B.Silkscreen",
                     "pos": {
                         "x": 88.16,
                         "y": 106.74
                     },
-                    "uuid": "e5a25072-285f-4f6c-b429-e680d6900dad"
+                    "uuid": "6abbd646-b810-46fc-b32f-880957ee1e3f"
                 },
                 {
                     "description": "Pole reference Q1",
@@ -862,7 +908,7 @@
                         "x": 87.4,
                         "y": 106.2
                     },
-                    "uuid": "f56bab67-7c11-4e4e-af8c-ef50aa69075b"
+                    "uuid": "cc093227-c53d-45e1-89df-46e440d17226"
                 }
             ],
             "severity": "warning",
@@ -877,7 +923,7 @@
                         "x": 86.64,
                         "y": 106.74
                     },
-                    "uuid": "0583f97e-4485-4a18-ac46-d756514f1760"
+                    "uuid": "a601261f-04d6-42b7-a419-4003fad86e30"
                 },
                 {
                     "description": "Pole reference Q1",
@@ -885,7 +931,53 @@
                         "x": 87.4,
                         "y": 106.2
                     },
-                    "uuid": "f56bab67-7c11-4e4e-af8c-ef50aa69075b"
+                    "uuid": "cc093227-c53d-45e1-89df-46e440d17226"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0427 mm)",
+            "items": [
+                {
+                    "description": "Pole reference Q2",
+                    "pos": {
+                        "x": 91.6,
+                        "y": 106.2
+                    },
+                    "uuid": "7616cd8c-9ec0-430e-be7a-1c14d414ee66"
+                },
+                {
+                    "description": "Segment z Q2 na B.Silkscreen",
+                    "pos": {
+                        "x": 92.36,
+                        "y": 106.74
+                    },
+                    "uuid": "ede0fec5-14fd-4317-b2b1-6d8763f05035"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0000 mm)",
+            "items": [
+                {
+                    "description": "Segment z Q2 na B.Silkscreen",
+                    "pos": {
+                        "x": 92.36,
+                        "y": 107.74
+                    },
+                    "uuid": "d63f43bb-4f2d-4064-96e7-138bbbc46e49"
+                },
+                {
+                    "description": "Segment z L1 na B.Silkscreen",
+                    "pos": {
+                        "x": 88.9,
+                        "y": 107.1
+                    },
+                    "uuid": "e929de66-d8aa-4b66-baf2-7d37100a300d"
                 }
             ],
             "severity": "warning",
@@ -895,20 +987,89 @@
             "description": "Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0753 mm)",
             "items": [
                 {
-                    "description": "Pole reference Q2",
-                    "pos": {
-                        "x": 91.6,
-                        "y": 106.2
-                    },
-                    "uuid": "28cc1c7e-6019-48b5-b334-d3ba2dac974a"
-                },
-                {
                     "description": "Segment z Q2 na B.Silkscreen",
                     "pos": {
                         "x": 90.84,
                         "y": 106.74
                     },
-                    "uuid": "9d935a35-14e1-4069-ae9a-4e65fb42f2f2"
+                    "uuid": "27a3885d-8386-40c8-b2ca-efdfd31e56cb"
+                },
+                {
+                    "description": "Pole reference Q2",
+                    "pos": {
+                        "x": 91.6,
+                        "y": 106.2
+                    },
+                    "uuid": "7616cd8c-9ec0-430e-be7a-1c14d414ee66"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0322 mm)",
+            "items": [
+                {
+                    "description": "Segment z R7 na B.Silkscreen",
+                    "pos": {
+                        "x": 85.962742,
+                        "y": 83.9775
+                    },
+                    "uuid": "c0591e67-71c5-4fc5-8106-25c937cf9be7"
+                },
+                {
+                    "description": "Pole reference TP2",
+                    "pos": {
+                        "x": 86.5,
+                        "y": 83.448
+                    },
+                    "uuid": "db32c674-b92f-43a9-b936-31f900bef10f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0000 mm)",
+            "items": [
+                {
+                    "description": "Segment z D2 na B.Silkscreen",
+                    "pos": {
+                        "x": 116.46,
+                        "y": 107.05
+                    },
+                    "uuid": "53da25ff-70ee-43d9-9210-1193b08f856f"
+                },
+                {
+                    "description": "Pole reference D2",
+                    "pos": {
+                        "x": 112.8,
+                        "y": 106.9
+                    },
+                    "uuid": "b0793fc0-573f-4204-ac40-c9d48f21ec9d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Odstup potisku (omezení nastavení desky potisk izolační mezera 0,1000 mm; aktuální 0,0000 mm)",
+            "items": [
+                {
+                    "description": "Segment z C2 na B.Silkscreen",
+                    "pos": {
+                        "x": 110.888748,
+                        "y": 106.51
+                    },
+                    "uuid": "36380ed4-6c86-4a01-aadf-d02b05505078"
+                },
+                {
+                    "description": "Pole reference D2",
+                    "pos": {
+                        "x": 112.8,
+                        "y": 106.9
+                    },
+                    "uuid": "b0793fc0-573f-4204-ac40-c9d48f21ec9d"
                 }
             ],
             "severity": "warning",
@@ -923,7 +1084,7 @@
                         "x": 124.65,
                         "y": 85.75
                     },
-                    "uuid": "77cc0f51-b42d-4313-bdc8-82dc6b41ccc0"
+                    "uuid": "6a882a3c-cccd-4d46-8458-9442b77289f7"
                 },
                 {
                     "description": "Pole reference U3",
@@ -931,7 +1092,7 @@
                         "x": 114.0,
                         "y": 85.4
                     },
-                    "uuid": "b3f05a0d-39c4-4a00-a51e-9251e9f917fc"
+                    "uuid": "ff159668-cb1e-4b3a-8b2d-1cdee2d399e3"
                 }
             ],
             "severity": "warning",
@@ -941,173 +1102,12 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Obdélník z J1 na B.Silkscreen",
-                    "pos": {
-                        "x": 94.3,
-                        "y": 119.65
-                    },
-                    "uuid": "a1602173-30c3-4c96-b83c-a2fd975e0d9e"
-                },
-                {
-                    "description": "Ploška 1 [Net-(J2-Pin_1)] z J2 na B.Cu",
-                    "pos": {
-                        "x": 106.845,
-                        "y": 119.87
-                    },
-                    "uuid": "d4cd00eb-0ccd-49f4-af7a-4c7107b08c6a"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Segment z C5 na B.Silkscreen",
-                    "pos": {
-                        "x": 98.51,
-                        "y": 103.14058
-                    },
-                    "uuid": "8caa55d0-fb74-4606-afa3-5aaa61f766d4"
-                },
-                {
-                    "description": "Ploška 8 [Net-(U1-SW)] z U1 na B.Cu",
-                    "pos": {
-                        "x": 99.625,
-                        "y": 102.595
-                    },
-                    "uuid": "b8ccacd3-60a8-4cd2-b2f6-84d9267aca49"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Pole reference D2",
-                    "pos": {
-                        "x": 112.8,
-                        "y": 106.9
-                    },
-                    "uuid": "18a51ed2-c4c9-40f9-979c-cecf520f6248"
-                },
-                {
-                    "description": "Ploška 2 [GND] z C2 na B.Cu",
-                    "pos": {
-                        "x": 113.075,
-                        "y": 105.6
-                    },
-                    "uuid": "4a74916f-c03d-40b3-a38b-e182544d3837"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Mnohoúhelník z U3 na B.Silkscreen",
-                    "pos": {
-                        "x": 117.5,
-                        "y": 99.6
-                    },
-                    "uuid": "cb30f2f2-57b1-492e-9cfd-5272c0c1b772"
-                },
-                {
-                    "description": "Ploška 2 [GND] z C12 na B.Cu",
-                    "pos": {
-                        "x": 117.175,
-                        "y": 100.2
-                    },
-                    "uuid": "8108efdb-3a79-47f3-969e-0bc43c2bc83e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Segment z D4 na B.Silkscreen",
-                    "pos": {
-                        "x": 95.25,
-                        "y": 94.31
-                    },
-                    "uuid": "8f4e8f8c-1f10-4c4c-a5c9-2162769b099e"
-                },
-                {
-                    "description": "Ploška 2 [GND] z C8 na B.Cu",
-                    "pos": {
-                        "x": 95.0,
-                        "y": 94.625
-                    },
-                    "uuid": "f617b15a-a713-40bb-9295-58236ed14957"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Segment z D4 na B.Silkscreen",
-                    "pos": {
-                        "x": 95.25,
-                        "y": 94.31
-                    },
-                    "uuid": "e6bf73e7-aee0-45ee-a43e-83440ae6e0a6"
-                },
-                {
-                    "description": "Ploška 2 [GND] z C8 na B.Cu",
-                    "pos": {
-                        "x": 95.0,
-                        "y": 94.625
-                    },
-                    "uuid": "f617b15a-a713-40bb-9295-58236ed14957"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Pole reference D5",
-                    "pos": {
-                        "x": 85.2,
-                        "y": 102.1
-                    },
-                    "uuid": "e4e71687-47cc-406e-aa63-9c3ca65d793e"
-                },
-                {
-                    "description": "Ploška 2 [GND] z C7 na B.Cu",
-                    "pos": {
-                        "x": 84.2,
-                        "y": 102.25
-                    },
-                    "uuid": "c57d7553-ee48-4b4b-ab0e-bfcce3e9fa2e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
                     "description": "Segment z L1 na B.Silkscreen",
                     "pos": {
                         "x": 88.9,
                         "y": 107.1
                     },
-                    "uuid": "6c47d97c-61ac-442c-9c14-04d32d4e736c"
+                    "uuid": "e929de66-d8aa-4b66-baf2-7d37100a300d"
                 },
                 {
                     "description": "Ploška 1 [Net-(U1-VCC)] z C4 na B.Cu",
@@ -1115,7 +1115,7 @@
                         "x": 95.825,
                         "y": 106.8
                     },
-                    "uuid": "e052aa5c-5dea-4a31-a8e8-fcfb5d82d33d"
+                    "uuid": "6069b730-10dd-4b4b-8e69-8731a11ad52a"
                 }
             ],
             "severity": "warning",
@@ -1130,7 +1130,7 @@
                         "x": 88.9,
                         "y": 107.1
                     },
-                    "uuid": "6c47d97c-61ac-442c-9c14-04d32d4e736c"
+                    "uuid": "e929de66-d8aa-4b66-baf2-7d37100a300d"
                 },
                 {
                     "description": "Ploška 2 [GND] z Q2 na B.Cu",
@@ -1138,53 +1138,7 @@
                         "x": 90.6625,
                         "y": 107.35
                     },
-                    "uuid": "906458e6-db9a-4356-bd5a-1e0a9de71fb2"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Segment z L1 na B.Silkscreen",
-                    "pos": {
-                        "x": 95.5,
-                        "y": 107.1
-                    },
-                    "uuid": "4918c783-e2d5-4c62-8ea6-530fd8a9c313"
-                },
-                {
-                    "description": "Ploška 1 [Net-(U1-VCC)] z C4 na B.Cu",
-                    "pos": {
-                        "x": 95.825,
-                        "y": 106.8
-                    },
-                    "uuid": "e052aa5c-5dea-4a31-a8e8-fcfb5d82d33d"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Pole reference U10",
-                    "pos": {
-                        "x": 76.8,
-                        "y": 101.5
-                    },
-                    "uuid": "7868da88-451b-4523-88e4-7ce3632d12a5"
-                },
-                {
-                    "description": "Ploška 2 [GND] z U10 na B.Cu",
-                    "pos": {
-                        "x": 78.3625,
-                        "y": 101.5
-                    },
-                    "uuid": "1ae0aa8d-cc93-4768-a11e-39b03332e7b0"
+                    "uuid": "3e13b86a-c5af-4571-ade0-85848a9f2a3e"
                 }
             ],
             "severity": "warning",
@@ -1199,7 +1153,7 @@
                         "x": 91.362742,
                         "y": 111.8225
                     },
-                    "uuid": "2fa7fb43-1d3d-4f47-9d9d-66d891035ef8"
+                    "uuid": "18a16b05-4e7d-4fb8-94c3-6549e379668b"
                 },
                 {
                     "description": "Ploška 2 [GND] z C21 na B.Cu",
@@ -1207,7 +1161,122 @@
                         "x": 92.2,
                         "y": 112.25
                     },
-                    "uuid": "7f21d8de-88ab-4a6a-a3a1-ce373cff1bae"
+                    "uuid": "25575c46-e7f0-4cb4-b4cc-311b70fe3c6b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment z D4 na B.Silkscreen",
+                    "pos": {
+                        "x": 95.25,
+                        "y": 94.31
+                    },
+                    "uuid": "b24c9ad1-5545-49ce-88d2-70c8e282b601"
+                },
+                {
+                    "description": "Ploška 2 [GND] z C8 na B.Cu",
+                    "pos": {
+                        "x": 95.0,
+                        "y": 94.625
+                    },
+                    "uuid": "186fc2d7-a433-403a-b16d-a5d5ec710f7a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Pole reference TP9",
+                    "pos": {
+                        "x": 97.5,
+                        "y": 98.448
+                    },
+                    "uuid": "18a82c38-d944-4ec9-9c09-a23f443c5dc0"
+                },
+                {
+                    "description": "PTH ploška 2 [Net-(U5-RXD)] na U5",
+                    "pos": {
+                        "x": 98.46,
+                        "y": 99.0
+                    },
+                    "uuid": "9a285dfc-b025-410a-a700-1ca99f47267a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Pole reference TP9",
+                    "pos": {
+                        "x": 97.5,
+                        "y": 98.448
+                    },
+                    "uuid": "18a82c38-d944-4ec9-9c09-a23f443c5dc0"
+                },
+                {
+                    "description": "PTH ploška 1 [/UART1_RX] na U5",
+                    "pos": {
+                        "x": 95.92,
+                        "y": 99.0
+                    },
+                    "uuid": "0b01f8c6-d0ba-4ee1-8c17-d2fc03bf7592"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Pole reference TP3",
+                    "pos": {
+                        "x": 104.5,
+                        "y": 87.448
+                    },
+                    "uuid": "b8a0b0b8-af48-485d-8747-6006c64e9970"
+                },
+                {
+                    "description": "Ploška 2 [GND] z C11 na B.Cu",
+                    "pos": {
+                        "x": 105.0,
+                        "y": 87.85
+                    },
+                    "uuid": "91d5d376-99ce-4d04-b1d5-e8ce96a89d17"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Pole reference TP6",
+                    "pos": {
+                        "x": 101.0,
+                        "y": 98.248
+                    },
+                    "uuid": "16ffb51f-2979-4944-ab4a-717c5e064336"
+                },
+                {
+                    "description": "PTH ploška 3 [/RADAR_OUT] na U5",
+                    "pos": {
+                        "x": 101.0,
+                        "y": 99.0
+                    },
+                    "uuid": "7df5ce95-3cde-4c11-a440-b309809b6aa4"
                 }
             ],
             "severity": "warning",
@@ -1222,7 +1291,7 @@
                         "x": 99.0,
                         "y": 85.445
                     },
-                    "uuid": "944c2c16-59ac-4e1f-9391-a1063d703424"
+                    "uuid": "90e1d067-1e41-4d11-baf9-d8f3a1c971d1"
                 },
                 {
                     "description": "Ploška 5 [Net-(D4-A)] z U11 na B.Cu",
@@ -1230,7 +1299,191 @@
                         "x": 99.0,
                         "y": 86.0625
                     },
-                    "uuid": "c4128ab6-e33e-4234-a3b7-fcc62a0e1eb5"
+                    "uuid": "3eaed923-d3a4-473f-9ffe-d37d3eb98e3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Pole reference U10",
+                    "pos": {
+                        "x": 76.8,
+                        "y": 101.5
+                    },
+                    "uuid": "aaf9c646-fb33-4547-909e-e2d80dbc8b2e"
+                },
+                {
+                    "description": "Ploška 2 [GND] z U10 na B.Cu",
+                    "pos": {
+                        "x": 78.3625,
+                        "y": 101.5
+                    },
+                    "uuid": "8f693afb-ca93-43cc-83f2-0f7567097f48"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Pole reference D5",
+                    "pos": {
+                        "x": 85.2,
+                        "y": 102.1
+                    },
+                    "uuid": "726125eb-2d99-44f3-aa7e-654f4dcbd6d8"
+                },
+                {
+                    "description": "Ploška 2 [GND] z C7 na B.Cu",
+                    "pos": {
+                        "x": 84.2,
+                        "y": 102.25
+                    },
+                    "uuid": "09574c93-abc6-4145-acf4-b39a0c5739c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment z D4 na B.Silkscreen",
+                    "pos": {
+                        "x": 95.25,
+                        "y": 94.31
+                    },
+                    "uuid": "ef8e95ad-2421-480f-ad63-c846fb76bc20"
+                },
+                {
+                    "description": "Ploška 2 [GND] z C8 na B.Cu",
+                    "pos": {
+                        "x": 95.0,
+                        "y": 94.625
+                    },
+                    "uuid": "186fc2d7-a433-403a-b16d-a5d5ec710f7a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Obdélník z J1 na B.Silkscreen",
+                    "pos": {
+                        "x": 94.3,
+                        "y": 119.65
+                    },
+                    "uuid": "8853d9a2-8da8-4ca3-bfde-ddaaae19fbe6"
+                },
+                {
+                    "description": "Ploška 1 [Net-(J2-Pin_1)] z J2 na B.Cu",
+                    "pos": {
+                        "x": 106.845,
+                        "y": 119.87
+                    },
+                    "uuid": "7a9058fb-fb69-4d0c-8da8-63f1c5dce32d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment z L1 na B.Silkscreen",
+                    "pos": {
+                        "x": 95.5,
+                        "y": 107.1
+                    },
+                    "uuid": "80afdf13-b40f-4a21-b93c-c8e875708948"
+                },
+                {
+                    "description": "Ploška 1 [Net-(U1-VCC)] z C4 na B.Cu",
+                    "pos": {
+                        "x": 95.825,
+                        "y": 106.8
+                    },
+                    "uuid": "6069b730-10dd-4b4b-8e69-8731a11ad52a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment z C5 na B.Silkscreen",
+                    "pos": {
+                        "x": 98.51,
+                        "y": 103.14058
+                    },
+                    "uuid": "06cea5e8-5b2a-4db4-9846-8f9959c6f710"
+                },
+                {
+                    "description": "Ploška 8 [Net-(U1-SW)] z U1 na B.Cu",
+                    "pos": {
+                        "x": 99.625,
+                        "y": 102.595
+                    },
+                    "uuid": "a5ebf168-4cc6-41b1-8a48-6408f37ae8b4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Pole reference D2",
+                    "pos": {
+                        "x": 112.8,
+                        "y": 106.9
+                    },
+                    "uuid": "b0793fc0-573f-4204-ac40-c9d48f21ec9d"
+                },
+                {
+                    "description": "Ploška 2 [GND] z C2 na B.Cu",
+                    "pos": {
+                        "x": 113.075,
+                        "y": 105.6
+                    },
+                    "uuid": "252a674d-e52e-4ca6-9aed-3cc9c8e6e1f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Mnohoúhelník z U3 na B.Silkscreen",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 99.6
+                    },
+                    "uuid": "200cb849-1f84-4258-8f88-38d7af8de955"
+                },
+                {
+                    "description": "Ploška 2 [GND] z C12 na B.Cu",
+                    "pos": {
+                        "x": 117.175,
+                        "y": 100.2
+                    },
+                    "uuid": "9a2da3ac-5668-442b-9ba8-36815a5e111b"
                 }
             ],
             "severity": "warning",

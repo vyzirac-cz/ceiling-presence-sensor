@@ -136,7 +136,7 @@ def export_bom_and_cpl(board):
 
     for fp in sorted(board.Footprints(), key=lambda item: item.GetReference()):
         ref = str(fp.GetReference())
-        if ref in MANUAL_THT_REFS:
+        if ref in MANUAL_THT_REFS or ref.startswith("TP"):
             continue
         val = str(fp.GetValue())
         pkg = str(fp.GetFPID().GetLibItemName())

@@ -322,6 +322,18 @@ def main():
         "H2":  (CX + 22.0 * math.cos(math.radians(-52)),  CY + 22.0 * math.sin(math.radians(-52)),  0, "F"),
         "H3":  (CX + 22.0 * math.cos(math.radians(152)),  CY + 22.0 * math.sin(math.radians(152)),  0, "F"),
         "H4":  (CX + 22.0 * math.cos(math.radians(22)),   CY + 22.0 * math.sin(math.radians(22)),   0, "F"),
+
+        # 10x B.Cu Debug Test Points (1.0 mm SMD probe pads, strictly clear of Buck loops, RF keepout, PIR slot & M2.5 heads!)
+        "TP1":  ( 90.0, 120.0, 0, "B"),  # GND
+        "TP2":  ( 86.5,  82.0, 0, "B"),  # +5V (post-OR-ing)
+        "TP3":  (104.5,  86.0, 0, "B"),  # +3V3 (MCU always-on)
+        "TP4":  ( 93.5, 120.2, 0, "B"),  # +3V3_SENS (switched LDO U9)
+        "TP5":  ( 85.0, 110.5, 0, "B"),  # +5V_RADAR (switched Q1/Q2, 4.4mm clear of H3 M2.5 head)
+        "TP6":  (101.0,  96.8, 0, "B"),  # I2C_SDA (GPIO0)
+        "TP7":  (118.0, 102.0, 0, "B"),  # I2C_SCL (GPIO1)
+        "TP8":  ( 81.5,  90.5, 0, "B"),  # PIR_OUT (GPIO2)
+        "TP9":  ( 97.5,  97.0, 0, "B"),  # UART1_TX (GPIO6 -> Radar RXD)
+        "TP10": (100.5, 111.5, 0, "B"),  # UART1_RX (GPIO7 <- Radar TXD, >0.8mm clear of +24V & R2)
     }
 
     pad_net_map = {}
@@ -349,7 +361,7 @@ def main():
         # Keep silkscreen clean and DRC-compliant (>= 0.8mm height, hide refs on crowded passives if needed)
         fp.Reference().SetTextSize(pt(0.8, 0.8))
         fp.Reference().SetTextThickness(int(0.15 * MM))
-        fp.Reference().SetVisible(ref in ("U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "U10", "U11", "Q1", "Q2", "J1", "J2", "J3", "SW1", "F1", "D1", "D2", "D4", "D5", "L1"))
+        fp.Reference().SetVisible(ref in ("U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "U10", "U11", "Q1", "Q2", "J1", "J2", "J3", "SW1", "F1", "D1", "D2", "D4", "D5", "L1") or ref.startswith("TP"))
         ref_pos_override = {
             "J1":  (92.5, 118.5),
             "F1":  (106.2, 111.4),
@@ -439,7 +451,7 @@ def main():
         for a in range(0, 360, 10)
     ]
     add_zone(board, net_objs["GND"], pcbnew.In1_Cu, plane_poly, clearance_mm=0.25)
-    add_zone(board, net_objs["+3V3"], pcbnew.In2_Cu, plane_poly, clearance_mm=0.25)
+    add_zone(board, net_objs["+3V3"], pcbnew.In2_Cu, plane_poly, clearance_mm=0.20)
 
     # 3b. Perimeter GND via stitching ring (Faraday shield at r=23.2mm, skipping RF keepout, mounting holes & J3 USB-C)
     stitched_pts = []

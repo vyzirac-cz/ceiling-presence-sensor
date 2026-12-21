@@ -88,6 +88,7 @@ SYMBOLS_SPEC = [
     ("Connector_Generic", "Conn_01x02"),
     ("Connector_Generic", "Conn_01x04"),
     ("Connector", "USB_C_Receptacle_USB2.0_16P"),
+    ("Connector", "TestPoint"),
     ("Device", "Polyfuse"),
     ("Diode", "SS34"),
     ("Device", "D_TVS"),
@@ -804,6 +805,34 @@ sb.text("7. MOUNTING HOLES (4x M2.5 NPTH)", 208.28, 175.26)
 for i in range(4):
     sb.add_comp("Mechanical:MountingHole", f"H{i+1}", "M2.5_NPTH", 215.90 + i * 10.16, 182.88, rot=0,
                 footprint="MountingHole:MountingHole_2.7mm_M2.5", in_bom="no", on_board="yes")
+
+# ==============================================================================
+# BLOCK 9: DEBUG TEST POINTS (10x B.Cu 1.0 mm SMD Probe Pads, DNP)
+# ==============================================================================
+sb.text("9. DEBUG TEST POINTS (B.Cu 1.0mm SMD PADS, DNP)", 20.32, 175.26)
+tp_specs = [
+    ("TP1",  "GND",       True),
+    ("TP2",  "+5V",       True),
+    ("TP3",  "+3V3",      True),
+    ("TP4",  "+3V3_SENS", False),
+    ("TP5",  "+5V_RADAR", False),
+    ("TP6",  "I2C_SDA",   False),
+    ("TP7",  "I2C_SCL",   False),
+    ("TP8",  "PIR_OUT",   False),
+    ("TP9",  "UART1_TX",  False),
+    ("TP10", "UART1_RX",  False),
+]
+for idx, (ref, net_name, is_pwr) in enumerate(tp_specs):
+    tpx = 25.40 + idx * 17.78
+    tpy = 190.50
+    tp = sb.add_comp("Connector:TestPoint", ref, net_name, tpx, tpy, rot=0,
+                     footprint="TestPoint:TestPoint_Pad_D1.0mm", in_bom="no", on_board="yes")
+    p1 = tp["1"]
+    if is_pwr:
+        sb.add_pwr(net_name, p1[0], p1[1])
+    else:
+        sb.wire(p1, (p1[0], p1[1] + 5.08))
+        sb.label(net_name, (p1[0], p1[1] + 5.08))
 
 # ==============================================================================
 # BLOCK 8: OPTIONAL AIR QUALITY SENSORS (I2C: SCD41 CO2 0x62 + SGP41 VOC/NOx 0x59)
