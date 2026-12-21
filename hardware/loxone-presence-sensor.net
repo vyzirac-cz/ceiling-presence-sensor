@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/vyzirac/git/ceiling-presence-sensor/hardware/loxone-presence-sensor.kicad_sch")
-		(date "2026-12-21T14:08:51")
+		(date "2026-12-21T14:16:10")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -5450,13 +5450,13 @@
 		)
 		(comp
 			(ref "U7")
-			(value "SCD41-D-R2")
+			(value "SCD40-D-R2")
 			(footprint "Sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm")
 			(fields
 				(field
-					(name "LCSC") "C3659294")
+					(name "LCSC") "C3659421")
 				(field
-					(name "MPN") "SCD41-D-R2")
+					(name "MPN") "SCD40-D-R2")
 				(field
 					(name "Footprint") "Sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm")
 				(field
@@ -5473,11 +5473,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C3659294")
+				(value "C3659421")
 			)
 			(property
 				(name "MPN")
-				(value "SCD41-D-R2")
+				(value "SCD40-D-R2")
 			)
 			(property
 				(name "Sheetname")

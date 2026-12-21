@@ -855,9 +855,9 @@ for idx, (ref, net_name, is_pwr) in enumerate(tp_specs):
 sb.text("8. OPTIONAL AIR QUALITY (SCD41 CO2 + SGP41 VOC/NOx)", 309.88, 81.28)
 
 # 8a. Sensirion SCD41 (CO2 photoacoustic NDIR, I2C 0x62, powered from switched +3V3_SENS + 10uF/100nF local decoupling for 205mA IR pulse)
-u7 = sb.add_comp("Sensor_Gas:SCD41-D-R2", "U7", "SCD41-D-R2", 322.58, 104.14, rot=0,
+u7 = sb.add_comp("Sensor_Gas:SCD41-D-R2", "U7", "SCD40-D-R2", 322.58, 104.14, rot=0,
                  footprint="Sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm",
-                 lcsc="C3659294", mpn="SCD41-D-R2")
+                 lcsc="C3659421", mpn="SCD40-D-R2")
 sb.wire(u7["7"], (u7["7"][0], u7["7"][1] - 2.54))
 sb.label("+3V3_SENS", (u7["7"][0], u7["7"][1] - 2.54))
 sb.add_pwr("GND", u7["6"][0], u7["6"][1])

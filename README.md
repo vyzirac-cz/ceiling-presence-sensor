@@ -128,7 +128,7 @@ Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` P
 | `Q2` | `2N7002` (N-MOSFET) | SOT-23 | `2N7002` | `C8545` | 1 | JLCPCB PCBA |
 | `U11` | `USBLC6-2SC6` (USB ESD) | SOT-23-6 | `USBLC6-2SC6` | `C7519` | 1 | JLCPCB PCBA |
 | `U6` | `VEML6030` (Top-View Lux) | OPLGA-6 2×2 | `VEML6030` | `C132182` | 1 | JLCPCB PCBA |
-| `U7` | `SCD41-D-R2` *(opt.)* | LGA-20 10.1×10.1 | `SCD41-D-R2` | `C3659294` | 1 | Optional PCBA / DNP |
+| `U7` | `SCD40-D-R2` *(opt., 400–2000 ppm)* | LGA-20 10.1×10.1 | `SCD40-D-R2` | `C3659421` | 1 | Optional PCBA / DNP |
 | `U8` | `SGP41-D-R4` *(opt.)* | DFN-6 2.44×2.44 | `SGP41-D-R4` | `C3659325` | 1 | Optional PCBA / DNP |
 | `F1` | `300 mA / 60 V` PTC | 1812 | `mSMD030-60V` | `C70109` | 1 | JLCPCB PCBA |
 | `D1` | `SS310` (100V/3A Schottky) | SMA | `SS310` | `C85658` | 1 | JLCPCB PCBA |
