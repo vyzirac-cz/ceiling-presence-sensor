@@ -322,10 +322,10 @@ sb.text("2. INPUT PROTECTION & 24V -> 5V BUCK (LMR36510ADDA)", 96.52, 20.32)
 
 y_rail = 38.10
 sb.add_pwr("+24V", 96.52, y_rail)
-f1 = sb.add_comp("Device:Polyfuse", "F1", "250mA_30V", 104.14, y_rail, rot=90,
-                 footprint="Fuse:Fuse_1206_3216Metric", lcsc="C70108", mpn="SMD1206P025TF/30")
-d1 = sb.add_comp("Diode:SS34", "D1", "SS34", 116.84, y_rail, rot=180,
-                 footprint="Diode_SMD:D_SMA", lcsc="C8678", mpn="SS34")
+f1 = sb.add_comp("Device:Polyfuse", "F1", "300mA_60V", 104.14, y_rail, rot=90,
+                 footprint="Fuse:Fuse_1812_4532Metric", lcsc="C70109", mpn="mSMD030-60V")
+d1 = sb.add_comp("Diode:SS34", "D1", "SS310", 116.84, y_rail, rot=180,
+                 footprint="Diode_SMD:D_SMA", lcsc="C85658", mpn="SS310")
 fb1 = sb.add_comp("Device:FerriteBead", "FB1", "600R_2A", 132.08, y_rail, rot=90,
                   footprint="Inductor_SMD:L_0805_2012Metric", lcsc="C1017", mpn="PZ2012U601-2R0TF")
 
@@ -524,11 +524,16 @@ q1 = sb.add_comp("Transistor_FET:AO3401A", "Q1", "AO3401A", 373.38, 38.10, rot=2
 # With rot=270 on AO3401A: S(2) is LEFT, D(3) is RIGHT, G(1) is BOTTOM!
 sb.wire(q1["2"], (q1["2"][0] - 5.08, q1["2"][1]))
 sb.add_pwr("+5V", q1["2"][0] - 5.08, q1["2"][1])
-# Gate pull-up R9 (100k to +5V)
+# Gate pull-up R9 (100k to +5V) + soft-start cap C29 (100nF across G-S to prevent +5V droop on USB-C)
 r9 = sb.add_comp("Device:R", "R9", "100k", q1["1"][0] - 5.08, q1["1"][1] + 5.08, rot=0,
                  footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C25803", mpn="0603WAF1003T5E")
 sb.add_pwr("+5V", r9["1"][0], r9["1"][1])
 sb.wire_ortho(q1["1"], r9["2"], horiz_first=False)
+c29 = sb.add_comp("Device:C", "C29", "100nF", q1["1"][0] - 12.70, q1["1"][1] + 5.08, rot=0,
+                  footprint="Capacitor_SMD:C_0603_1608Metric", lcsc="C14663", mpn="CL10B104KB8NNNC")
+sb.add_pwr("+5V", c29["1"][0], c29["1"][1])
+sb.wire_ortho(r9["2"], c29["2"], horiz_first=True)
+sb.junction(r9["2"])
 # N-MOSFET Q2 (2N7002) pulls Q1 gate LOW when RADAR_5V_EN is HIGH
 q2 = sb.add_comp("Transistor_FET:Q_NMOS_GSD", "Q2", "2N7002", q1["1"][0] - 2.54, 58.42, rot=0,
                  footprint="Package_TO_SOT_SMD:SOT-23", lcsc="C8545", mpn="2N7002")
@@ -741,18 +746,28 @@ sb.label("RESET", (j2["2"][0] - 5.08, j2["2"][1]))
 # ==============================================================================
 sb.text("6. SENSORS (PIR + 24GHz mmWave RADAR + LUX)", 20.32, 81.28)
 
-# 6a. PIR EKMC1601111 (U4, standard Ø9.5mm white lens / Ø11mm base, powered from switched +3V3_SENS)
-u4 = sb.add_comp("loxone_presence:EKMC1603111", "U4", "EKMC1601111", 35.56, 101.60, rot=0,
+# 6a. PIR EKMC1601111 (U4, standard Ø9.5mm white lens / Ø11mm base, dedicated 100R + 22uF RC filter off +3V3_SENS!)
+u4 = sb.add_comp("loxone_presence:EKMC1603111", "U4", "EKMC1601111", 43.18, 101.60, rot=0,
                  footprint="loxone_presence:Panasonic_EKMC1603111", lcsc="C2684441", mpn="EKMC1601111")
-sb.wire(u4["1"], (u4["1"][0], u4["1"][1] - 2.54))
-sb.label("+3V3_SENS", (u4["1"][0], u4["1"][1] - 2.54))
+r18 = sb.add_comp("Device:R", "R18", "100R", 25.40, u4["1"][1] - 2.54, rot=90,
+                  footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C22775", mpn="0603WAF1000T5E")
+r18_l, r18_r = lr_pins(r18)
+sb.wire(r18_l, (r18_l[0] - 2.54, r18_l[1]))
+sb.label("+3V3_SENS", (r18_l[0] - 2.54, r18_l[1]))
+sb.wire_ortho(r18_r, u4["1"], horiz_first=True)
+sb.wire(u4["1"], (u4["1"][0], u4["1"][1] - 5.08))
+sb.add_pwr("PWR_FLAG", u4["1"][0], u4["1"][1] - 5.08)
+sb.junction(u4["1"])
 sb.add_pwr("GND", u4["3"][0], u4["3"][1])
 stub_label(u4["2"], 12.70, "PIR_OUT")
-c14 = sb.add_comp("Device:C", "C14", "100nF", 22.86, 101.60, rot=0,
+c28 = sb.add_comp("Device:C", "C28", "22uF_16V", 30.48, 101.60, rot=0,
+                  footprint="Capacitor_SMD:C_0805_2012Metric", lcsc="C45783", mpn="CL21A226MAQNNNE")
+c14 = sb.add_comp("Device:C", "C14", "100nF", 35.56, 101.60, rot=0,
                   footprint="Capacitor_SMD:C_0603_1608Metric", lcsc="C14663", mpn="CL10B104KB8NNNC")
-sb.wire_ortho(c14["1"], u4["1"], horiz_first=False)
-sb.junction(u4["1"])
-sb.add_pwr("GND", c14["2"][0], c14["2"][1])
+for cap in (c28, c14):
+    sb.wire_ortho(cap["1"], (cap["1"][0], r18_r[1]), horiz_first=False)
+    sb.junction((cap["1"][0], r18_r[1]))
+    sb.add_pwr("GND", cap["2"][0], cap["2"][1])
 
 # 6b. 24GHz mmWave Radar HLK-LD2410C (U5, powered from switched +5V_RADAR + 1k series R12 on RXD)
 u5 = sb.add_comp("loxone_presence:HLK-LD2410C", "U5", "HLK-LD2410C", 48.26, 139.70, rot=0,
@@ -906,7 +921,7 @@ sch = f"""(kicad_sch
   (title_block
     (title "DIY Ceiling Presence + Air Quality Sensor (ESP32-C6 + USB-C)")
     (date "2026-12-21")
-    (rev "2.1")
+    (rev "2.2")
     (company "DIY / Antigravity")
     (comment 1 "50mm 4-layer circular PCB | PIR EKMC1601111 + 24GHz HLK-LD2410C + VEML6030 + SCD41/SGP41")
     (comment 2 "24V->5V LMR36510ADDA + USB-C OR-ing + Switched Sensor Rails + TPS3823 HW Watchdog")

@@ -30,14 +30,14 @@
 
 ### 1. Power & DC-DC (`24V → 5V → +3V3 / +3V3_SENS / +5V_RADAR`)
 - `J1`: 4-pin vertical `PTSM 0,5/ 4-HV-2,5-THR` header for removable 2×4 pass-through clamp (data bus bridged inside clamp; zero stubs on PCB).
-- Protection: `F1` (`250 mA` PTC) → `D1` (`SS34`) → `D2` (`SMBJ28A` TVS) → `FB1` (`600 Ω @ 100 MHz`) + `2× 4.7 µF / 100 nF` 50 V X7R.
+- Protection: `F1` (`300 mA / 60 V` 1812 PTC `mSMD030-60V`) → `D1` (`SS310` 100 V / 3 A) → `D2` (`SMBJ28A` TVS, `45.4 V` clamp) → `FB1` (`600 Ω @ 100 MHz`) + `2× 4.7 µF / 100 nF` 50 V X7R.
 - Main rails & **Dual-Power Schottky OR-ing (`24 V Bus` OR `5 V USB-C`)**:
   - Buck `U1` (`LMR36510ADDA`, `400 kHz`, `22 µH`, `R2 = 100 kΩ / R3 = 23.2 kΩ` → `5.31 V` before `D5`) → **`D5` (`SS34`)** → `+5V` (`~4.9–5.0 V`) with **`C25` (`22 µF` 0805)** post-OR-ing bulk reservoir (eliminates `+5V` droop when switching on `+5V_RADAR`).
   - USB-C `J3` (`TYPE-C-31-M-12`, `R14`/`R15` `5.1 kΩ` `CC1`/`CC2`, **`U11` `USBLC6-2SC6`** ESD array, `C24` `100 nF`) → **`D4` (`SS34`)** → `+5V`. Both sources can be connected simultaneously with zero back-feed.
   - MCU LDO `U2` (`TLV75533PDBV`, `+3V3` always-on for `ESP32-C6`).
 - **Hard-resettable sensor rails (anti-back-powering):**
   - `+3V3_SENS` via dedicated LDO `U9` (`TLV75533PDBV`, built-in active output discharge, enabled by `GPIO20` `SENS_3V3_EN` with `R8` `100 kΩ` pull-down) powering `U4` (PIR), `U6` (Lux), `U7` (CO₂), `U8` (VOC). I2C pull-ups `R5`/`R6` (`4.7 kΩ`) are tied to `+3V3_SENS` (not `+3V3`) so I2C cannot parasitically back-power unpowered sensors.
-  - `+5V_RADAR` via high-side P-MOSFET `Q1` (`AO3401A`) + N-MOSFET driver `Q2` (`2N7002`, enabled by `GPIO21` `RADAR_5V_EN` with `R9`/`R10` `100 kΩ`), `R11` (`10 kΩ`) fast bleed resistor, and `R12` (`1 kΩ`) series current-limiting resistor on `UART1_TX` to prevent UART back-powering into `U5`.
+  - `+5V_RADAR` via high-side P-MOSFET `Q1` (`AO3401A` with `C29` `100 nF` Gate–Source soft-start) + N-MOSFET driver `Q2` (`2N7002`, enabled by `GPIO21` `RADAR_5V_EN` with `R9`/`R10` `100 kΩ`), `R11` (`10 kΩ`) fast bleed resistor, and `R12` (`1 kΩ`) series current-limiting resistor on `UART1_TX` to prevent UART back-powering into `U5`.
 - EMC loops locked on `B.Cu` (`0` vias): `SW` = `5.37 mm` (`1.0 mm` wide), `BOOT` = `1.72 mm`, `FB` = `10.84 mm` over an uncut `In1.Cu` GND plane (`0` signal traces).
 
 ![Power and DC-DC Schematic](hardware/renders/review_01_power_dcdc.png)
@@ -51,7 +51,7 @@
 
 ### 3. Sensors (PIR + 24GHz Radar + Lux + Optional CO₂ / VOC)
 - Shared I2C bus (`GPIO0` SDA / `GPIO1` SCL): **top-view `VEML6030`** (`0x10`, `ADDR=GND`, `2×2×0.87 mm`, register-compatible with `VEML7700`) + optional **`SCD41`** CO₂ (`0x62`, local `C26` `10 µF` + `C18` `100 nF` for `205 mA` IR pulse) + optional **`SGP41`** VOC/NOx (`0x59`, `R17` `10 Ω` + `C19` `100 nF` VDD RC filter, `C27` `1 µF` VDDH, pin `4` tied to `GND`).
-- `U4` (`EKMC1601111` PIR, standard `Ø 9.5 mm` white lens / `Ø 11 mm` base) on `GPIO2` (sole `0→1` trigger, thermally isolated by milled PCB slot).
+- `U4` (`EKMC1601111` PIR, standard `Ø 9.5 mm` white lens / `Ø 11 mm` base) on `GPIO2` (sole `0→1` trigger, thermally isolated by milled PCB slot and filtered by dedicated `R18 = 100 Ω` + `C28 = 22 µF` + `C14 = 100 nF` RC filter against `205 mA` `SCD41` pulses).
 - `U5` (`HLK-LD2410C` 24GHz mmWave) on `UART1` (`GPIO6/7`, `256000` baud) + backup `GPIO3`.
 
 ![Sensors and Air Quality Schematic](hardware/renders/review_03_sensors_aq.png)
@@ -116,7 +116,7 @@ Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` P
 
 ---
 
-## Complete Bill of Materials (BOM — 66 SMD JLCPCB PCBA + 3 Manual THT)
+## Complete Bill of Materials (BOM — 69 SMD JLCPCB Standard PCBA Both Sides, No-Clean + 3 Manual THT)
 
 | Designator | Value / Part | Package | MPN | LCSC | Qty | Assembly |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -130,8 +130,9 @@ Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` P
 | `U6` | `VEML6030` (Top-View Lux) | OPLGA-6 2×2 | `VEML6030` | `C132182` | 1 | JLCPCB PCBA |
 | `U7` | `SCD41-D-R2` *(opt.)* | LGA-20 10.1×10.1 | `SCD41-D-R2` | `C3659294` | 1 | Optional PCBA / DNP |
 | `U8` | `SGP41-D-R4` *(opt.)* | DFN-6 2.44×2.44 | `SGP41-D-R4` | `C3659325` | 1 | Optional PCBA / DNP |
-| `F1` | `250 mA / 30 V` PTC | 1206 | `SMD1206P025TF/30` | `C70108` | 1 | JLCPCB PCBA |
-| `D1,D4,D5` | `SS34` (40V/3A Schottky) | SMA | `SS34` | `C8678` | 3 | JLCPCB PCBA |
+| `F1` | `300 mA / 60 V` PTC | 1812 | `mSMD030-60V` | `C70109` | 1 | JLCPCB PCBA |
+| `D1` | `SS310` (100V/3A Schottky) | SMA | `SS310` | `C85658` | 1 | JLCPCB PCBA |
+| `D4,D5` | `SS34` (40V/3A Schottky) | SMA | `SS34` | `C8678` | 2 | JLCPCB PCBA |
 | `D2` | `SMBJ28A` (28V TVS) | SMB | `SMBJ28A` | `C113997` | 1 | JLCPCB PCBA |
 | `FB1` | `600 Ω @ 100 MHz` | 0805 | `PZ2012U601-2R0TF` | `C1017` | 1 | JLCPCB PCBA |
 | `L1` | `22 µH` (2.3A) | 6.3×6.3 mm | `SWPA6045S220MT` | `C169395` | 1 | JLCPCB PCBA |
@@ -140,10 +141,10 @@ Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` P
 | `SW1` | `BOOT_BTN` | SMD Tactile | `TS-1187A-B-A-B` | `C318884` | 1 | JLCPCB PCBA |
 | `D3` | Green LED | 0603 | `19-217/GHC-YR1S2/3T` | `C72043` | 1 | JLCPCB PCBA |
 | `C1,C2` | `4.7 µF / 50 V` X7R | 1206 | `CL31B475KBHNNNE` | `C29823` | 2 | JLCPCB PCBA |
-| `C6,C7,C25` | `22 µF / 16 V` X5R | 0805 | `CL21A226MAQNNNE` | `C45783` | 3 | JLCPCB PCBA |
+| `C6,C7,C25,C28` | `22 µF / 16 V` X5R | 0805 | `CL21A226MAQNNNE` | `C45783` | 4 | JLCPCB PCBA |
 | `C9,C11,C15,C21,C26` | `10 µF / 16 V` | 0805 | `CL21A106KAYNNNE` | `C15850` | 5 | JLCPCB PCBA |
 | `C4,C8,C13,C20,C27` | `1 µF / 16 V` | 0603 | `CL10A105KB8NNNC` | `C15849` | 5 | JLCPCB PCBA |
-| `C3,C5,C10,C12,C14,C16–C19,C22–C24` | `100 nF / 50 V` X7R | 0603 | `CL10B104KB8NNNC` | `C14663` | 12 | JLCPCB PCBA |
+| `C3,C5,C10,C12,C14,C16–C19,C22–C24,C29` | `100 nF / 50 V` X7R | 0603 | `CL10B104KB8NNNC` | `C14663` | 13 | JLCPCB PCBA |
 | `R1,R2,R8–R10` | `100 kΩ` 1% | 0603 | `0603WAF1003T5E` | `C25803` | 5 | JLCPCB PCBA |
 | `R3` | `23.2 kΩ` 1% | 0603 | `0603WAF2322T5E` | `C22914` | 1 | JLCPCB PCBA |
 | `R14,R15` | `5.1 kΩ` 1% (USB-C CC) | 0603 | `0603WAF5101T5E` | `C23186` | 2 | JLCPCB PCBA |
@@ -151,6 +152,7 @@ Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` P
 | `R5,R6` | `4.7 kΩ` | 0603 | `0603WAF4701T5E` | `C23162` | 2 | JLCPCB PCBA |
 | `R7,R12,R13` | `1 kΩ` | 0603 | `0603WAF1001T5E` | `C21190` | 3 | JLCPCB PCBA |
 | `R17` | `10 Ω` (SGP41 RC) | 0603 | `0603WAF100JT5E` | `C22859` | 1 | JLCPCB PCBA |
+| `R18` | `100 Ω` (PIR RC) | 0603 | `0603WAF1000T5E` | `C22775` | 1 | JLCPCB PCBA |
 | **`J1`** | **4-pin 2.5mm Header** | **THR** | **`PTSM 0,5/ 4-HV-2,5-THR`** | `TME 1778573` | **1** | **Manual THT** |
 | **`U4`** | **PIR Sensor (Std. Ø9.5mm Lens)** | **THT Ø11mm** | **`EKMC1601111`** | `C2684441` / `TME` | **1** | **Manual THT** |
 | **`U5`** | **24GHz mmWave Radar** | **5-pin 2.54mm** | **`HLK-LD2410C`** | `C5377586` | **1** | **Manual THT** |

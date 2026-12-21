@@ -238,6 +238,8 @@ def main():
         "U5":  (101.0, 92.5,   0, "F"),   # HLK-LD2410C (22x16mm, THT pins at y=99.0, x=95.92..106.08)
         "U6":  (98.5,  78.2,   0, "F"),   # VEML6030 Top-View 2x2mm OPLGA-6 (exact match to Ø4.5mm Lux aperture!)
         "C14": (82.5, 101.0,   0, "F"),   # 100nF PIR decoupling
+        "R18": (79.5, 101.0,   0, "F"),   # 100R PIR RC filter (isolates U4 from 205mA SCD41 pulses!)
+        "C28": (85.8, 101.0,   0, "F"),   # 22uF PIR RC filter bulk cap (fc = 72 Hz)
         "C15": (115.5, 99.0,  90, "F"),   # 10uF Radar decoupling
         "C16": (118.0, 99.0,  90, "F"),   # 100nF Radar decoupling
         "C17": (98.5,  81.2,   0, "F"),   # 100nF VEML6030 decoupling
@@ -288,6 +290,7 @@ def main():
         # Switched +5V_RADAR high-side switch — shifted right so H3 M2.5 screw head has > 4.3mm clearance!
         "R11": (84.2, 106.8,  90, "B"),
         "Q1":  (87.4, 108.3,   0, "B"),
+        "C29": (88.8, 105.8,   0, "B"),   # 100nF Q1 G-S soft-start cap (prevents +5V droop on USB-C!)
         "R9":  (87.4, 111.3,   0, "B"),
         "Q2":  (91.6, 108.3,   0, "B"),
         "R10": (91.6, 111.3,   0, "B"),
@@ -314,8 +317,8 @@ def main():
         "C2":  (111.6, 105.6,  0, "B"),   # 4.7uF 50V VIN
         "FB1": (116.2, 104.2, 90, "B"),   # Ferrite bead
         "D2":  (112.8, 109.2, 180, "B"),  # SMBJ28A TVS (Cathode pin 1 right toward +24V_PROT, Anode pin 2 left to GND!)
-        "D1":  (113.8, 113.6,  0, "B"),   # SS34 Schottky clear of J2!
-        "F1":  (106.2, 113.2,  0, "B"),   # 250mA PTC fuse clear of J1 silkscreen!
+        "D1":  (113.8, 113.6,  0, "B"),   # SS310 100V/3A Schottky (clear of J2!)
+        "F1":  (106.5, 112.9,  0, "B"),   # 300mA/60V 1812 PTC fuse (mSMD030-60V, rated above 45.4V SMBJ28A clamp!)
 
         # 4x M2.5 Mounting Holes on R=22.0mm (3.0mm from edge, clear of all parts)
         "H1":  (CX + 22.0 * math.cos(math.radians(-115)), CY + 22.0 * math.sin(math.radians(-115)), 0, "F"),
@@ -470,7 +473,7 @@ def main():
     add_silk_text(board, "+24V", 95.8, 120.4, pcbnew.B_SilkS, 0.7, 0.14)
     add_silk_text(board, "GND", 99.1, 120.4, pcbnew.B_SilkS, 0.7, 0.14)
     add_silk_text(board, "LOXONE 200358", 100.0, 122.0, pcbnew.B_SilkS, 0.8, 0.15)
-    add_silk_text(board, "PRESENCE + AQ v2.0", 115.5, 90.0, pcbnew.F_SilkS, 0.8, 0.15)
+    add_silk_text(board, "PRESENCE + AQ v2.2", 115.5, 90.0, pcbnew.F_SilkS, 0.8, 0.15)
 
     # Fill planes & save
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
