@@ -5,7 +5,7 @@ Follows Bouni/kicad-jlcpcb-tools (fabrication.py + cpl_rotations_db.csv):
 - Mid X / Mid Y computed from the soldered copper pads' bounding-box center (fixes J3 USB-C 1.46 mm offset).
 - Bottom-layer rotation mirrored via (180.0 - raw_rot) % 360.0 before package offset correction.
 - Package rotation offsets matched against JLCPCB pick-and-place library conventions.
-- Excludes manual THT components (J1, U4, U5) and mounting holes (H1..H4) from SMD BOM/CPL.
+- Includes all 69 SMD + 3 THT parts (J1, U4, U5) for 100% turnkey JLCPCB Standard PCBA assembly; excludes only mounting holes (H1..H4) and test points (TP*).
 """
 import csv
 import re
@@ -22,7 +22,7 @@ ZIP_FILE = JLC_DIR / "loxone-presence-sensor-gerbers.zip"
 BOM_FILE = JLC_DIR / "bom_jlcpcb.csv"
 CPL_FILE = JLC_DIR / "cpl_jlcpcb.csv"
 
-MANUAL_THT_REFS = {"J1", "U4", "U5", "H1", "H2", "H3", "H4"}
+EXCLUDED_REFS = {"H1", "H2", "H3", "H4"}
 
 # Package rotation rules (verified visually pixel-by-pixel against JLCPCB 2D/3D Component Placement preview!)
 ROTATION_RULES = [
@@ -139,7 +139,7 @@ def export_bom_and_cpl(board):
 
     for fp in sorted(board.Footprints(), key=lambda item: item.GetReference()):
         ref = str(fp.GetReference())
-        if ref in MANUAL_THT_REFS or ref.startswith("TP"):
+        if ref in EXCLUDED_REFS or ref.startswith("TP"):
             continue
         val = str(fp.GetValue())
         pkg = str(fp.GetFPID().GetLibItemName())
@@ -172,7 +172,7 @@ def export_bom_and_cpl(board):
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         w.writerows(cpl_rows)
 
-    print(f"Exported {len(bom_groups)} BOM lines ({sum(len(v[1]) for v in bom_groups.values())} SMD parts) and {len(cpl_rows)} CPL rows.")
+    print(f"Exported {len(bom_groups)} BOM lines ({sum(len(v[1]) for v in bom_groups.values())} total parts: SMD+THT) and {len(cpl_rows)} CPL rows.")
 
 
 def main():

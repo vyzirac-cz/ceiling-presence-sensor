@@ -293,7 +293,7 @@ sb.text("1. 24V BUS HEADER (PHOENIX MCV 1,5/4-G-3,5 + TFMC TWIN PLUG)", 20.32, 2
 
 fp_mcv = "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_4-G-3.5_1x04_P3.50mm_Vertical"
 j1 = sb.add_comp("Connector_Generic:Conn_01x04", "J1", "MCV_1.5_4-G-3.5", 48.26, 40.64, rot=0,
-                 footprint=fp_mcv, lcsc="DNP_PHOENIX_1843622", mpn="MCV 1,5/ 4-G-3,5")
+                 footprint=fp_mcv, lcsc="C480549", mpn="MCV 1,5/ 4-G-3,5")
 
 # Pin 1 = +24V (OR), Pin 2 = GND (OR-BI), Pin 3 = TREE+ (ZE, NC on PCB), Pin 4 = TREE- (ZE-BI, NC on PCB)
 sb.wire(j1["1"], (j1["1"][0] - 10.16, j1["1"][1]))
@@ -921,7 +921,7 @@ sch = f"""(kicad_sch
   (title_block
     (title "DIY Ceiling Presence + Air Quality Sensor (ESP32-C6 + USB-C)")
     (date "2026-12-21")
-    (rev "2.3")
+    (rev "2.4")
     (company "DIY / Antigravity")
     (comment 1 "50mm 4-layer circular PCB | PIR EKMC1601111 + 24GHz HLK-LD2410C + VEML6030 + SCD41/SGP41")
     (comment 2 "24V->5V LMR36510ADDA + USB-C OR-ing + Switched Sensor Rails + TPS3823 HW Watchdog")

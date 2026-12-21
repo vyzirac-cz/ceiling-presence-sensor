@@ -7,7 +7,7 @@
   (title_block
     (title "DIY Ceiling Presence + Air Quality Sensor (ESP32-C6 + USB-C)")
     (date "2026-12-21")
-    (rev "2.3")
+    (rev "2.4")
     (company "DIY / Antigravity")
     (comment 1 "50mm 4-layer circular PCB | PIR EKMC1601111 + 24GHz HLK-LD2410C + VEML6030 + SCD41/SGP41")
     (comment 2 "24V->5V LMR36510ADDA + USB-C OR-ing + Switched Sensor Rails + TPS3823 HW Watchdog")
@@ -6589,7 +6589,7 @@
     (property "Value" "MCV_1.5_4-G-3.5" (at 48.26 52.07 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_4-G-3.5_1x04_P3.50mm_Vertical" (at 48.26 45.72 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "~" (at 48.26 40.64 0) (effects (font (size 1.27 1.27)) hide))
-    (property "LCSC" "DNP_PHOENIX_1843622" (at 48.26 40.64 0) (effects (font (size 1.27 1.27)) hide))
+    (property "LCSC" "C480549" (at 48.26 40.64 0) (effects (font (size 1.27 1.27)) hide))
     (property "MPN" "MCV 1,5/ 4-G-3,5" (at 48.26 40.64 0) (effects (font (size 1.27 1.27)) hide))
     (pin "1" (uuid "7e5a725a-c296-5c7f-bd12-406f848178c6"))
     (pin "2" (uuid "19463b3d-d63d-5e05-9ef2-b50cc684c337"))

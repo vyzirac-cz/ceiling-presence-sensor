@@ -1,6 +1,6 @@
 # DIY Ceiling Presence Sensor (KiCad 10 + Rust `no_std`)
 
-50 mm circular 4-layer ceiling sensor combining **PIR** (instant trigger), **24 GHz mmWave radar** (micro-motion hold), **VEML6030** top-view lux sensor, and optional **SCD41 (CO₂)** + **SGP41 (VOC/NOx)** air quality sensors. Powered from a **24 V DC bus** via a removable 4-pin push-in pass-through clamp header (`PTSM 0,5/ 4-HV-2,5-THR`) **or directly from 5 V USB-C (`J3` + `USBLC6-2SC6` ESD)** with automatic Schottky diode OR-ing (`D4`/`D5`) and native **ESP32-C6 USB-Serial/JTAG** flashing & debugging.
+50 mm circular 4-layer ceiling sensor (**v2.4**, 100% turnkey JLCPCB PCBA with 69 SMD + 3 THT parts) combining **PIR** (`EKMC1601111`), **24 GHz mmWave radar** (`HLK-LD2410C`), **VEML6030** top-view lux sensor, and optional **SCD40/SCD41 (CO₂)** + **SGP41 (VOC/NOx)** air quality sensors. Powered from a **24 V DC bus** via a removable 4-pin vertical **`Phoenix Contact MCV 1,5/ 4-G-3,5`** header (`C480549`, mating with twin push-in pass-through plug `TFMC 1,5/ 4-ST-3,5`) **or directly from 5 V USB-C (`J3` + `USBLC6-2SC6` ESD)** with automatic Schottky diode OR-ing (`D4`/`D5`) and native **ESP32-C6 USB-Serial/JTAG** flashing & debugging. All components (including `ESP32-C6-MINI-1` at `Rmax = 24.88 mm < 25.00 mm`) fit strictly inside the `Ø 50.0 mm` circular PCB with `0.000000 mm³` 3D enclosure interference.
 
 ## Quick Links (1-Click Review)
 

@@ -256,15 +256,15 @@ def main():
         # Back wall (+3.0mm) faces +Y edge; TFMC twin push-in body extends inward (-Y) -> 0.000mm3 clash in 0° & 20°!
         "J1":  (96.50, 117.2,  0, "B"),   # Pins at x=96.5, 100.0, 103.5, 107.0; body x=94.0..109.4, y=113.0..120.2
 
-        # BOTTOM (B.Cu) ESP32-C6-MINI-1: rot=90 -> antenna points RIGHT (+X) flush with x=125 edge!
-        "U3":  (113.5, 92.5,  90, "B"),
-        "C12": (116.4, 100.2,  0, "B"),   # 100nF right at U3.3 (+3V3 at 115.9, 98.4)!
-        "C11": (105.0, 88.8,  90, "B"),   # 10uF +3V3 bulk near U3
-        "R16": (106.8, 88.8,  90, "B"),   # 10k GPIO8 strapping pull-up right next to U3.22 (108.6, 89.3)
-        "R4":  (109.2, 100.2,  0, "B"),   # 10k EN pull-up right below U3.8 (111.9, 98.4)
-        "C13": (112.8, 100.2,  0, "B"),   # 1uF EN RC delay cap right next to R4 (clear of U5 THT pins!)
-        "R5":  (104.5, 92.6,  90, "B"),   # 4.7k I2C_SDA pull-up to +3V3_SENS
-        "R6":  (106.5, 92.6,  90, "B"),   # 4.7k I2C_SCL pull-up to +3V3_SENS
+        # BOTTOM (B.Cu) ESP32-C6-MINI-1: rot=90 -> antenna points RIGHT (+X), Rmax=24.94mm < 25.00mm (0.00mm overhang!)
+        "U3":  (112.75, 99.2, 90, "B"),
+        "C12": (115.6, 106.7,  0, "B"),   # 100nF right below U3.3 (+3V3 at 115.15, 105.10)!
+        "C11": (109.4,  90.6,  0, "B"),   # 10uF +3V3 bulk directly above U3
+        "R16": (109.4,  88.0,  0, "B"),   # 10k GPIO8 strapping pull-up above U3
+        "R4":  (113.2,  90.6,  0, "B"),   # 10k EN pull-up above U3
+        "C13": (113.2,  88.0,  0, "B"),   # 1uF EN RC delay cap right next to R4 (clear of H2 & J2!)
+        "R5":  (103.8,  92.6, 90, "B"),   # 4.7k I2C_SDA pull-up to +3V3_SENS
+        "R6":  (105.8,  92.6, 90, "B"),   # 4.7k I2C_SCL pull-up to +3V3_SENS
         "R7":  (86.2,  84.5,   0, "B"),   # 1k LED resistor
         "D3":  (86.2,  86.8,   0, "B"),   # Status LED
 
@@ -280,7 +280,7 @@ def main():
         "SW1": (106.4, 81.2,  90, "B"),   # BOOT button rotated 90 deg -> 6.39mm clear of H2 M2.5 screw head!
         "U10": (79.5,  101.5,  0, "B"),   # TPS3823-33DBVR HW watchdog + 2.93V supervisor (1.6s timeout)
         "C23": (79.5,  98.2,   0, "B"),   # 100nF U10 decoupling
-        "J2":  (111.8, 117.2,  0, "B"),   # 2.54mm SMD 1x2 WDT_EN jumper (clear of MCV J1 & D1!)
+        "J2":  (117.5,  89.0,  0, "B"),   # 2.54mm SMD 1x2 WDT_EN jumper vertical (rot=0 -> >1mm clear of edge & C13/R4!)
         "R13": (79.5,  105.0,  0, "B"),   # 1k series on U10 /RESET -> J2 -> RESET
 
         # BOTTOM (B.Cu) 5V -> 3.3V MCU LDO (always-on) + Switched +3V3_SENS LDO (U9) + Switched +5V_RADAR (Q1/Q2)
@@ -307,19 +307,19 @@ def main():
         "L1":  (92.2, 103.9, 180, "B"),   # 22uH 6x6mm inductor completely clear of U5.1 THT hole!
         "C6":  (86.6, 103.2,  90, "B"),   # 22uF 5V_BUCK out
         "C7":  (84.2, 103.2,  90, "B"),   # 22uF 5V_BUCK out
-        "U1":  (102.5, 104.5, 180, "B"),  # LMR36510ADDA
-        "C5":  (98.0, 103.0,  90, "B"),   # 100nF BOOT tightly across U1.7 & U1.8
-        "C4":  (96.6, 106.8,   0, "B"),   # 1uF VCC clear of L1 & U1.5
-        "R2":  (99.2, 109.2,   0, "B"),   # 100k FB top
-        "R3":  (95.6, 109.2,   0, "B"),   # 23.2k FB bot
-        "C3":  (107.2, 102.8, 90, "B"),   # 100nF 50V VIN/PGND tightly across U1.1 & U1.2!
-        "R1":  (108.2, 107.2,  0, "B"),   # 100k EN clear of C2 & U1.4
-        "C1":  (111.6, 102.8,  0, "B"),   # 4.7uF 50V VIN
-        "C2":  (111.6, 105.6,  0, "B"),   # 4.7uF 50V VIN
-        "FB1": (116.2, 104.2, 90, "B"),   # Ferrite bead
-        "D2":  (112.8, 109.2, 180, "B"),  # SMBJ28A TVS (Cathode pin 1 right toward +24V_PROT, Anode pin 2 left to GND!)
-        "D1":  (113.8, 113.6,  0, "B"),   # SS310 100V/3A Schottky (clear of J2!)
-        "F1":  (106.5, 112.4,  0, "B"),   # 300mA/60V 1812 PTC fuse (2.0mm below U1-FB y=110.4, clear of MCV J1!)
+        "U1":  (102.0, 104.5, 180, "B"),  # LMR36510ADDA
+        "C5":  (97.5,  103.0,  90, "B"),  # 100nF BOOT tightly across U1.7 & U1.8
+        "C4":  (96.6,  106.8,   0, "B"),  # 1uF VCC clear of L1 & U1.5
+        "R2":  (99.2,  109.2,   0, "B"),  # 100k FB top
+        "R3":  (95.6,  109.2,   0, "B"),  # 23.2k FB bot
+        "C3":  (106.2, 102.8,  90, "B"),  # 100nF 50V VIN/PGND tightly across U1.1 & U1.2, clear of U3!
+        "R1":  (106.5, 109.2,   0, "B"),  # 100k EN cleanly below VIN drop & above F1!
+        "C1":  (111.6, 107.4,   0, "B"),  # 4.7uF 50V VIN (below U3)
+        "C2":  (111.6, 109.8,   0, "B"),  # 4.7uF 50V VIN
+        "FB1": (116.5, 109.4,  90, "B"),  # Ferrite bead (clear of C12 & H4)
+        "D2":  (114.2, 112.8, 180, "B"),  # SMBJ28A TVS (Cathode pin 1 right toward +24V_PROT, Anode pin 2 left to GND!)
+        "D1":  (113.8, 116.6,   0, "B"),  # SS310 100V/3A Schottky (Rmax=24.2mm < 25.0mm!)
+        "F1":  (106.5, 112.4,   0, "B"),  # 300mA/60V 1812 PTC fuse (2.0mm below U1-FB y=110.4, clear of MCV J1!)
 
         # 4x M2.5 Mounting Holes on R=22.0mm (3.0mm from edge, clear of all parts)
         "H1":  (CX + 22.0 * math.cos(math.radians(-115)), CY + 22.0 * math.sin(math.radians(-115)), 0, "F"),
@@ -334,7 +334,7 @@ def main():
         "TP4":  ( 92.2, 119.8, 0, "B"),  # +3V3_SENS (switched LDO U9)
         "TP5":  ( 85.0, 110.5, 0, "B"),  # +5V_RADAR (switched Q1/Q2, 4.4mm clear of H3 M2.5 head)
         "TP6":  (101.0,  96.8, 0, "B"),  # I2C_SDA (GPIO0)
-        "TP7":  (118.0, 102.0, 0, "B"),  # I2C_SCL (GPIO1)
+        "TP7":  (106.5,  88.0, 0, "B"),  # I2C_SCL (GPIO1, right above R6)
         "TP8":  ( 81.5,  90.5, 0, "B"),  # PIR_OUT (GPIO2)
         "TP9":  ( 97.5,  97.0, 0, "B"),  # UART1_TX (GPIO6 -> Radar RXD)
         "TP10": ( 94.5, 111.8, 0, "B"),  # UART1_RX (GPIO7 <- Radar TXD, clear left of +24V & MCV J1)
@@ -369,10 +369,10 @@ def main():
         ref_pos_override = {
             "J1":  (92.0, 117.2),
             "F1":  (106.5, 109.0),
-            "D1":  (118.0, 113.6),
-            "D2":  (112.8, 106.9),
-            "J2":  (115.2, 117.2),
-            "U3":  (114.0, 85.4),
+            "D1":  (113.8, 119.2),
+            "D2":  (118.4, 112.8),
+            "J2":  (121.0, 88.8),
+            "U3":  (112.8, 91.9),
             "Q1":  (87.4, 106.2),
             "Q2":  (91.6, 106.2),
             "U10": (76.8, 101.5),
@@ -391,10 +391,10 @@ def main():
     u3 = fp_objs["U3"]
     for z in list(u3.Zones()):
         u3.Remove(z)
-    # Add exact 4-layer RF Keepout covering ESP32-C6-MINI-1 antenna section (x >= 119.3 to board edge, y=86..100)
+    # Add exact 4-layer RF Keepout covering ESP32-C6-MINI-1 antenna section (U3@(112.75, 99.2): x >= 118.55 to board edge, y=92.2..106.2)
     add_zone(
         board, None, pcbnew.F_Cu,
-        [(119.3, 85.5), (125.5, 85.5), (125.5, 100.5), (119.3, 100.5)],
+        [(118.55, 92.2), (125.5, 92.2), (125.5, 106.2), (118.55, 106.2)],
         keepout=True,
         keepout_layers=[pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu],
     )
@@ -405,8 +405,8 @@ def main():
 
     # 1. Thermal isolation routing slot around PIR (U4 at 84.5, 93.5) + 0.40mm 4-layer copper keepout margin
     add_thermal_slot_arc(board, 84.5, 93.5, r_mid=6.6, half_w=0.5, a_start_deg=-55, a_end_deg=40)
-    slot_ko_outer = [(84.5 + 7.50 * math.cos(math.radians(a)), 93.5 + 7.50 * math.sin(math.radians(a))) for a in range(-59, 45, 4)]
-    slot_ko_inner = [(84.5 + 5.70 * math.cos(math.radians(a)), 93.5 + 5.70 * math.sin(math.radians(a))) for a in range(44, -60, -4)]
+    slot_ko_outer = [(84.5 + 7.70 * math.cos(math.radians(a)), 93.5 + 7.70 * math.sin(math.radians(a))) for a in range(-63, 49, 3)]
+    slot_ko_inner = [(84.5 + 5.50 * math.cos(math.radians(a)), 93.5 + 5.50 * math.sin(math.radians(a))) for a in range(48, -64, -3)]
     add_zone(
         board, None, pcbnew.F_Cu, slot_ko_outer + slot_ko_inner,
         keepout=True,
@@ -443,10 +443,10 @@ def main():
     add_poly_track(board, net_objs["Net-(U1-FB)"], pcbnew.B_Cu, [
         (r2_p2[0], y_fb), (r3_p1[0], y_fb), r3_p1
     ], 0.25, locked=True)
-    # Tight VIN loop: 0.8mm wide B.Cu trace U1.2 -> C3.1 -> C1.1/C2.1 (0 vias!)
+    # Tight VIN loop: 0.65mm wide B.Cu trace U1.2 -> C3.1 -> DOWN along x=106.75 (0.67mm clear of U1.3/U1.4, 0.38mm clear of U3 pads!) -> C1.1 -> C2.1 (0 vias!)
     add_poly_track(board, net_objs["Net-(U1-VIN)"], pcbnew.B_Cu, [
-        u1_vin, (c3_p1[0], u1_vin[1]), c3_p1, (c1_p1[0], c3_p1[1]), c1_p1
-    ], 0.8, locked=True)
+        u1_vin, (c3_p1[0], u1_vin[1]), c3_p1, (106.75, c3_p1[1]), (106.75, c1_p1[1]), c1_p1
+    ], 0.65, locked=True)
     add_track(board, net_objs["Net-(U1-VIN)"], pcbnew.B_Cu, c1_p1, c2_p1, 0.8, locked=True)
 
     # 3. Copper planes: In1.Cu = 100% SOLID unbroken GND plane, In2.Cu = +3V3
@@ -458,11 +458,10 @@ def main():
     add_zone(board, net_objs["+3V3"], pcbnew.In2_Cu, plane_poly, clearance_mm=0.20)
 
     # 3b. Perimeter GND via stitching ring (Faraday shield at r=23.2mm, skipping RF keepout, mounting holes & J3 USB-C)
-    stitched_pts = []
     for deg in (-165, -135, -75, -35, 38, 65, 95, 115, 135, 175):
         vx = CX + 23.2 * math.cos(math.radians(deg))
         vy = CY + 23.2 * math.sin(math.radians(deg))
-        if vx < 118.5:  # strictly outside RF keepout and clear of H4 (22 deg)!
+        if not (vx >= 117.5 and 91.2 <= vy <= 107.2):  # strictly outside RF keepout and clear of H4 (22 deg)!
             add_via(board, net_objs["GND"], vx, vy, 0.6, 0.3, locked=True)
             # Short 0.35mm radial F.Cu + B.Cu anchor tab inward so KiCad DRC never flags via_dangling
             ax_in = CX + 22.8 * math.cos(math.radians(deg))
@@ -474,7 +473,7 @@ def main():
     add_silk_text(board, "+24V", 96.5, 121.3, pcbnew.B_SilkS, 0.8, 0.15)
     add_silk_text(board, "GND", 100.0, 121.3, pcbnew.B_SilkS, 0.8, 0.15)
     add_silk_text(board, "TFMC 1.5", 101.8, 122.7, pcbnew.B_SilkS, 0.8, 0.15)
-    add_silk_text(board, "PRESENCE + AQ v2.3", 115.5, 90.0, pcbnew.F_SilkS, 0.8, 0.15)
+    add_silk_text(board, "PRESENCE + AQ v2.4", 115.5, 90.0, pcbnew.F_SilkS, 0.8, 0.15)
 
     # Fill planes & save
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
