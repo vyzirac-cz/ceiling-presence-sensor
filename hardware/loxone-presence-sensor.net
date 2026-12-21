@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/vyzirac/git/ceiling-presence-sensor/hardware/loxone-presence-sensor.kicad_sch")
-		(date "2026-12-21T08:47:36")
+		(date "2026-12-21T14:08:51")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -2106,9 +2106,9 @@
 			(footprint "LED_SMD:LED_0603_1608Metric")
 			(fields
 				(field
-					(name "LCSC") "C72043")
+					(name "LCSC") "C12624")
 				(field
-					(name "MPN") "19-217/GHC-YR1S2/3T")
+					(name "MPN") "KT-0603G")
 				(field
 					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
 				(field
@@ -2125,11 +2125,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C72043")
+				(value "C12624")
 			)
 			(property
 				(name "MPN")
-				(value "19-217/GHC-YR1S2/3T")
+				(value "KT-0603G")
 			)
 			(property
 				(name "Sheetname")
@@ -2708,9 +2708,9 @@
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left")
 			(fields
 				(field
-					(name "LCSC") "C2685143")
+					(name "LCSC") "C41417359")
 				(field
-					(name "MPN") "PM254-1-02-S-8.5")
+					(name "MPN") "HX PZ2.54-1x2P TP-YQ")
 				(field
 					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left")
 				(field
@@ -2727,11 +2727,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2685143")
+				(value "C41417359")
 			)
 			(property
 				(name "MPN")
-				(value "PM254-1-02-S-8.5")
+				(value "HX PZ2.54-1x2P TP-YQ")
 			)
 			(property
 				(name "Sheetname")
@@ -2885,7 +2885,7 @@
 			(footprint "Inductor_SMD:L_6.3x6.3_H3")
 			(fields
 				(field
-					(name "LCSC") "C169395")
+					(name "LCSC") "C83454")
 				(field
 					(name "MPN") "SWPA6045S220MT")
 				(field
@@ -2904,7 +2904,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C169395")
+				(value "C83454")
 			)
 			(property
 				(name "MPN")
@@ -3217,7 +3217,7 @@
 			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
-					(name "LCSC") "C22914")
+					(name "LCSC") "C23346")
 				(field
 					(name "MPN") "0603WAF2322T5E")
 				(field
@@ -3236,7 +3236,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C22914")
+				(value "C23346")
 			)
 			(property
 				(name "MPN")
@@ -4875,7 +4875,7 @@
 			(footprint "Package_SO:Texas_HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias")
 			(fields
 				(field
-					(name "LCSC") "C518664")
+					(name "LCSC") "C1858393")
 				(field
 					(name "MPN") "LMR36510ADDAR")
 				(field
@@ -4894,7 +4894,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C518664")
+				(value "C1858393")
 			)
 			(property
 				(name "MPN")
@@ -5683,7 +5683,7 @@
 			(footprint "Package_TO_SOT_SMD:SOT-23-5")
 			(fields
 				(field
-					(name "LCSC") "C53437")
+					(name "LCSC") "C7719")
 				(field
 					(name "MPN") "TPS3823-33DBVR")
 				(field
@@ -5702,7 +5702,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C53437")
+				(value "C7719")
 			)
 			(property
 				(name "MPN")

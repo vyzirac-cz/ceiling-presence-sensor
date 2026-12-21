@@ -131,7 +131,8 @@ def load_netlist_lcsc_map() -> dict[str, str]:
 def export_bom_and_cpl(board):
     JLC_DIR.mkdir(parents=True, exist_ok=True)
     net_lcsc = load_netlist_lcsc_map()
-    bom_groups: dict[tuple[str, str, str], list[str]] = {}
+    # Group by (pkg, lcsc) so identical parts (e.g. C14663 100nF & 100nF_50V) never split into duplicate JLCPCB BOM lines!
+    bom_groups: dict[tuple[str, str], tuple[str, list[str]]] = {}
     cpl_rows = []
 
     for fp in sorted(board.Footprints(), key=lambda item: item.GetReference()):
@@ -140,12 +141,18 @@ def export_bom_and_cpl(board):
             continue
         val = str(fp.GetValue())
         pkg = str(fp.GetFPID().GetLibItemName())
+        # Prefer freshly exported netlist LCSC (single source of truth from schematic!)
         props = dict(fp.GetProperties()) if hasattr(fp, "GetProperties") else {}
-        lcsc = (props.get("LCSC") or net_lcsc.get(ref) or "").strip()
+        lcsc = (net_lcsc.get(ref) or props.get("LCSC") or "").strip()
         if not lcsc or lcsc.startswith("DNP"):
             raise RuntimeError(f"SMD part {ref} ({val}) is missing a valid LCSC part number: {lcsc!r}")
 
-        bom_groups.setdefault((val, pkg, lcsc), []).append(ref)
+        key = (pkg, lcsc)
+        if key not in bom_groups:
+            bom_groups[key] = (val, [ref])
+        else:
+            bom_groups[key][1].append(ref)
+
         cx, cy = get_soldered_pad_center_mm(fp)
         layer = "Top" if fp.GetLayer() == pcbnew.F_Cu else "Bottom"
         rot = get_jlc_rotation(fp, pkg)
@@ -153,17 +160,17 @@ def export_bom_and_cpl(board):
 
     with open(BOM_FILE, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #", "Qty"])
-        for (val, pkg, lcsc), refs in sorted(bom_groups.items(), key=lambda kv: kv[1][0]):
+        w.writerow(["Comment", "Designator", "Footprint", "JLCPCB Part #"])
+        for (pkg, lcsc), (val, refs) in sorted(bom_groups.items(), key=lambda kv: kv[1][1][0]):
             refs_sorted = sorted(refs)
-            w.writerow([val, ",".join(refs_sorted), pkg, lcsc, len(refs_sorted)])
+            w.writerow([val, ",".join(refs_sorted), pkg, lcsc])
 
     with open(CPL_FILE, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         w.writerows(cpl_rows)
 
-    print(f"Exported {len(bom_groups)} BOM lines ({sum(len(v) for v in bom_groups.values())} SMD parts) and {len(cpl_rows)} CPL rows.")
+    print(f"Exported {len(bom_groups)} BOM lines ({sum(len(v[1]) for v in bom_groups.values())} SMD parts) and {len(cpl_rows)} CPL rows.")
 
 
 def main():

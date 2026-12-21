@@ -121,9 +121,9 @@ Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` P
 | Designator | Value / Part | Package | MPN | LCSC | Qty | Assembly |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
 | `U3` | `ESP32-C6-MINI-1` | Module (PCB Ant.) | `ESP32-C6-MINI-1-N4` | `C5736265` | 1 | JLCPCB PCBA |
-| `U1` | `LMR36510ADDA` | HTSOP-8-EP | `LMR36510ADDAR` | `C518664` | 1 | JLCPCB PCBA |
+| `U1` | `LMR36510ADDA` | HTSOP-8-EP | `LMR36510ADDAR` | `C1858393` | 1 | JLCPCB PCBA |
 | `U2,U9` | `TLV75533PDBV` | SOT-23-5 | `TLV75533PDBVR` | `C404027` | 2 | JLCPCB PCBA |
-| `U10` | `TPS3823-33DBVR` (HW WDT) | SOT-23-5 | `TPS3823-33DBVR` | `C53437` | 1 | JLCPCB PCBA |
+| `U10` | `TPS3823-33DBVR` (HW WDT) | SOT-23-5 | `TPS3823-33DBVR` | `C7719` | 1 | JLCPCB PCBA |
 | `Q1` | `AO3401A` (P-MOSFET) | SOT-23 | `AO3401A` | `C15127` | 1 | JLCPCB PCBA |
 | `Q2` | `2N7002` (N-MOSFET) | SOT-23 | `2N7002` | `C8545` | 1 | JLCPCB PCBA |
 | `U11` | `USBLC6-2SC6` (USB ESD) | SOT-23-6 | `USBLC6-2SC6` | `C7519` | 1 | JLCPCB PCBA |
@@ -135,18 +135,18 @@ Verified via independent 2nd-agent PCB copper geometry audit + `kicad-mcp-pro` P
 | `D4,D5` | `SS34` (40V/3A Schottky) | SMA | `SS34` | `C8678` | 2 | JLCPCB PCBA |
 | `D2` | `SMBJ28A` (28V TVS) | SMB | `SMBJ28A` | `C113997` | 1 | JLCPCB PCBA |
 | `FB1` | `600 Ω @ 100 MHz` | 0805 | `PZ2012U601-2R0TF` | `C1017` | 1 | JLCPCB PCBA |
-| `L1` | `22 µH` (2.3A) | 6.3×6.3 mm | `SWPA6045S220MT` | `C169395` | 1 | JLCPCB PCBA |
+| `L1` | `22 µH` (2.3A) | 6.3×6.3 mm | `SWPA6045S220MT` | `C83454` | 1 | JLCPCB PCBA |
 | `J3` | `USB-C 2.0 16-pin` | SMD+THT Shield | `TYPE-C-31-M-12` | `C165948` | 1 | JLCPCB PCBA |
-| `J2` | `WDT_EN` 2-pin Jumper | 2.54 mm SMD | `PM254-1-02-S-8.5` | `C2685143` | 1 | JLCPCB PCBA |
+| `J2` | `WDT_EN` 2-pin Jumper | 2.54 mm SMD | `HX PZ2.54-1x2P TP-YQ` | `C41417359` | 1 | JLCPCB PCBA |
 | `SW1` | `BOOT_BTN` | SMD Tactile | `TS-1187A-B-A-B` | `C318884` | 1 | JLCPCB PCBA |
-| `D3` | Green LED | 0603 | `19-217/GHC-YR1S2/3T` | `C72043` | 1 | JLCPCB PCBA |
+| `D3` | Green LED | 0603 | `KT-0603G` | `C12624` | 1 | JLCPCB PCBA |
 | `C1,C2` | `4.7 µF / 50 V` X7R | 1206 | `CL31B475KBHNNNE` | `C29823` | 2 | JLCPCB PCBA |
 | `C6,C7,C25,C28` | `22 µF / 16 V` X5R | 0805 | `CL21A226MAQNNNE` | `C45783` | 4 | JLCPCB PCBA |
 | `C9,C11,C15,C21,C26` | `10 µF / 16 V` | 0805 | `CL21A106KAYNNNE` | `C15850` | 5 | JLCPCB PCBA |
 | `C4,C8,C13,C20,C27` | `1 µF / 16 V` | 0603 | `CL10A105KB8NNNC` | `C15849` | 5 | JLCPCB PCBA |
 | `C3,C5,C10,C12,C14,C16–C19,C22–C24,C29` | `100 nF / 50 V` X7R | 0603 | `CL10B104KB8NNNC` | `C14663` | 13 | JLCPCB PCBA |
 | `R1,R2,R8–R10` | `100 kΩ` 1% | 0603 | `0603WAF1003T5E` | `C25803` | 5 | JLCPCB PCBA |
-| `R3` | `23.2 kΩ` 1% | 0603 | `0603WAF2322T5E` | `C22914` | 1 | JLCPCB PCBA |
+| `R3` | `23.2 kΩ` 1% | 0603 | `0603WAF2322T5E` | `C23346` | 1 | JLCPCB PCBA |
 | `R14,R15` | `5.1 kΩ` 1% (USB-C CC) | 0603 | `0603WAF5101T5E` | `C23186` | 2 | JLCPCB PCBA |
 | `R4,R11,R16` | `10 kΩ` | 0603 | `0603WAF1002T5E` | `C25804` | 3 | JLCPCB PCBA |
 | `R5,R6` | `4.7 kΩ` | 0603 | `0603WAF4701T5E` | `C23162` | 2 | JLCPCB PCBA |

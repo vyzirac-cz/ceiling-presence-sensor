@@ -364,7 +364,7 @@ c3 = sb.add_comp("Device:C", "C3", "100nF_50V", 157.48, y_rail + 10.16, rot=0,
 u1 = sb.add_comp(
     "Regulator_Switching:LMR36510ADDA", "U1", "LMR36510ADDA", 177.80, 43.18, rot=0,
     footprint="Package_SO:Texas_HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias",
-    lcsc="C518664", mpn="LMR36510ADDAR",
+    lcsc="C1858393", mpn="LMR36510ADDAR",
 )
 # U1 VIN is at (167.64, 38.10) — exact match with y_rail = 38.10!
 sb.wire(fb1_r, u1["2"])
@@ -407,7 +407,7 @@ sb.wire_ortho(u1["7"], c5_l, horiz_first=False)
 
 # Inductor L1 (22uH, 2.3A) on SW (pin 8) -> +5V
 l1 = sb.add_comp("Device:L", "L1", "22uH", 203.20, 40.64, rot=90,
-                 footprint="Inductor_SMD:L_6.3x6.3_H3", lcsc="C169395", mpn="SWPA6045S220MT")
+                 footprint="Inductor_SMD:L_6.3x6.3_H3", lcsc="C83454", mpn="SWPA6045S220MT")
 l1_l, l1_r = lr_pins(l1)
 sb.wire(u1["8"], l1_l)
 sb.wire_ortho(c5_r, (195.58, u1["8"][1]), horiz_first=False)
@@ -446,7 +446,7 @@ for cap in (c6, c7):
 r2 = sb.add_comp("Device:R", "R2", "100k", 231.14, v5_y + 7.62, rot=0,
                  footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C25803", mpn="0603WAF1003T5E")
 r3 = sb.add_comp("Device:R", "R3", "23.2k", 231.14, v5_y + 20.32, rot=0,
-                 footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C22914", mpn="0603WAF2322T5E")
+                 footprint="Resistor_SMD:R_0603_1608Metric", lcsc="C23346", mpn="0603WAF2322T5E")
 sb.junction((231.14, v5_y))
 sb.wire((231.14, v5_y), r2["1"])
 sb.wire(r2["2"], r3["1"])
@@ -630,7 +630,7 @@ r7 = sb.add_comp("Device:R", "R7", "1k", 180.34, u3["24"][1], rot=90,
 r7_l, r7_r = lr_pins(r7)
 sb.wire(u3["24"], r7_l)
 d3 = sb.add_comp("Device:LED", "D3", "GREEN", 190.50, u3["24"][1] + 5.08, rot=90,
-                 footprint="LED_SMD:LED_0603_1608Metric", lcsc="C72043", mpn="19-217/GHC-YR1S2/3T")
+                 footprint="LED_SMD:LED_0603_1608Metric", lcsc="C12624", mpn="KT-0603G")
 # LED rot=90 -> pin 2 (A) at top, pin 1 (K) at bottom (verify via sorted y)
 d3_top, d3_bot = sorted(d3.values(), key=lambda t: t[1])
 sb.wire_ortho(r7_r, d3_top, horiz_first=True)
@@ -719,7 +719,7 @@ sb.add_pwr("GND", sw1_r[0] + 5.08, sw1_r[1])
 # External Hardware Watchdog & 2.93V Brown-Out Supervisor (U10 TPS3823-33DBVR + J2 WDT_EN jumper)
 # Remove J2 shunt to physically isolate /RESET from ESP32-C6 EN during JTAG debugging.
 u10 = sb.add_comp("Power_Supervisor:TPS3823-xxDBV", "U10", "TPS3823-33DBVR", 281.94, 152.40, rot=0,
-                  footprint="Package_TO_SOT_SMD:SOT-23-5", lcsc="C53437", mpn="TPS3823-33DBVR")
+                  footprint="Package_TO_SOT_SMD:SOT-23-5", lcsc="C7719", mpn="TPS3823-33DBVR")
 sb.add_pwr("+3V3", u10["5"][0], u10["5"][1])
 sb.add_pwr("GND", u10["2"][0], u10["2"][1])
 c23 = sb.add_comp("Device:C", "C23", "100nF", 271.78, 139.70, rot=0,
@@ -736,7 +736,7 @@ r13_l, r13_r = lr_pins(r13)
 sb.wire(u10["1"], r13_l)
 j2 = sb.add_comp("Connector_Generic:Conn_01x02", "J2", "WDT_EN", 309.88, u10["1"][1], rot=0,
                  footprint="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left",
-                 lcsc="C2685143", mpn="PM254-1-02-S-8.5")
+                 lcsc="C41417359", mpn="HX PZ2.54-1x2P TP-YQ")
 sb.wire(r13_r, j2["1"])
 sb.wire(j2["2"], (j2["2"][0] - 5.08, j2["2"][1]))
 sb.label("RESET", (j2["2"][0] - 5.08, j2["2"][1]))
