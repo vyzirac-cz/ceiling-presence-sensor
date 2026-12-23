@@ -14,4 +14,9 @@
   (pad "3" thru_hole circle (at 0.0 0) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask"))
   (pad "4" thru_hole circle (at 2.54 0) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask"))
   (pad "5" thru_hole circle (at 5.08 0) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask"))
+	(model "../models_3d/HLK-LD2410C_Hdr_1x05.step"
+		(offset (xyz 0.0 0.0 0.0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

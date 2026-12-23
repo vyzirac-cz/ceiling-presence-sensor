@@ -45,7 +45,7 @@
       ],
       "J3": [
         25.0,
-        5.5,
+        3.95,
         0.0
       ],
       "U6": [
@@ -80,7 +80,7 @@
       ],
       "U11": [
         25.0,
-        12.2,
+        11.2,
         0.0
       ],
       "U5": [
@@ -237,6 +237,7 @@
     "net_priorities": {
       "USB_DP": 100,
       "USB_DM": 100,
+      "V3V3": 96,
       "I2C_SDA": 95,
       "I2C_SCL": 95,
       "UART1_TX": 94,
@@ -367,7 +368,7 @@
     "F1": {
       "value": "300mA_60V",
       "lcsc_id": "C70109",
-      "package": "Fuse:Fuse_1812_4532Metric",
+      "package": "ceiling_sensor:Fuse_1812_4532Metric",
       "layer": "F.Cu",
       "pins": 2
     },

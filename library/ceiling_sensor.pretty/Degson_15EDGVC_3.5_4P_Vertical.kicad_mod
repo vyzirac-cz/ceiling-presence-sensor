@@ -651,4 +651,9 @@
 		(remove_unused_layers no)
 	)
 	(embedded_fonts no)
+	(model "../models_3d/Degson_15EDGVC_3.5_4P.step"
+		(offset (xyz 5.25 0.625 0.0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

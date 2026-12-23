@@ -17,4 +17,9 @@
   (pad "4" smd roundrect (at  0.875  0.65) (size 0.60 0.35) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.15))
   (pad "5" smd roundrect (at  0.875  0.00) (size 0.60 0.35) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.15))
   (pad "6" smd roundrect (at  0.875 -0.65) (size 0.60 0.35) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.15))
+	(model "../models_3d/VEML6030.step"
+		(offset (xyz 0.0 0.0 0.0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

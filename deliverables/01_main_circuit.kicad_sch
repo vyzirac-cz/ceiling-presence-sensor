@@ -807,7 +807,7 @@
     (uuid "d4984763-b613-5992-b0f4-d12e409f1892")
     (property "Reference" "F1" (at 276.86 146.81 0) (effects (font (size 1.15 1.15))))
     (property "Value" "300mA_60V" (at 276.86 163.07 0) (effects (font (size 0.95 0.95))))
-    (property "Footprint" "Fuse:Fuse_1812_4532Metric" (at 276.86 154.94 0) (effects (hide yes)))
+    (property "Footprint" "ceiling_sensor:Fuse_1812_4532Metric" (at 276.86 154.94 0) (effects (hide yes)))
     (property "LCSC Part #" "C70109" (at 276.86 154.94 0) (effects (hide yes)))
     (pin "1" (uuid "222945ea-3833-5fc4-b029-f21f2dd16e46"))
     (pin "2" (uuid "001e04e9-65bf-5c6a-90a8-d004c39dd7c2"))

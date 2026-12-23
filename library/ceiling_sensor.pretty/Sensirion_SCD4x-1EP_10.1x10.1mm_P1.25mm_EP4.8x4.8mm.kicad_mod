@@ -479,15 +479,9 @@
 		(zone_connect 2)
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Sensor.3dshapes/Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm.step"
-		(offset
-			(xyz 0 0 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 0)
-		)
+	(model "../models_3d/SCD40-D-R2.step"
+		(offset (xyz 0.0 0.0 0.0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
 	)
 )
