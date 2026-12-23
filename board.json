@@ -1,34 +1,52 @@
 {
   "name": "ceiling_presence_sensor_v3",
   "board_shape": "circle",
-  "diameter_mm": 50.0,
+  "diameter_mm": 49.8,
   "layers": 4,
   "margin_mm": 0.9,
   "cutouts": [
     [
       [
         16.1,
-        16.5
+        15.5
       ],
       [
         17.0,
-        16.5
+        15.5
       ],
       [
         17.0,
-        27.5
+        28.0
       ],
       [
         16.1,
-        27.5
+        28.0
+      ]
+    ],
+    [
+      [
+        42.9,
+        18.1
+      ],
+      [
+        50.5,
+        18.1
+      ],
+      [
+        50.5,
+        31.7
+      ],
+      [
+        42.9,
+        31.7
       ]
     ]
   ],
   "layout": {
     "mode": "anchored_autopack",
-    "edge_margin_mm": 0.5,
+    "edge_margin_mm": 0.6,
     "step_mm": 0.2,
-    "max_radius_mm": 24.5,
+    "max_radius_mm": 24.0,
     "mounting_holes": {
       "count": 0
     },
@@ -44,8 +62,8 @@
         270.0
       ],
       "J3": [
-        25.0,
-        3.95,
+        24.9,
+        3.85,
         0.0
       ],
       "U6": [
@@ -64,8 +82,8 @@
         0.0
       ],
       "U7": [
-        12.4,
-        34.4,
+        11.0,
+        34.0,
         0.0
       ],
       "J1": [
@@ -74,22 +92,22 @@
         0.0
       ],
       "SW1": [
-        35.6,
-        11.8,
+        36.2,
+        11.2,
         0.0
       ],
       "U11": [
-        25.0,
+        24.9,
         11.2,
         0.0
       ],
       "U5": [
-        25.0,
-        16.5,
+        25.6,
+        15.8,
         0.0
       ],
       "D4": [
-        19.2,
+        20.2,
         12.0,
         0.0
       ],
@@ -167,12 +185,32 @@
         42.8,
         13.8,
         0.0
+      ],
+      "C21": [
+        4.0,
+        30.6,
+        90.0
+      ],
+      "TP_5V": [
+        22.5,
+        38.5,
+        0.0
+      ],
+      "TP_GND": [
+        33.1,
+        38.5,
+        0.0
+      ],
+      "TP_3V3": [
+        27.8,
+        38.5,
+        0.0
+      ],
+      "Q1": [
+        10.6,
+        41.8,
+        0.0
       ]
-    },
-    "prefer_region": {
-      "TP_GND": [34.5, 41.0],
-      "TP_5V": [25.0, 38.0],
-      "TP_3V3": [31.5, 22.0]
     },
     "groups": [
       [
@@ -227,12 +265,13 @@
   },
   "routing": {
     "power_plane_net": "V5_SYS",
-    "grid_mm": 0.15,
-    "max_ripup_passes": 10,
+    "grid_mm": 0.12,
+    "max_ripup_passes": 16,
     "net_widths": {
       "V3V3_SENS": 0.25,
-      "NET-(C17-PAD1)": 0.25,
-      "V3V3": 0.25
+      "NET-(C17-PAD1)": 0.2,
+      "V3V3": 0.25,
+      "Net-(C17-Pad1)": 0.2
     },
     "net_priorities": {
       "USB_DP": 100,
@@ -242,7 +281,8 @@
       "I2C_SCL": 95,
       "UART1_TX": 94,
       "V3V3_SENS": 92,
-      "NET-(C17-PAD1)": 92
+      "NET-(C17-PAD1)": 92,
+      "Net-(D4-K)": 98
     }
   },
   "part_specs": {
@@ -297,14 +337,14 @@
     },
     "U2": {
       "value": "AP2112K-3.3",
-      "lcsc_id": "C51118",
+      "lcsc_id": "C23380830",
       "package": "sot23_5",
       "layer": "F.Cu",
       "pins": 5
     },
     "U9": {
       "value": "AP2112K-3.3",
-      "lcsc_id": "C51118",
+      "lcsc_id": "C23380830",
       "package": "sot23_5",
       "layer": "F.Cu",
       "pins": 5
@@ -317,8 +357,8 @@
       "pins": 5
     },
     "U11": {
-      "value": "USBLC6-2SC6",
-      "lcsc_id": "C7519",
+      "value": "SRV05-4",
+      "lcsc_id": "C7420376",
       "package": "sot23_6",
       "layer": "F.Cu",
       "pins": 6
@@ -374,21 +414,21 @@
     },
     "D1": {
       "value": "SS310",
-      "lcsc_id": "C85658",
+      "lcsc_id": "C7420364",
       "package": "sma",
       "layer": "F.Cu",
       "pins": 2
     },
     "D2": {
       "value": "SMBJ28A",
-      "lcsc_id": "C113997",
+      "lcsc_id": "C19077582",
       "package": "Diode_SMD:D_SMB",
       "layer": "F.Cu",
       "pins": 2
     },
     "D3": {
-      "value": "GREEN",
-      "lcsc_id": "C12624",
+      "value": "YELLOW",
+      "lcsc_id": "C89811",
       "package": "led_0603",
       "layer": "F.Cu",
       "pins": 2
@@ -409,7 +449,7 @@
     },
     "D6": {
       "value": "SS310",
-      "lcsc_id": "C85658",
+      "lcsc_id": "C7420364",
       "package": "sma",
       "layer": "F.Cu",
       "pins": 2
@@ -1301,7 +1341,7 @@
         "1"
       ]
     ],
-    "USB_DP_RAW": [
+    "USB_DP": [
       [
         "J3",
         "4"
@@ -1313,9 +1353,13 @@
       [
         "U11",
         "3"
+      ],
+      [
+        "U3",
+        "18"
       ]
     ],
-    "USB_DM_RAW": [
+    "USB_DM": [
       [
         "J3",
         "5"
@@ -1327,22 +1371,6 @@
       [
         "U11",
         "1"
-      ]
-    ],
-    "USB_DP": [
-      [
-        "U11",
-        "4"
-      ],
-      [
-        "U3",
-        "18"
-      ]
-    ],
-    "USB_DM": [
-      [
-        "U11",
-        "6"
       ],
       [
         "U3",

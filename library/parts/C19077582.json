@@ -1,0 +1,25 @@
+{
+  "lcsc_id": "C19077582",
+  "mfr_pn": "SMBJ28A",
+  "value": "SMBJ28A",
+  "package": "DO-214AA(SMB)",
+  "category": "tvs",
+  "footprint": "Diode_SMD:D_SMB",
+  "pins": [
+    {"number": "1", "name": "K", "role": "signal", "electrical_type": "passive", "voltage_domain": "", "abs_max_v": null},
+    {"number": "2", "name": "A", "role": "signal", "electrical_type": "passive", "voltage_domain": "", "abs_max_v": null}
+  ],
+  "ratings": {"v_max": 28.0, "i_max": null, "p_max_w": 600.0, "vds_max": null, "vgs_max": null, "cap_v_rated": null, "dc_bias_derating": null},
+  "transform_3d": {"step_path": "", "offset_xyz": [0.0, 0.0, 0.0], "rotate_xyz": [0.0, 0.0, 0.0], "scale_xyz": [1.0, 1.0, 1.0], "verified": false},
+  "pin1_location": [0.0, 0.0],
+  "polarity_side": "left",
+  "mating": null,
+  "keepouts": [],
+  "thermal_pad": null,
+  "tape_rotation_offset_deg": 0.0,
+  "placement_rules": [],
+  "datasheet_ref": "",
+  "datasheet_sha256": "",
+  "verification_status": "verified",
+  "verification_notes": ["JLCPCB Preferred SMBJ28A (replaces C113997 Extended, saves $3.09 feeder fee)"]
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-23T09:52:52.906514+00:00",
+  "timestamp_utc": "2026-12-23T23:28:27.412049+00:00",
   "status": "blocked",
   "approved": false,
   "checker_version": "llmcad-0.2.0",
@@ -9,45 +9,44 @@
   "envelope": "JLC-v1-Autonomous",
   "in_envelope": true,
   "reasons": [
-    "9 blocker finding(s) remaining",
-    "5 major finding(s) remaining"
+    "4 major finding(s) remaining"
   ],
   "deliverable_sha256": {
-    "01_main_circuit.kicad_sch": "8f08c89538c9ad0896c34f1981ea7d6ad2f553f4619973ce04c4a9d600564898",
-    "board.step": "e89adbd6e1c690fe7a42756379dcdd859e3bee9346bd509d965347d78b452ac9",
-    "bom.csv": "45ff3fc13ef1389bf11862d2eefdb11bf20896585ae5a6fda2e12e69ba63608f",
+    "01_main_circuit.kicad_sch": "2f2382f12c416df2fbcb0c4d02af3e6bf81217234407fdb4a93efbd6504b72db",
+    "board.step": "3c697d2fb77b86a2857216f8d969d72ee015e491f4bcbde299ff9c521053052b",
+    "bom.csv": "f19c1790d18d38287683d3d51a3b8671acead7099d2a5d886559656c7b424bf8",
     "ceiling_presence_sensor_v3.kicad_dru": "2fcd4ab41ccbad61e9e59f77dc604a4725edd16972bf91397750075bf88e5e96",
-    "ceiling_presence_sensor_v3.kicad_pcb": "180fc97d798ec0a19b74687660388bc6721d18bb64fb54597ea52d41221b98b7",
+    "ceiling_presence_sensor_v3.kicad_pcb": "79d3900bf3051aeebc9444cd3e5e95db42abcd317d20be39b759fb79f3d17759",
     "ceiling_presence_sensor_v3.kicad_prl": "447f3ddbdbfa1130cbbc949ad91ee5d03d1af141ea478c8b3c43bc0b2df1048c",
     "ceiling_presence_sensor_v3.kicad_pro": "9e352b2460aad5465f3b3843dfee3eb7a1c75aa86d51473cafa408f1f38bdad1",
     "ceiling_presence_sensor_v3.kicad_sch": "2175d0b0e6f6b85c2377eb938eda503c94eccc6821fa5c6956cbc915079cf76b",
-    "copper_2d_som.png": "b2e2b072c61a0868d3f8f8da650b7aacad890c61a6cd7f6b3303e8ee49b2aa08",
-    "cpl.csv": "201e6138f393f7690a6730bd11f667bc9efe15f2ec64a7047c6c262ee1fc9ba0",
-    "enclosure.step": "038d50b57be367b423d2e515e4021edf41c64c1a15957b59040003fa31ac4f1f",
-    "hw_config.h": "a79dfb8edfb1fd476ab77b78dc5e27171fe08f72324f17a19b86978e17c64851",
-    "render_bottom.png": "a25a7dc2643a9a01d00d8e8d5b98e4a9c281a41b95a68be554b0c02269a9d391",
-    "render_iso.png": "bca75f1a935bff43535f2efc5c5d1cc96357b7c63fc6f5436666871dd0ef2d57",
-    "render_iso_bottom.png": "37d7e82ed1bcbdfc87b2290ae3bb5ff8193bac8d8a03de6f25043e19c21ad1c9",
-    "render_top.png": "587c2e706840c8cf699b8e544daafcaa353a151d2bdefdf6975b471fab1af215"
+    "copper_2d_som.png": "450085b932845553c95f89a9ac36378a971e2b76269fa2273eab13f7e70dabd9",
+    "cpl.csv": "49752466efb40bf00d20e063d0baccf554e7726d5ec22698f982f50f2595bb76",
+    "enclosure.step": "8891158a8cfdb7b3ab71d15262ed6aaeb990b3cc0f0ba88f696703c5a7fabc5d",
+    "hw_config.h": "8150016fbd98e89702279cf8f42e68aaed336b1a26f01376b011783c41bdb9c0",
+    "render_bottom.png": "48aa80994bea5f4bbcaac48ac933e5666912d0fa97c5ba19bf2c0784d5edf27e",
+    "render_iso.png": "b5ac0dd595c7c65b99c2c6db0ce0696ca546ab192534e1e3a146d36090e11066",
+    "render_iso_bottom.png": "b6bf71ed31c34b940a4b322738b09c5fbea6f917ed4822d666a0fda5bcc03f86",
+    "render_top.png": "f17b2791089ab51518ebd7f36fa21966085437d2e46ee0526c20a818163142b7"
   },
   "aoi_red_team": {
     "bound_hashes": {
-      "01_main_circuit.kicad_sch": "8f08c89538c9ad0896c34f1981ea7d6ad2f553f4619973ce04c4a9d600564898",
-      "board.step": "e89adbd6e1c690fe7a42756379dcdd859e3bee9346bd509d965347d78b452ac9",
-      "bom.csv": "45ff3fc13ef1389bf11862d2eefdb11bf20896585ae5a6fda2e12e69ba63608f",
+      "01_main_circuit.kicad_sch": "2f2382f12c416df2fbcb0c4d02af3e6bf81217234407fdb4a93efbd6504b72db",
+      "board.step": "3c697d2fb77b86a2857216f8d969d72ee015e491f4bcbde299ff9c521053052b",
+      "bom.csv": "f19c1790d18d38287683d3d51a3b8671acead7099d2a5d886559656c7b424bf8",
       "ceiling_presence_sensor_v3.kicad_dru": "2fcd4ab41ccbad61e9e59f77dc604a4725edd16972bf91397750075bf88e5e96",
-      "ceiling_presence_sensor_v3.kicad_pcb": "180fc97d798ec0a19b74687660388bc6721d18bb64fb54597ea52d41221b98b7",
+      "ceiling_presence_sensor_v3.kicad_pcb": "79d3900bf3051aeebc9444cd3e5e95db42abcd317d20be39b759fb79f3d17759",
       "ceiling_presence_sensor_v3.kicad_prl": "447f3ddbdbfa1130cbbc949ad91ee5d03d1af141ea478c8b3c43bc0b2df1048c",
       "ceiling_presence_sensor_v3.kicad_pro": "9e352b2460aad5465f3b3843dfee3eb7a1c75aa86d51473cafa408f1f38bdad1",
       "ceiling_presence_sensor_v3.kicad_sch": "2175d0b0e6f6b85c2377eb938eda503c94eccc6821fa5c6956cbc915079cf76b",
-      "copper_2d_som.png": "b2e2b072c61a0868d3f8f8da650b7aacad890c61a6cd7f6b3303e8ee49b2aa08",
-      "cpl.csv": "201e6138f393f7690a6730bd11f667bc9efe15f2ec64a7047c6c262ee1fc9ba0",
-      "enclosure.step": "038d50b57be367b423d2e515e4021edf41c64c1a15957b59040003fa31ac4f1f",
-      "hw_config.h": "a79dfb8edfb1fd476ab77b78dc5e27171fe08f72324f17a19b86978e17c64851",
-      "render_bottom.png": "a25a7dc2643a9a01d00d8e8d5b98e4a9c281a41b95a68be554b0c02269a9d391",
-      "render_iso.png": "bca75f1a935bff43535f2efc5c5d1cc96357b7c63fc6f5436666871dd0ef2d57",
-      "render_iso_bottom.png": "37d7e82ed1bcbdfc87b2290ae3bb5ff8193bac8d8a03de6f25043e19c21ad1c9",
-      "render_top.png": "587c2e706840c8cf699b8e544daafcaa353a151d2bdefdf6975b471fab1af215"
+      "copper_2d_som.png": "450085b932845553c95f89a9ac36378a971e2b76269fa2273eab13f7e70dabd9",
+      "cpl.csv": "49752466efb40bf00d20e063d0baccf554e7726d5ec22698f982f50f2595bb76",
+      "enclosure.step": "8891158a8cfdb7b3ab71d15262ed6aaeb990b3cc0f0ba88f696703c5a7fabc5d",
+      "hw_config.h": "8150016fbd98e89702279cf8f42e68aaed336b1a26f01376b011783c41bdb9c0",
+      "render_bottom.png": "48aa80994bea5f4bbcaac48ac933e5666912d0fa97c5ba19bf2c0784d5edf27e",
+      "render_iso.png": "b5ac0dd595c7c65b99c2c6db0ce0696ca546ab192534e1e3a146d36090e11066",
+      "render_iso_bottom.png": "b6bf71ed31c34b940a4b322738b09c5fbea6f917ed4822d666a0fda5bcc03f86",
+      "render_top.png": "f17b2791089ab51518ebd7f36fa21966085437d2e46ee0526c20a818163142b7"
     },
     "result": {
       "passed": true,
@@ -60,41 +59,89 @@
     "in_envelope": true,
     "envelope_reasons": [],
     "summary": {
-      "total": 14,
-      "blocker": 9,
-      "major": 5,
+      "total": 4,
+      "blocker": 0,
+      "major": 4,
       "minor": 0,
-      "elapsed_s": 15.554
+      "elapsed_s": 13.014
     },
     "findings": [
       {
-        "id": "DFM.FIDUCIAL_CLEARANCE:697f2116",
-        "rule_id": "DFM.FIDUCIAL_CLEARANCE",
+        "id": "DFM.FIDUCIALS:bc15bdb1",
+        "rule_id": "DFM.FIDUCIALS",
         "severity": "major",
         "domain": "dfm",
         "objects": [
-          "FID3",
-          "U7"
+          "board"
         ],
         "bbox": [
-          3.27,
-          33.6,
-          8.27,
-          38.6
+          0.0,
+          0.0,
+          48.8535,
+          49.8
         ],
         "layer": "F.Cu",
-        "measured": 1.28,
-        "limit": 2.0,
-        "unit": "mm",
-        "explanation": "Fiducial FID3 is only 1.28 mm from U7 body (IPC-SM-782 optical keepout >= 2.0 mm).",
+        "measured": 1,
+        "limit": 3,
+        "unit": "count",
+        "explanation": "Board has 1 fiducial(s); SMT assembly requires at least 3.",
         "crop_image": "",
         "overlay_spec": {
           "kind": "bbox",
           "bbox": [
-            3.27,
-            33.6,
-            8.27,
-            38.6
+            0.0,
+            0.0,
+            48.8535,
+            49.8
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "add_part",
+            "args": {
+              "role": "fiducial",
+              "count": 2
+            },
+            "est_effect": "Adds missing fiducials",
+            "description": ""
+          }
+        ],
+        "fingerprint": "bc15bdb154855c5f"
+      },
+      {
+        "id": "DFM.FIDUCIAL_CLEARANCE:6aca0bd3",
+        "rule_id": "DFM.FIDUCIAL_CLEARANCE",
+        "severity": "major",
+        "domain": "dfm",
+        "objects": [
+          "FID1",
+          "TP_3V3"
+        ],
+        "bbox": [
+          22.4,
+          35.5,
+          27.4,
+          40.5
+        ],
+        "layer": "F.Cu",
+        "measured": 1.9,
+        "limit": 2.0,
+        "unit": "mm",
+        "explanation": "Fiducial FID1 is only 1.90 mm from TP_3V3 body (IPC-SM-782 optical keepout >= 2.0 mm).",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            22.4,
+            35.5,
+            27.4,
+            40.5
           ],
           "layer": "F.Cu",
           "polygons": [],
@@ -107,7 +154,7 @@
           {
             "action": "move_part",
             "args": {
-              "ref": "FID3",
+              "ref": "FID1",
               "dx": 0.0,
               "dy": -2.0
             },
@@ -115,35 +162,36 @@
             "description": ""
           }
         ],
-        "fingerprint": "697f211608190d26"
+        "fingerprint": "6aca0bd3f896b6cb"
       },
       {
-        "id": "DFT.TESTPOINT_LABEL:8143fb80",
-        "rule_id": "DFT.TESTPOINT_LABEL",
+        "id": "DFM.FIDUCIAL_CLEARANCE:4a158f37",
+        "rule_id": "DFM.FIDUCIAL_CLEARANCE",
         "severity": "major",
-        "domain": "test",
+        "domain": "dfm",
         "objects": [
-          "TP_3V3"
+          "FID1",
+          "TP_5V"
         ],
         "bbox": [
-          11.3,
-          4.6,
-          15.3,
-          8.6
+          22.4,
+          35.5,
+          27.4,
+          40.5
         ],
         "layer": "F.Cu",
-        "measured": 0,
-        "limit": 1,
-        "unit": "label",
-        "explanation": "Test point TP_3V3 has no visible non-hidden silkscreen label on F.SilkS/B.SilkS.",
+        "measured": 1.4,
+        "limit": 2.0,
+        "unit": "mm",
+        "explanation": "Fiducial FID1 is only 1.40 mm from TP_5V body (IPC-SM-782 optical keepout >= 2.0 mm).",
         "crop_image": "",
         "overlay_spec": {
           "kind": "bbox",
           "bbox": [
-            11.3,
-            4.6,
-            15.3,
-            8.6
+            22.4,
+            35.5,
+            27.4,
+            40.5
           ],
           "layer": "F.Cu",
           "polygons": [],
@@ -154,44 +202,46 @@
         },
         "levers": [
           {
-            "action": "show_silkscreen_label",
+            "action": "move_part",
             "args": {
-              "ref": "TP_3V3",
-              "layer": "F.SilkS"
+              "ref": "FID1",
+              "dx": 0.0,
+              "dy": -2.0
             },
-            "est_effect": "Moves test point label onto silkscreen and unhides it",
+            "est_effect": "Moves fiducial clear of nearby component shadow",
             "description": ""
           }
         ],
-        "fingerprint": "8143fb801071666a"
+        "fingerprint": "4a158f3780729242"
       },
       {
-        "id": "DFT.TESTPOINT_LABEL:b4cabaf4",
-        "rule_id": "DFT.TESTPOINT_LABEL",
+        "id": "DFM.VIA_IN_PAD:29b99d06",
+        "rule_id": "DFM.VIA_IN_PAD",
         "severity": "major",
-        "domain": "test",
+        "domain": "dfm",
         "objects": [
-          "TP_GND"
+          "U1",
+          "pad:2"
         ],
         "bbox": [
-          31.7,
-          44.0,
-          35.7,
-          48.0
+          22.5,
+          23.9,
+          25.5,
+          26.9
         ],
         "layer": "F.Cu",
-        "measured": 0,
-        "limit": 1,
-        "unit": "label",
-        "explanation": "Test point TP_GND has no visible non-hidden silkscreen label on F.SilkS/B.SilkS.",
+        "measured": 0.0,
+        "limit": 0.2,
+        "unit": "mm",
+        "explanation": "Open via (0.30 mm drill) intrudes on SMD pad U1.2 (risk of solder wicking without POFV).",
         "crop_image": "",
         "overlay_spec": {
           "kind": "bbox",
           "bbox": [
-            31.7,
-            44.0,
-            35.7,
-            48.0
+            22.5,
+            23.9,
+            25.5,
+            26.9
           ],
           "layer": "F.Cu",
           "polygons": [],
@@ -202,453 +252,17 @@
         },
         "levers": [
           {
-            "action": "show_silkscreen_label",
+            "action": "offset_via",
             "args": {
-              "ref": "TP_GND",
-              "layer": "F.SilkS"
+              "ref": "U1",
+              "pin": "2",
+              "offset_mm": 0.8
             },
-            "est_effect": "Moves test point label onto silkscreen and unhides it",
+            "est_effect": "Moves via out into a dogbone fanout outside the SMD pad",
             "description": ""
           }
         ],
-        "fingerprint": "b4cabaf48e834e1d"
-      },
-      {
-        "id": "MECH.MODEL_FOOTPRINT_ALIGNMENT:08a80ccd",
-        "rule_id": "MECH.MODEL_FOOTPRINT_ALIGNMENT",
-        "severity": "blocker",
-        "domain": "mechanical",
-        "objects": [
-          "U4",
-          "ceiling_sensor:Panasonic_EKMC1603111"
-        ],
-        "bbox": [
-          7.4,
-          20.0,
-          11.4,
-          24.0
-        ],
-        "layer": "F.Cu",
-        "measured": 4.45,
-        "limit": 0.45,
-        "unit": "mm",
-        "explanation": "3D STEP model for U4 (ceiling_sensor:Panasonic_EKMC1603111) disagrees with footprint: 3D STEP body (-5.5, -5.5, 5.5, 5.5) overflows courtyard (-3.59, -1.0500000000000007, 3.59, 3.59) by 4.45 mm (limit 0.50 mm)",
-        "crop_image": "",
-        "overlay_spec": {
-          "kind": "bbox",
-          "bbox": [
-            7.4,
-            20.0,
-            11.4,
-            24.0
-          ],
-          "layer": "F.Cu",
-          "polygons": [],
-          "lines": [],
-          "points": [],
-          "labels": [],
-          "color": "#ef4444"
-        },
-        "levers": [
-          {
-            "action": "fix_footprint_model",
-            "args": {
-              "ref": "U4",
-              "footprint": "ceiling_sensor:Panasonic_EKMC1603111"
-            },
-            "est_effect": "Aligns 3D STEP model and footprint drills/courtyard",
-            "description": ""
-          }
-        ],
-        "fingerprint": "08a80ccd65c1ac82"
-      },
-      {
-        "id": "MECH.MODEL_FOOTPRINT_ALIGNMENT:911f303e",
-        "rule_id": "MECH.MODEL_FOOTPRINT_ALIGNMENT",
-        "severity": "blocker",
-        "domain": "mechanical",
-        "objects": [
-          "U3",
-          "ceiling_sensor:ESP32-C6-MINI-1"
-        ],
-        "bbox": [
-          37.8,
-          23.0,
-          41.8,
-          27.0
-        ],
-        "layer": "F.Cu",
-        "measured": 5.45,
-        "limit": 0.45,
-        "unit": "mm",
-        "explanation": "3D STEP model for U3 (ceiling_sensor:ESP32-C6-MINI-1) disagrees with footprint: 3D STEP body (-6.6, -8.3, 6.6, 8.3) overflows courtyard (-6.550000000000002, -2.850000000000002, 6.550000000000001, 8.25) by 5.45 mm (limit 0.50 mm)",
-        "crop_image": "",
-        "overlay_spec": {
-          "kind": "bbox",
-          "bbox": [
-            37.8,
-            23.0,
-            41.8,
-            27.0
-          ],
-          "layer": "F.Cu",
-          "polygons": [],
-          "lines": [],
-          "points": [],
-          "labels": [],
-          "color": "#ef4444"
-        },
-        "levers": [
-          {
-            "action": "fix_footprint_model",
-            "args": {
-              "ref": "U3",
-              "footprint": "ceiling_sensor:ESP32-C6-MINI-1"
-            },
-            "est_effect": "Aligns 3D STEP model and footprint drills/courtyard",
-            "description": ""
-          }
-        ],
-        "fingerprint": "911f303e7a430c5f"
-      },
-      {
-        "id": "MECH.MODEL_FOOTPRINT_ALIGNMENT:0e4567c3",
-        "rule_id": "MECH.MODEL_FOOTPRINT_ALIGNMENT",
-        "severity": "blocker",
-        "domain": "mechanical",
-        "objects": [
-          "J1",
-          "ceiling_sensor:Degson_15EDGVC_3.5_4P_Vertical"
-        ],
-        "bbox": [
-          25.8,
-          40.6,
-          29.8,
-          44.6
-        ],
-        "layer": "B.Cu",
-        "measured": 2.17,
-        "limit": 0.45,
-        "unit": "mm",
-        "explanation": "3D STEP model for J1 (ceiling_sensor:Degson_15EDGVC_3.5_4P_Vertical) disagrees with footprint: 3D STEP body (-7.7, -3.6, 7.7, 3.6) overflows courtyard (-6.400000000000002, -2.674999999999997, 6.400000000000002, 1.4249999999999972) by 2.18 mm (limit 0.50 mm)",
-        "crop_image": "",
-        "overlay_spec": {
-          "kind": "bbox",
-          "bbox": [
-            25.8,
-            40.6,
-            29.8,
-            44.6
-          ],
-          "layer": "B.Cu",
-          "polygons": [],
-          "lines": [],
-          "points": [],
-          "labels": [],
-          "color": "#ef4444"
-        },
-        "levers": [
-          {
-            "action": "fix_footprint_model",
-            "args": {
-              "ref": "J1",
-              "footprint": "ceiling_sensor:Degson_15EDGVC_3.5_4P_Vertical"
-            },
-            "est_effect": "Aligns 3D STEP model and footprint drills/courtyard",
-            "description": ""
-          }
-        ],
-        "fingerprint": "0e4567c39b301c4c"
-      },
-      {
-        "id": "SI.DIFF_PAIR_SKEW:a6c01dfd",
-        "rule_id": "SI.DIFF_PAIR_SKEW",
-        "severity": "major",
-        "domain": "si",
-        "objects": [
-          "/01_main_circuit/USB_DP",
-          "/01_main_circuit/USB_DM"
-        ],
-        "bbox": [
-          26.95,
-          20.8,
-          31.25,
-          24.8
-        ],
-        "layer": "F.Cu",
-        "measured": 3.618,
-        "limit": 1.0,
-        "unit": "mm",
-        "explanation": "Differential pair (USB_DP, USB_DM) skew is 3.62 mm (limit 1.00 mm).",
-        "crop_image": "",
-        "overlay_spec": {
-          "kind": "bbox",
-          "bbox": [
-            26.95,
-            20.8,
-            31.25,
-            24.8
-          ],
-          "layer": "F.Cu",
-          "polygons": [],
-          "lines": [],
-          "points": [],
-          "labels": [],
-          "color": "#ef4444"
-        },
-        "levers": [
-          {
-            "action": "reroute_net",
-            "args": {
-              "nets": [
-                "/01_main_circuit/USB_DP",
-                "/01_main_circuit/USB_DM"
-              ],
-              "match_tolerance_mm": 0.25
-            },
-            "est_effect": "Length-matches differential pair",
-            "description": "Length-match USB_DP / USB_DM"
-          }
-        ],
-        "fingerprint": "a6c01dfd0f110592"
-      },
-      {
-        "id": "SI.RETURN_VIA:3e64a6af",
-        "rule_id": "SI.RETURN_VIA",
-        "severity": "major",
-        "domain": "si",
-        "objects": [
-          "/01_main_circuit/USB_DP"
-        ],
-        "bbox": [
-          24.25,
-          12.4,
-          28.25,
-          16.4
-        ],
-        "layer": "F.Cu",
-        "measured": 3.95,
-        "limit": 3.5,
-        "unit": "mm",
-        "explanation": "High-speed via on 'USB_DP' has nearest GND return via 3.95 mm away (limit 3.5 mm).",
-        "crop_image": "",
-        "overlay_spec": {
-          "kind": "bbox",
-          "bbox": [
-            24.25,
-            12.4,
-            28.25,
-            16.4
-          ],
-          "layer": "F.Cu",
-          "polygons": [],
-          "lines": [],
-          "points": [],
-          "labels": [],
-          "color": "#ef4444"
-        },
-        "levers": [
-          {
-            "action": "add_via_array",
-            "args": {
-              "net": "GND",
-              "near_xy": [
-                26.25,
-                14.4
-              ],
-              "count": 1
-            },
-            "est_effect": "Provides adjacent return-current path",
-            "description": ""
-          }
-        ],
-        "fingerprint": "3e64a6afb37b9b5c"
-      },
-      {
-        "id": "KICAD.DRC.UNCONNECTED:659abdd6",
-        "rule_id": "KICAD.DRC.UNCONNECTED",
-        "severity": "blocker",
-        "domain": "si",
-        "objects": [
-          "unconnected_items"
-        ],
-        "bbox": [
-          0.0,
-          0.0,
-          50.0,
-          50.0
-        ],
-        "layer": "F.Cu",
-        "measured": "unconnected",
-        "limit": "connected",
-        "unit": "net",
-        "explanation": "Missing connection between items",
-        "crop_image": "",
-        "overlay_spec": null,
-        "levers": [
-          {
-            "action": "reroute_net",
-            "args": {},
-            "est_effect": "Routes unconnected copper",
-            "description": ""
-          }
-        ],
-        "fingerprint": "659abdd64995f71d"
-      },
-      {
-        "id": "KICAD.DRC.UNCONNECTED:659abdd6",
-        "rule_id": "KICAD.DRC.UNCONNECTED",
-        "severity": "blocker",
-        "domain": "si",
-        "objects": [
-          "unconnected_items"
-        ],
-        "bbox": [
-          0.0,
-          0.0,
-          50.0,
-          50.0
-        ],
-        "layer": "F.Cu",
-        "measured": "unconnected",
-        "limit": "connected",
-        "unit": "net",
-        "explanation": "Missing connection between items",
-        "crop_image": "",
-        "overlay_spec": null,
-        "levers": [
-          {
-            "action": "reroute_net",
-            "args": {},
-            "est_effect": "Routes unconnected copper",
-            "description": ""
-          }
-        ],
-        "fingerprint": "659abdd64995f71d"
-      },
-      {
-        "id": "KICAD.DRC.UNCONNECTED:659abdd6",
-        "rule_id": "KICAD.DRC.UNCONNECTED",
-        "severity": "blocker",
-        "domain": "si",
-        "objects": [
-          "unconnected_items"
-        ],
-        "bbox": [
-          0.0,
-          0.0,
-          50.0,
-          50.0
-        ],
-        "layer": "F.Cu",
-        "measured": "unconnected",
-        "limit": "connected",
-        "unit": "net",
-        "explanation": "Missing connection between items",
-        "crop_image": "",
-        "overlay_spec": null,
-        "levers": [
-          {
-            "action": "reroute_net",
-            "args": {},
-            "est_effect": "Routes unconnected copper",
-            "description": ""
-          }
-        ],
-        "fingerprint": "659abdd64995f71d"
-      },
-      {
-        "id": "KICAD.DRC.UNCONNECTED:659abdd6",
-        "rule_id": "KICAD.DRC.UNCONNECTED",
-        "severity": "blocker",
-        "domain": "si",
-        "objects": [
-          "unconnected_items"
-        ],
-        "bbox": [
-          0.0,
-          0.0,
-          50.0,
-          50.0
-        ],
-        "layer": "F.Cu",
-        "measured": "unconnected",
-        "limit": "connected",
-        "unit": "net",
-        "explanation": "Missing connection between items",
-        "crop_image": "",
-        "overlay_spec": null,
-        "levers": [
-          {
-            "action": "reroute_net",
-            "args": {},
-            "est_effect": "Routes unconnected copper",
-            "description": ""
-          }
-        ],
-        "fingerprint": "659abdd64995f71d"
-      },
-      {
-        "id": "KICAD.DRC.UNCONNECTED:659abdd6",
-        "rule_id": "KICAD.DRC.UNCONNECTED",
-        "severity": "blocker",
-        "domain": "si",
-        "objects": [
-          "unconnected_items"
-        ],
-        "bbox": [
-          0.0,
-          0.0,
-          50.0,
-          50.0
-        ],
-        "layer": "F.Cu",
-        "measured": "unconnected",
-        "limit": "connected",
-        "unit": "net",
-        "explanation": "Missing connection between items",
-        "crop_image": "",
-        "overlay_spec": null,
-        "levers": [
-          {
-            "action": "reroute_net",
-            "args": {},
-            "est_effect": "Routes unconnected copper",
-            "description": ""
-          }
-        ],
-        "fingerprint": "659abdd64995f71d"
-      },
-      {
-        "id": "KICAD.DRC.UNCONNECTED:659abdd6",
-        "rule_id": "KICAD.DRC.UNCONNECTED",
-        "severity": "blocker",
-        "domain": "si",
-        "objects": [
-          "unconnected_items"
-        ],
-        "bbox": [
-          0.0,
-          0.0,
-          50.0,
-          50.0
-        ],
-        "layer": "F.Cu",
-        "measured": "unconnected",
-        "limit": "connected",
-        "unit": "net",
-        "explanation": "Missing connection between items",
-        "crop_image": "",
-        "overlay_spec": null,
-        "levers": [
-          {
-            "action": "reroute_net",
-            "args": {},
-            "est_effect": "Routes unconnected copper",
-            "description": ""
-          }
-        ],
-        "fingerprint": "659abdd64995f71d"
+        "fingerprint": "29b99d06ecb89d60"
       }
     ]
   }
