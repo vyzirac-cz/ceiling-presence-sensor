@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Rust firmware build outputs
+firmware/target/
+
+# KiCad temp / backup files
+*-backups/
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.kicad_prl
+fp-info-cache
+_autosave-*
+
+# Keep deliverables/ tracked so GitHub users can order JLCPCB in 1 click
+!deliverables/
+!deliverables/**

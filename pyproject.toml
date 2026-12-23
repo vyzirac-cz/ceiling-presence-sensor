@@ -1,0 +1,17 @@
+[project]
+name = "ceiling-presence-sensor"
+version = "3.0.0"
+description = "Cost-optimized Ø50 mm 4-layer single-sided Economic PCBA ceiling presence + air quality sensor (ESP32-C6, PIR, 24 GHz mmWave, Lux, CO2, VOC/NOx, HW WDT) built with llm-cad."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # For local development against sibling checkout:
+    #   pip install -e ../llm-cad
+    # For standalone install from GitHub:
+    #   pip install git+https://github.com/draon7/llm-cad.git
+    "llmcad>=0.2.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

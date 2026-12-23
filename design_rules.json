@@ -1,0 +1,45 @@
+{
+  "board_name": "ceiling_presence_sensor_v3",
+  "revision": "3.0",
+  "outline": {
+    "shape": "circle",
+    "diameter_mm": 50.0,
+    "layers": 4,
+    "stackup": "JLC04161H-7628",
+    "cutouts": [
+      {
+        "id": "pir_thermal_slot",
+        "purpose": "Milled 0.9 x 11.0 mm thermal barrier isolating Panasonic EKMC1601111 PIR (U4) from ESP32-C6 (U3) and buck regulator (U1).",
+        "copper_edge_clearance_mm": 0.40
+      }
+    ]
+  },
+  "pcba_policy": {
+    "target_tier": "JLCPCB Economic PCBA (1-sided SMD)",
+    "smd_side": "F.Cu (Top, room-facing)",
+    "tht_bottom": ["J1 (Degson 15EDGVC-3.5-04P)"],
+    "tht_top_manual": ["U4 (Panasonic EKMC1601111 PIR)", "U5 (HLK-LD2410C raised 5-pin 2.54mm header)"]
+  },
+  "power_tree": {
+    "input_bus": "24 V DC Loxone Tree bus via J1 -> F1 (300mA/60V PTC) -> D1 (SS310) -> D2 (SMBJ28A 45.4V clamp) -> FB1 (600R@100MHz)",
+    "buck_24v_to_5v": "U1 (TI LMR16006XDDCR, C87080, 60V/0.6A/700kHz non-sync) + D6 (SS310 catch diode, C85658) + L1 (SWPA4030S220MT 22uH, C83472) + R2=120k / R3=20k (Vfb=0.765V -> 5.355V pre-SS34)",
+    "usb_c_oring": "J3 (TYPE-C-31-M-12) -> U11 (USBLC6-2SC6 ESD) + D4/D5 (B5819W C8598 Basic SOD-123 Schottky OR-ing) -> V5_SYS (~5.0V) + C25 (22uF bulk)",
+    "mcu_rail": "U2 (AP2112K-3.3TRG1, C51118, 600mA) -> V3V3 always-on",
+    "switched_sensor_rail": "U9 (AP2112K-3.3TRG1, C51118) enabled by GPIO20 (R8 100k PD) + R19 (10k discharge) -> V3V3_SENS (I2C pull-ups R5/R6 tied here to prevent back-powering)",
+    "switched_radar_rail": "Q1 (AO3401A) + Q2 (2N7002) + C29 (100nF soft-start) + R11 (10k bleed) enabled by GPIO21 -> V5_RADAR; R12 (1k) on UART1_TX"
+  },
+  "watchdog": {
+    "ic": "U10 (TI TPS3823-33DBVR, C7719, 1.6s timeout, 2.93V brown-out)",
+    "wdi_gpio": "GPIO19",
+    "debug_isolation": "SJ_WDT bare-ENIG PCB solder jumper between R13 (1k) and EN (replaces SMD pinheader J2 to save $3 Extended fee)"
+  },
+  "rf_keepout": {
+    "module": "U3 (ESP32-C6-MINI-1-N4, C5736265)",
+    "rule": "Antenna strip flush at East perimeter with 4-layer copper/via/track keepout"
+  },
+  "i2c_map": {
+    "VEML6030": "0x10",
+    "SGP41-D-R4": "0x59",
+    "SCD40-D-R2": "0x62"
+  }
+}

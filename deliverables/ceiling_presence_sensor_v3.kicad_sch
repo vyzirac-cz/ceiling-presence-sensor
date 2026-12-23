@@ -1,0 +1,23 @@
+(kicad_sch (version 20231120) (generator "llmcad") (generator_version "10.0")
+  (uuid "a45e2f17-b9cc-588c-a70e-fe23af083ce8")
+  (paper "A4" portrait)
+  (title_block
+    (title "ceiling_presence_sensor_v3 — System Architecture Diagram")
+    (comment 1 "1 Sub-Sheets | 0 Inter-Sheet Signals | Power Rails: GND")
+  )
+  (lib_symbols
+  )
+  (sheet (at 12.70 20.32) (size 43.18 30.48)
+    (fields_autoplaced yes)
+    (stroke (width 0.3048) (type solid)) (fill (color 232 242 252 0.45))
+    (uuid "fc013783-edcf-5cce-bca7-e7b37c5ab20a")
+    (property "Sheetname" "01_main_circuit" (at 12.70 17.78 0) (effects (font (size 1.40 1.40) bold) (justify left bottom)))
+    (property "Sheetfile" "01_main_circuit.kicad_sch" (at 12.70 53.34 0) (effects (font (size 1.00 1.00)) (justify left top)))
+    (instances
+      (project "ceiling_presence_sensor_v3" (path "/a45e2f17-b9cc-588c-a70e-fe23af083ce8" (page "2")))
+    )
+  )
+  (sheet_instances
+    (path "/" (page "1"))
+  )
+)

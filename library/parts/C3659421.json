@@ -1,0 +1,108 @@
+{
+  "lcsc_id": "C3659421",
+  "mfr_pn": "SCD40-D-R2",
+  "value": "SCD40-D-R2",
+  "package": "ceiling_sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm",
+  "category": "sensor",
+  "footprint": "ceiling_sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm",
+  "pins": [
+    {
+      "number": "6",
+      "name": "GND",
+      "role": "gnd",
+      "electrical_type": "power_in",
+      "voltage_domain": "",
+      "abs_max_v": null
+    },
+    {
+      "number": "7",
+      "name": "VDD",
+      "role": "power_in",
+      "electrical_type": "power_in",
+      "voltage_domain": "",
+      "abs_max_v": 5.5
+    },
+    {
+      "number": "9",
+      "name": "SCL",
+      "role": "i2c_scl",
+      "electrical_type": "input",
+      "voltage_domain": "",
+      "abs_max_v": null
+    },
+    {
+      "number": "10",
+      "name": "SDA",
+      "role": "i2c_sda",
+      "electrical_type": "bidirectional",
+      "voltage_domain": "",
+      "abs_max_v": null
+    },
+    {
+      "number": "19",
+      "name": "VDDH",
+      "role": "power_in",
+      "electrical_type": "power_in",
+      "voltage_domain": "",
+      "abs_max_v": 5.5
+    },
+    {
+      "number": "20",
+      "name": "GND",
+      "role": "gnd",
+      "electrical_type": "power_in",
+      "voltage_domain": "",
+      "abs_max_v": null
+    },
+    {
+      "number": "21",
+      "name": "EP",
+      "role": "gnd",
+      "electrical_type": "power_in",
+      "voltage_domain": "",
+      "abs_max_v": null
+    }
+  ],
+  "ratings": {
+    "v_max": 5.5,
+    "i_max": 0.205,
+    "p_max_w": null,
+    "vds_max": null,
+    "vgs_max": null,
+    "cap_v_rated": null,
+    "dc_bias_derating": null
+  },
+  "transform_3d": {
+    "step_path": "",
+    "offset_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale_xyz": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "verified": false
+  },
+  "pin1_location": [
+    0.0,
+    0.0
+  ],
+  "polarity_side": "",
+  "mating": null,
+  "keepouts": [],
+  "thermal_pad": null,
+  "tape_rotation_offset_deg": 0.0,
+  "placement_rules": [],
+  "datasheet_ref": "",
+  "datasheet_sha256": "",
+  "verification_status": "verified",
+  "verification_notes": []
+}

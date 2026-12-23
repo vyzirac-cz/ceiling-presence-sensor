@@ -1,0 +1,100 @@
+{
+  "lcsc_id": "C132182",
+  "mfr_pn": "VEML6030",
+  "value": "VEML6030",
+  "package": "ceiling_sensor:Vishay_VEML6030_2x2mm",
+  "category": "sensor",
+  "footprint": "ceiling_sensor:Vishay_VEML6030_2x2mm",
+  "pins": [
+    {
+      "number": "1",
+      "name": "GND",
+      "role": "gnd",
+      "electrical_type": "power_in",
+      "voltage_domain": "",
+      "abs_max_v": null
+    },
+    {
+      "number": "2",
+      "name": "SDA",
+      "role": "i2c_sda",
+      "electrical_type": "bidirectional",
+      "voltage_domain": "",
+      "abs_max_v": null
+    },
+    {
+      "number": "3",
+      "name": "INT",
+      "role": "signal",
+      "electrical_type": "output",
+      "voltage_domain": "",
+      "abs_max_v": null
+    },
+    {
+      "number": "4",
+      "name": "ADDR",
+      "role": "input",
+      "electrical_type": "input",
+      "voltage_domain": "",
+      "abs_max_v": null
+    },
+    {
+      "number": "5",
+      "name": "SCL",
+      "role": "i2c_scl",
+      "electrical_type": "input",
+      "voltage_domain": "",
+      "abs_max_v": null
+    },
+    {
+      "number": "6",
+      "name": "VDD",
+      "role": "power_in",
+      "electrical_type": "power_in",
+      "voltage_domain": "",
+      "abs_max_v": 3.6
+    }
+  ],
+  "ratings": {
+    "v_max": 3.6,
+    "i_max": 0.01,
+    "p_max_w": null,
+    "vds_max": null,
+    "vgs_max": null,
+    "cap_v_rated": null,
+    "dc_bias_derating": null
+  },
+  "transform_3d": {
+    "step_path": "",
+    "offset_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotate_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale_xyz": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "verified": false
+  },
+  "pin1_location": [
+    0.0,
+    0.0
+  ],
+  "polarity_side": "",
+  "mating": null,
+  "keepouts": [],
+  "thermal_pad": null,
+  "tape_rotation_offset_deg": 0.0,
+  "placement_rules": [],
+  "datasheet_ref": "",
+  "datasheet_sha256": "",
+  "verification_status": "verified",
+  "verification_notes": []
+}
