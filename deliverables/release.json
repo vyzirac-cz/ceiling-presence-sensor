@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-25T19:44:36.233549+00:00",
+  "timestamp_utc": "2026-12-25T20:58:00.363350+00:00",
   "status": "blocked",
   "approved": false,
   "checker_version": "llmcad-0.2.0",
@@ -9,42 +9,42 @@
   "envelope": "JLC-v1-Autonomous",
   "in_envelope": true,
   "reasons": [
-    "3 major finding(s) remaining"
+    "4 major finding(s) remaining"
   ],
   "deliverable_sha256": {
-    "01_main_circuit.kicad_sch": "8579a2b88b7a5baf7f59031563cdecbdd84ad06757c6453c611431c33931691e",
-    "board.step": "281b7b5e5e51028ffc8705b558965720f9dd5efa50cd0fabf43297efff2d8304",
-    "bom.csv": "712d65bca6072304ac73317230297aa9545e039cf2867f4a4adbd93586bdb12b",
+    "01_main_circuit.kicad_sch": "9befbdd0504c0f0ca2c13bc0f930f78135efcd9c517b58e325a7b7a571b37a8c",
+    "board.step": "023c5d9b71481ad3879cc8241164051c6a01cf4c266e41fd8594ade34d911ef5",
+    "bom.csv": "579112558ae693237426d09b0cf7755c283eeed88f6985b1c7bd0c9aeb15d502",
     "ceiling_presence_sensor_v3.kicad_dru": "a23da673eca8e5261857bb247816085ed2737f34cfd7074368d4ba41b14afa6d",
-    "ceiling_presence_sensor_v3.kicad_pcb": "1507bf6434abcdb6e74b2e167cb2d473824ff9bc2cfa1968d0077a5356c8f939",
+    "ceiling_presence_sensor_v3.kicad_pcb": "982db3452b6bc1a286dab69c2f4cc640f3391d8b7cf939c0d919f5400586708e",
     "ceiling_presence_sensor_v3.kicad_prl": "447f3ddbdbfa1130cbbc949ad91ee5d03d1af141ea478c8b3c43bc0b2df1048c",
     "ceiling_presence_sensor_v3.kicad_pro": "7dd31bf99e71e5803ebf55d19e4b364b1393f7ea0c0c6979b46e0c40cc79ab14",
     "ceiling_presence_sensor_v3.kicad_sch": "b8f7c84f721b0608073b1728c5e13f6ab5bfcf44f33206cd221b122c0b908191",
-    "copper_2d_som.png": "6da02922c675acd8477575d5e8c8626efb8ce77382f632677b9af8e2ca19c23f",
-    "cpl.csv": "e41016c6fb02ca7f36bac67fc144997b4408c271ba7cd6d1e1c3bc69918a5f6d",
+    "copper_2d_som.png": "58eb5cda998da3b582d0821b464c82633d90231f964415267643928ddddd23e7",
+    "cpl.csv": "6bbb6042952140ed0261064ddea741c5b0140f4ebb6e9c701dd5cf5865938bb8",
     "hw_config.h": "20861593b65dfc45dda132fa09c9d0d8a148163e039116c0ce4a2012ed509bdb",
-    "render_bottom.png": "db6baed0706d6327b2ed008cea0944910f46ca1167974c0ebe93040d00462124",
-    "render_iso.png": "724508c68773fcb81fb97e669582932d0b3ab1445d1f15e4bb1e6e0aa2944525",
-    "render_iso_bottom.png": "fa8a2beea56f1df6bc644764a5ce71a3a3793f4ef159e87b0000444255241a8c",
-    "render_top.png": "e72df077feedf18be19098704ee376fb9497aa8aad9a646d9a7eb49d21635600"
+    "render_bottom.png": "13dad5c3e969c421ca27ca842de292364784eaeeaa19607b632a54cd4553ffb4",
+    "render_iso.png": "3ab6e3ac715de593b141dea31896f549981430bea7675a86cac47a1643ca20b6",
+    "render_iso_bottom.png": "8261910ca651039c09da3b18554c03b1cd945da5befb78ca19f343bb756b0a56",
+    "render_top.png": "84ff1ce1b7547b7628459d39ae1babf4c5714bca47f54a7fec01bf44f99b6255"
   },
   "aoi_red_team": {
     "bound_hashes": {
-      "01_main_circuit.kicad_sch": "8579a2b88b7a5baf7f59031563cdecbdd84ad06757c6453c611431c33931691e",
-      "board.step": "281b7b5e5e51028ffc8705b558965720f9dd5efa50cd0fabf43297efff2d8304",
-      "bom.csv": "712d65bca6072304ac73317230297aa9545e039cf2867f4a4adbd93586bdb12b",
+      "01_main_circuit.kicad_sch": "9befbdd0504c0f0ca2c13bc0f930f78135efcd9c517b58e325a7b7a571b37a8c",
+      "board.step": "023c5d9b71481ad3879cc8241164051c6a01cf4c266e41fd8594ade34d911ef5",
+      "bom.csv": "579112558ae693237426d09b0cf7755c283eeed88f6985b1c7bd0c9aeb15d502",
       "ceiling_presence_sensor_v3.kicad_dru": "a23da673eca8e5261857bb247816085ed2737f34cfd7074368d4ba41b14afa6d",
-      "ceiling_presence_sensor_v3.kicad_pcb": "1507bf6434abcdb6e74b2e167cb2d473824ff9bc2cfa1968d0077a5356c8f939",
+      "ceiling_presence_sensor_v3.kicad_pcb": "982db3452b6bc1a286dab69c2f4cc640f3391d8b7cf939c0d919f5400586708e",
       "ceiling_presence_sensor_v3.kicad_prl": "447f3ddbdbfa1130cbbc949ad91ee5d03d1af141ea478c8b3c43bc0b2df1048c",
       "ceiling_presence_sensor_v3.kicad_pro": "7dd31bf99e71e5803ebf55d19e4b364b1393f7ea0c0c6979b46e0c40cc79ab14",
       "ceiling_presence_sensor_v3.kicad_sch": "b8f7c84f721b0608073b1728c5e13f6ab5bfcf44f33206cd221b122c0b908191",
-      "copper_2d_som.png": "6da02922c675acd8477575d5e8c8626efb8ce77382f632677b9af8e2ca19c23f",
-      "cpl.csv": "e41016c6fb02ca7f36bac67fc144997b4408c271ba7cd6d1e1c3bc69918a5f6d",
+      "copper_2d_som.png": "58eb5cda998da3b582d0821b464c82633d90231f964415267643928ddddd23e7",
+      "cpl.csv": "6bbb6042952140ed0261064ddea741c5b0140f4ebb6e9c701dd5cf5865938bb8",
       "hw_config.h": "20861593b65dfc45dda132fa09c9d0d8a148163e039116c0ce4a2012ed509bdb",
-      "render_bottom.png": "db6baed0706d6327b2ed008cea0944910f46ca1167974c0ebe93040d00462124",
-      "render_iso.png": "724508c68773fcb81fb97e669582932d0b3ab1445d1f15e4bb1e6e0aa2944525",
-      "render_iso_bottom.png": "fa8a2beea56f1df6bc644764a5ce71a3a3793f4ef159e87b0000444255241a8c",
-      "render_top.png": "e72df077feedf18be19098704ee376fb9497aa8aad9a646d9a7eb49d21635600"
+      "render_bottom.png": "13dad5c3e969c421ca27ca842de292364784eaeeaa19607b632a54cd4553ffb4",
+      "render_iso.png": "3ab6e3ac715de593b141dea31896f549981430bea7675a86cac47a1643ca20b6",
+      "render_iso_bottom.png": "8261910ca651039c09da3b18554c03b1cd945da5befb78ca19f343bb756b0a56",
+      "render_top.png": "84ff1ce1b7547b7628459d39ae1babf4c5714bca47f54a7fec01bf44f99b6255"
     },
     "result": {
       "passed": true,
@@ -57,11 +57,11 @@
     "in_envelope": true,
     "envelope_reasons": [],
     "summary": {
-      "total": 3,
+      "total": 4,
       "blocker": 0,
-      "major": 3,
+      "major": 4,
       "minor": 0,
-      "elapsed_s": 4.968
+      "elapsed_s": 4.613
     },
     "findings": [
       {
@@ -113,33 +113,32 @@
         "fingerprint": "bc15bdb154855c5f"
       },
       {
-        "id": "SI.DIFF_PAIR_SKEW:a6c01dfd",
-        "rule_id": "SI.DIFF_PAIR_SKEW",
+        "id": "DFT.TESTPOINT_LABEL:8143fb80",
+        "rule_id": "DFT.TESTPOINT_LABEL",
         "severity": "major",
-        "domain": "si",
+        "domain": "test",
         "objects": [
-          "/01_main_circuit/USB_DP",
-          "/01_main_circuit/USB_DM"
+          "TP_3V3"
         ],
         "bbox": [
-          21.16,
-          9.52,
-          25.28,
-          13.52
+          27.4,
+          36.4,
+          31.4,
+          40.4
         ],
         "layer": "F.Cu",
-        "measured": 4.823,
-        "limit": 1.0,
-        "unit": "mm",
-        "explanation": "Differential pair (USB_DP, USB_DM) skew is 4.82 mm (limit 1.00 mm).",
+        "measured": 0,
+        "limit": 1,
+        "unit": "label",
+        "explanation": "Test point TP_3V3 has no visible non-hidden silkscreen label on F.SilkS/B.SilkS.",
         "crop_image": "",
         "overlay_spec": {
           "kind": "bbox",
           "bbox": [
-            21.16,
-            9.52,
-            25.28,
-            13.52
+            27.4,
+            36.4,
+            31.4,
+            40.4
           ],
           "layer": "F.Cu",
           "polygons": [],
@@ -150,67 +149,116 @@
         },
         "levers": [
           {
-            "action": "reroute_net",
+            "action": "show_silkscreen_label",
             "args": {
-              "nets": [
-                "/01_main_circuit/USB_DP",
-                "/01_main_circuit/USB_DM"
-              ],
-              "match_tolerance_mm": 0.25
+              "ref": "TP_3V3",
+              "layer": "F.SilkS"
             },
-            "est_effect": "Length-matches differential pair",
-            "description": "Length-match USB_DP / USB_DM"
-          }
-        ],
-        "fingerprint": "a6c01dfd0f110592"
-      },
-      {
-        "id": "SI.STUB_LENGTH:beffa8a0",
-        "rule_id": "SI.STUB_LENGTH",
-        "severity": "major",
-        "domain": "si",
-        "objects": [
-          "/01_main_circuit/USB_DM"
-        ],
-        "bbox": [
-          22.76,
-          5.6,
-          28.0,
-          10.95
-        ],
-        "layer": "F.Cu",
-        "measured": 4.73,
-        "limit": 3.0,
-        "unit": "mm",
-        "explanation": "Branched T-stub of 4.73 mm on high-speed net 'USB_DM' (limit 3.0 mm; daisy-chain pads/ESD instead).",
-        "crop_image": "",
-        "overlay_spec": {
-          "kind": "bbox",
-          "bbox": [
-            22.76,
-            5.6,
-            28.0,
-            10.95
-          ],
-          "layer": "F.Cu",
-          "polygons": [],
-          "lines": [],
-          "points": [],
-          "labels": [],
-          "color": "#ef4444"
-        },
-        "levers": [
-          {
-            "action": "reroute_net",
-            "args": {
-              "net": "/01_main_circuit/USB_DM",
-              "daisy_chain": true
-            },
-            "est_effect": "Eliminates branched T-stub",
+            "est_effect": "Moves test point label onto silkscreen and unhides it",
             "description": ""
           }
         ],
-        "fingerprint": "beffa8a098b396c3"
+        "fingerprint": "8143fb801071666a"
+      },
+      {
+        "id": "DFT.TESTPOINT_LABEL:80c29e2e",
+        "rule_id": "DFT.TESTPOINT_LABEL",
+        "severity": "major",
+        "domain": "test",
+        "objects": [
+          "TP_5V"
+        ],
+        "bbox": [
+          18.2,
+          36.4,
+          22.2,
+          40.4
+        ],
+        "layer": "F.Cu",
+        "measured": 0,
+        "limit": 1,
+        "unit": "label",
+        "explanation": "Test point TP_5V has no visible non-hidden silkscreen label on F.SilkS/B.SilkS.",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            18.2,
+            36.4,
+            22.2,
+            40.4
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "show_silkscreen_label",
+            "args": {
+              "ref": "TP_5V",
+              "layer": "F.SilkS"
+            },
+            "est_effect": "Moves test point label onto silkscreen and unhides it",
+            "description": ""
+          }
+        ],
+        "fingerprint": "80c29e2e9dfdf16d"
+      },
+      {
+        "id": "SI.RETURN_VIA:6ae6ecbe",
+        "rule_id": "SI.RETURN_VIA",
+        "severity": "major",
+        "domain": "si",
+        "objects": [
+          "/01_main_circuit/USB_DM"
+        ],
+        "bbox": [
+          23.2,
+          4.24,
+          27.2,
+          8.24
+        ],
+        "layer": "F.Cu",
+        "measured": 3.81,
+        "limit": 3.5,
+        "unit": "mm",
+        "explanation": "High-speed via on 'USB_DM' has nearest GND return via 3.81 mm away (limit 3.5 mm).",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            23.2,
+            4.24,
+            27.2,
+            8.24
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "add_via_array",
+            "args": {
+              "net": "GND",
+              "near_xy": [
+                25.2,
+                6.24
+              ],
+              "count": 1
+            },
+            "est_effect": "Provides adjacent return-current path",
+            "description": ""
+          }
+        ],
+        "fingerprint": "6ae6ecbe076fc5ec"
       }
     ]
   }

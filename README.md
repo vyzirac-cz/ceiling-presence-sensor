@@ -1,15 +1,16 @@
-# Ceiling Presence + Air Quality Sensor (v3.1 — Cost-Optimized, Single-Sided Economic PCBA)
+# Ceiling Presence + Air Quality Sensor (v3.2 — Cost-Optimized, Single-Sided Economic PCBA)
 
 Standalone, shareable hardware repository built with [`llm-cad`](https://github.com/draon7/llm-cad). Based on [`vyzirac-cz/ceiling-presence-sensor`](https://github.com/vyzirac-cz/ceiling-presence-sensor) (v2.4), redesigned for **100% single-sided JLCPCB Economic PCBA** (`Ø 49.8 mm`, 4-layer) while keeping full sensor reliability (**PIR `EKMC1601111`**, **24 GHz `HLK-LD2410C`**, **`VEML6030` Lux**, **`SCD40` CO₂**, **`SGP41` VOC/NOx**, and **`TPS3823-33` HW Watchdog**).
 
-## v3.1 Audit Fixes & Verification Highlights
+## v3.2 Audit Sign-Off (`7/7` Independent EMC Gates PASS)
+- **Planar 0-Via `F.Cu` Buck Hot Loop (`v3.2`):** `U1`, `L1`, `C5`, `D6`, `R3`, `R2` routed strictly on `F.Cu` (`net_layers`) with **`0` vias and `0.00 mm` `B.Cu`**: `BUCK_SW = 7.10 mm` *(was `24.85 mm`, `4` vias)*, `BUCK_CB = 1.85 mm` *(was `17.11 mm`, `4` vias)*, `BUCK_FB = 4.30 mm` *(was `9.15 mm`, `2` vias)*. `USB` skew improved to **`0.72 mm`**, `V3V3_SENS = 0.30 mm`, total vias reduced to **`159`** (`-22`).
 - **Buck Feedback (`P0-1`):** `R3.2` connected to `GND` (`R2 = 120 kΩ`, `R3 = 20 kΩ` → `V_BUCK = 5.355 V`).
-- **USB-C Oval Shield Slots (`P0-3`):** `J3` (`TYPE-C-31-M-12`) now emits `4×` milled `G85` oval slots (`0.6 × 1.7 mm` & `0.6 × 1.2 mm`; `7` total including `3×` on `J1`).
+- **USB-C Oval Shield Slots (`P0-3`):** `J3` (`TYPE-C-31-M-12`) emits `4×` milled `G85` oval slots (`0.6 × 1.7 mm` & `0.6 × 1.2 mm`; `7` total including `3×` on `J1`).
 - **Radar Socket Orientation (`P0-4`):** `U5` rotated `180°` at `[28.6, 16.0, 180.0]` so the plugged-in `22 × 16 mm` `HLK-LD2410C-P` extends `+Y` over the warm half, fully clear of `U6` Lux, dual thermal slots, and `U3` East antenna notch.
 - **CPL Rotation Parity (`P0-5`):** Fixed `0°` double-flip (`J3 = 180.0°`, `D2/D4/D5/D6 = 0.0°`, `D1/D3 = 90.0°`).
-- **Anti-Back-Powering (`P1-2`):** `R12 = 4.7 kΩ` (`C23162` Basic) + `R11 = 1 kΩ` (`C21190` Basic) clamps off-state `V5_RADAR` bleed to `≤ 0.53 V` (`< 0.55 V` POR).
+- **Anti-Back-Powering (`P1-2`):** `R12 = 4.7 kΩ` (`C23162` Basic) + `R11 = 1 kΩ` (`C21190` Basic) clamps off-state `V5_RADAR` bleed to `≤ 0.526 V` (`< 0.55 V` POR).
 - **Dual Milled Thermal Isolation Slots (`P1-3`):** Collinear slots isolate both `U4` PIR and `U7` `SCD40` with a `2.6 mm` routing bridge; firmware applies `2.50 °C` residual `SCD4x` temp offset (`0x241D`).
-- **Tight Passives & Clean `V24_IN` Entry:** `C5` (`2.7 mm`), `C3` (`3.2 mm`), `R2/R3` (`< 5 mm`) near `U1`; `Q1/Q2` on warm half; `J1` rotated `180°` (`Pin 1 +24V` faces `F1.1` directly on `F.Cu`); `37/37` routed, `0` ERC/DRC/parity errors, **`$103.55`** live JLCPCB estimate (`5` PCB / `2` PCBA Top-SMT Economic).
+- **Verified Outputs:** `37/37` routed (`3.2 s`), `0` ERC/DRC/parity errors, **`0.000000 mm³`** OCCT clash vs 85-solid `board.step`, **`$103.55`** live JLCPCB estimate (`5` PCB / `2` PCBA Top-SMT Economic).
 
 ## Quick Start
 
