@@ -5,13 +5,13 @@
 //! - GPIO1  : I2C_SCL (4.7k pull-ups on +3V3_SENS)
 //! - GPIO2  : PIR_OUT (Panasonic EKMC1603111, rising-edge interrupt, powered from +3V3_SENS)
 //! - GPIO3  : RADAR_OUT (HLK-LD2410C binary backup output)
-//! - GPIO6  : UART1_TX -> 1k anti-backpower -> HLK-LD2410C RXD (256000 baud)
+//! - GPIO6  : UART1_TX -> 4.7k anti-backpower (R12) -> HLK-LD2410C RXD (256000 baud)
 //! - GPIO7  : UART1_RX <- HLK-LD2410C TXD (256000 baud)
 //! - GPIO18 : STATUS_LED (diagnostic, off during normal run)
 //! - GPIO19 : WDT_WDI -> External HW Watchdog U10 (TPS3823-33DBVR, 1.6 s timeout, 2.93 V BOD)
 //!            Remove physical jumper J2 (WDT_EN) to isolate U10 /RESET from EN during JTAG debug.
 //! - GPIO20 : SENS_3V3_EN -> U9 TLV75533PDBV EN (+3V3_SENS with active output discharge)
-//! - GPIO21 : RADAR_5V_EN -> Q2/Q1 high-side switch (+5V_RADAR with 10k discharge)
+//! - GPIO21 : RADAR_5V_EN -> Q2/Q1 high-side switch (+5V_RADAR with 1k bleed R11; clamps off-state rail <= 0.53 V < POR)
 //!
 //! External Silicon HW Watchdog + All-Task ALIVE Supervision:
 //! 1. U10 (TPS3823-33DBVR): toggled on GPIO19 (WDT_WDI) every 400 ms while ALL 5 tasks
@@ -300,6 +300,12 @@ async fn i2c_sensors_task(mut i2c: I2c<'static, esp_hal::Blocking>) {
 
         if need_init || I2C_REINIT.try_take().is_some() {
             let _ = i2c.write(veml7700::VEML7700_ADDR, &veml7700::init_cmd());
+            // Apply SCD4x temperature offset compensation before starting periodic measurement
+            let scd41_offset_cmd =
+                air_quality::scd41_set_temp_offset_cmd(air_quality::DEFAULT_SCD4X_TEMP_OFFSET_C_X100);
+            if i2c.write(air_quality::SCD41_ADDR, &scd41_offset_cmd).is_ok() {
+                Timer::after(Duration::from_millis(2)).await;
+            }
             scd41_present = i2c
                 .write(air_quality::SCD41_ADDR, &air_quality::SCD41_START_PERIODIC)
                 .is_ok();
@@ -504,7 +510,7 @@ async fn watchdog_task(
             I2C_REINIT.signal(());
         }
 
-        // Hard power-cycle +5V_RADAR (Q1/Q2 + 10k bleed) if radar UART stops
+        // Hard power-cycle +5V_RADAR (Q1/Q2 + 1k bleed R11, R12=4.7k clamps UART bleed <= 0.53 V) if radar UART stops
         let now_ms = Instant::now().as_millis() as u32;
         let last_rx = RADAR_LAST_RX_MS.load(Ordering::Relaxed);
         if now_ms.wrapping_sub(last_rx) > RADAR_SILENCE_RESET_MS

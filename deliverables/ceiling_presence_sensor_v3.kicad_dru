@@ -18,3 +18,8 @@
 (rule "llmcad_edge_clearance"
   (constraint edge_clearance (min 0.300mm))
 )
+
+(rule "llmcad_hv_creepage_1"
+  (condition "(A.NetName == 'USB_VBUS' && B.NetName == '+3V3') || (A.NetName == '+3V3' && B.NetName == 'USB_VBUS')")
+  (constraint clearance (min 0.300mm))
+)

@@ -6,7 +6,7 @@
 #define HW_BOARD_NAME      "ceiling_presence_sensor_v3"
 #define HW_LAYER_COUNT     4
 #define HW_SHUNT_OHMS      0.015000f
-#define HW_PART_COUNT      80
+#define HW_PART_COUNT      79
 #define HW_NET_COUNT       40
 
 #endif /* LLMCAD_HW_CONFIG_H */

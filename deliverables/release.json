@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-23T23:28:27.412049+00:00",
+  "timestamp_utc": "2026-12-25T19:44:36.233549+00:00",
   "status": "blocked",
   "approved": false,
   "checker_version": "llmcad-0.2.0",
@@ -9,44 +9,42 @@
   "envelope": "JLC-v1-Autonomous",
   "in_envelope": true,
   "reasons": [
-    "4 major finding(s) remaining"
+    "3 major finding(s) remaining"
   ],
   "deliverable_sha256": {
-    "01_main_circuit.kicad_sch": "2f2382f12c416df2fbcb0c4d02af3e6bf81217234407fdb4a93efbd6504b72db",
-    "board.step": "3c697d2fb77b86a2857216f8d969d72ee015e491f4bcbde299ff9c521053052b",
-    "bom.csv": "f19c1790d18d38287683d3d51a3b8671acead7099d2a5d886559656c7b424bf8",
-    "ceiling_presence_sensor_v3.kicad_dru": "2fcd4ab41ccbad61e9e59f77dc604a4725edd16972bf91397750075bf88e5e96",
-    "ceiling_presence_sensor_v3.kicad_pcb": "79d3900bf3051aeebc9444cd3e5e95db42abcd317d20be39b759fb79f3d17759",
+    "01_main_circuit.kicad_sch": "8579a2b88b7a5baf7f59031563cdecbdd84ad06757c6453c611431c33931691e",
+    "board.step": "281b7b5e5e51028ffc8705b558965720f9dd5efa50cd0fabf43297efff2d8304",
+    "bom.csv": "712d65bca6072304ac73317230297aa9545e039cf2867f4a4adbd93586bdb12b",
+    "ceiling_presence_sensor_v3.kicad_dru": "a23da673eca8e5261857bb247816085ed2737f34cfd7074368d4ba41b14afa6d",
+    "ceiling_presence_sensor_v3.kicad_pcb": "1507bf6434abcdb6e74b2e167cb2d473824ff9bc2cfa1968d0077a5356c8f939",
     "ceiling_presence_sensor_v3.kicad_prl": "447f3ddbdbfa1130cbbc949ad91ee5d03d1af141ea478c8b3c43bc0b2df1048c",
-    "ceiling_presence_sensor_v3.kicad_pro": "9e352b2460aad5465f3b3843dfee3eb7a1c75aa86d51473cafa408f1f38bdad1",
-    "ceiling_presence_sensor_v3.kicad_sch": "2175d0b0e6f6b85c2377eb938eda503c94eccc6821fa5c6956cbc915079cf76b",
-    "copper_2d_som.png": "450085b932845553c95f89a9ac36378a971e2b76269fa2273eab13f7e70dabd9",
-    "cpl.csv": "49752466efb40bf00d20e063d0baccf554e7726d5ec22698f982f50f2595bb76",
-    "enclosure.step": "8891158a8cfdb7b3ab71d15262ed6aaeb990b3cc0f0ba88f696703c5a7fabc5d",
-    "hw_config.h": "8150016fbd98e89702279cf8f42e68aaed336b1a26f01376b011783c41bdb9c0",
-    "render_bottom.png": "48aa80994bea5f4bbcaac48ac933e5666912d0fa97c5ba19bf2c0784d5edf27e",
-    "render_iso.png": "b5ac0dd595c7c65b99c2c6db0ce0696ca546ab192534e1e3a146d36090e11066",
-    "render_iso_bottom.png": "b6bf71ed31c34b940a4b322738b09c5fbea6f917ed4822d666a0fda5bcc03f86",
-    "render_top.png": "f17b2791089ab51518ebd7f36fa21966085437d2e46ee0526c20a818163142b7"
+    "ceiling_presence_sensor_v3.kicad_pro": "7dd31bf99e71e5803ebf55d19e4b364b1393f7ea0c0c6979b46e0c40cc79ab14",
+    "ceiling_presence_sensor_v3.kicad_sch": "b8f7c84f721b0608073b1728c5e13f6ab5bfcf44f33206cd221b122c0b908191",
+    "copper_2d_som.png": "6da02922c675acd8477575d5e8c8626efb8ce77382f632677b9af8e2ca19c23f",
+    "cpl.csv": "e41016c6fb02ca7f36bac67fc144997b4408c271ba7cd6d1e1c3bc69918a5f6d",
+    "hw_config.h": "20861593b65dfc45dda132fa09c9d0d8a148163e039116c0ce4a2012ed509bdb",
+    "render_bottom.png": "db6baed0706d6327b2ed008cea0944910f46ca1167974c0ebe93040d00462124",
+    "render_iso.png": "724508c68773fcb81fb97e669582932d0b3ab1445d1f15e4bb1e6e0aa2944525",
+    "render_iso_bottom.png": "fa8a2beea56f1df6bc644764a5ce71a3a3793f4ef159e87b0000444255241a8c",
+    "render_top.png": "e72df077feedf18be19098704ee376fb9497aa8aad9a646d9a7eb49d21635600"
   },
   "aoi_red_team": {
     "bound_hashes": {
-      "01_main_circuit.kicad_sch": "2f2382f12c416df2fbcb0c4d02af3e6bf81217234407fdb4a93efbd6504b72db",
-      "board.step": "3c697d2fb77b86a2857216f8d969d72ee015e491f4bcbde299ff9c521053052b",
-      "bom.csv": "f19c1790d18d38287683d3d51a3b8671acead7099d2a5d886559656c7b424bf8",
-      "ceiling_presence_sensor_v3.kicad_dru": "2fcd4ab41ccbad61e9e59f77dc604a4725edd16972bf91397750075bf88e5e96",
-      "ceiling_presence_sensor_v3.kicad_pcb": "79d3900bf3051aeebc9444cd3e5e95db42abcd317d20be39b759fb79f3d17759",
+      "01_main_circuit.kicad_sch": "8579a2b88b7a5baf7f59031563cdecbdd84ad06757c6453c611431c33931691e",
+      "board.step": "281b7b5e5e51028ffc8705b558965720f9dd5efa50cd0fabf43297efff2d8304",
+      "bom.csv": "712d65bca6072304ac73317230297aa9545e039cf2867f4a4adbd93586bdb12b",
+      "ceiling_presence_sensor_v3.kicad_dru": "a23da673eca8e5261857bb247816085ed2737f34cfd7074368d4ba41b14afa6d",
+      "ceiling_presence_sensor_v3.kicad_pcb": "1507bf6434abcdb6e74b2e167cb2d473824ff9bc2cfa1968d0077a5356c8f939",
       "ceiling_presence_sensor_v3.kicad_prl": "447f3ddbdbfa1130cbbc949ad91ee5d03d1af141ea478c8b3c43bc0b2df1048c",
-      "ceiling_presence_sensor_v3.kicad_pro": "9e352b2460aad5465f3b3843dfee3eb7a1c75aa86d51473cafa408f1f38bdad1",
-      "ceiling_presence_sensor_v3.kicad_sch": "2175d0b0e6f6b85c2377eb938eda503c94eccc6821fa5c6956cbc915079cf76b",
-      "copper_2d_som.png": "450085b932845553c95f89a9ac36378a971e2b76269fa2273eab13f7e70dabd9",
-      "cpl.csv": "49752466efb40bf00d20e063d0baccf554e7726d5ec22698f982f50f2595bb76",
-      "enclosure.step": "8891158a8cfdb7b3ab71d15262ed6aaeb990b3cc0f0ba88f696703c5a7fabc5d",
-      "hw_config.h": "8150016fbd98e89702279cf8f42e68aaed336b1a26f01376b011783c41bdb9c0",
-      "render_bottom.png": "48aa80994bea5f4bbcaac48ac933e5666912d0fa97c5ba19bf2c0784d5edf27e",
-      "render_iso.png": "b5ac0dd595c7c65b99c2c6db0ce0696ca546ab192534e1e3a146d36090e11066",
-      "render_iso_bottom.png": "b6bf71ed31c34b940a4b322738b09c5fbea6f917ed4822d666a0fda5bcc03f86",
-      "render_top.png": "f17b2791089ab51518ebd7f36fa21966085437d2e46ee0526c20a818163142b7"
+      "ceiling_presence_sensor_v3.kicad_pro": "7dd31bf99e71e5803ebf55d19e4b364b1393f7ea0c0c6979b46e0c40cc79ab14",
+      "ceiling_presence_sensor_v3.kicad_sch": "b8f7c84f721b0608073b1728c5e13f6ab5bfcf44f33206cd221b122c0b908191",
+      "copper_2d_som.png": "6da02922c675acd8477575d5e8c8626efb8ce77382f632677b9af8e2ca19c23f",
+      "cpl.csv": "e41016c6fb02ca7f36bac67fc144997b4408c271ba7cd6d1e1c3bc69918a5f6d",
+      "hw_config.h": "20861593b65dfc45dda132fa09c9d0d8a148163e039116c0ce4a2012ed509bdb",
+      "render_bottom.png": "db6baed0706d6327b2ed008cea0944910f46ca1167974c0ebe93040d00462124",
+      "render_iso.png": "724508c68773fcb81fb97e669582932d0b3ab1445d1f15e4bb1e6e0aa2944525",
+      "render_iso_bottom.png": "fa8a2beea56f1df6bc644764a5ce71a3a3793f4ef159e87b0000444255241a8c",
+      "render_top.png": "e72df077feedf18be19098704ee376fb9497aa8aad9a646d9a7eb49d21635600"
     },
     "result": {
       "passed": true,
@@ -54,16 +52,16 @@
     }
   },
   "findings_snapshot": {
-    "board_dir": "C:\\Users\\draon\\Documents\\git\\ceiling-presence-sensor\\deliverables",
+    "board_dir": "/home/vyzirac/git/ceiling-presence-sensor-v3/deliverables",
     "passed": false,
     "in_envelope": true,
     "envelope_reasons": [],
     "summary": {
-      "total": 4,
+      "total": 3,
       "blocker": 0,
-      "major": 4,
+      "major": 3,
       "minor": 0,
-      "elapsed_s": 13.014
+      "elapsed_s": 4.968
     },
     "findings": [
       {
@@ -81,10 +79,10 @@
           49.8
         ],
         "layer": "F.Cu",
-        "measured": 1,
+        "measured": 0,
         "limit": 3,
         "unit": "count",
-        "explanation": "Board has 1 fiducial(s); SMT assembly requires at least 3.",
+        "explanation": "Board has 0 fiducial(s); SMT assembly requires at least 3.",
         "crop_image": "",
         "overlay_spec": {
           "kind": "bbox",
@@ -106,7 +104,7 @@
             "action": "add_part",
             "args": {
               "role": "fiducial",
-              "count": 2
+              "count": 3
             },
             "est_effect": "Adds missing fiducials",
             "description": ""
@@ -115,33 +113,33 @@
         "fingerprint": "bc15bdb154855c5f"
       },
       {
-        "id": "DFM.FIDUCIAL_CLEARANCE:6aca0bd3",
-        "rule_id": "DFM.FIDUCIAL_CLEARANCE",
+        "id": "SI.DIFF_PAIR_SKEW:a6c01dfd",
+        "rule_id": "SI.DIFF_PAIR_SKEW",
         "severity": "major",
-        "domain": "dfm",
+        "domain": "si",
         "objects": [
-          "FID1",
-          "TP_3V3"
+          "/01_main_circuit/USB_DP",
+          "/01_main_circuit/USB_DM"
         ],
         "bbox": [
-          22.4,
-          35.5,
-          27.4,
-          40.5
+          21.16,
+          9.52,
+          25.28,
+          13.52
         ],
         "layer": "F.Cu",
-        "measured": 1.9,
-        "limit": 2.0,
+        "measured": 4.823,
+        "limit": 1.0,
         "unit": "mm",
-        "explanation": "Fiducial FID1 is only 1.90 mm from TP_3V3 body (IPC-SM-782 optical keepout >= 2.0 mm).",
+        "explanation": "Differential pair (USB_DP, USB_DM) skew is 4.82 mm (limit 1.00 mm).",
         "crop_image": "",
         "overlay_spec": {
           "kind": "bbox",
           "bbox": [
-            22.4,
-            35.5,
-            27.4,
-            40.5
+            21.16,
+            9.52,
+            25.28,
+            13.52
           ],
           "layer": "F.Cu",
           "polygons": [],
@@ -152,46 +150,47 @@
         },
         "levers": [
           {
-            "action": "move_part",
+            "action": "reroute_net",
             "args": {
-              "ref": "FID1",
-              "dx": 0.0,
-              "dy": -2.0
+              "nets": [
+                "/01_main_circuit/USB_DP",
+                "/01_main_circuit/USB_DM"
+              ],
+              "match_tolerance_mm": 0.25
             },
-            "est_effect": "Moves fiducial clear of nearby component shadow",
-            "description": ""
+            "est_effect": "Length-matches differential pair",
+            "description": "Length-match USB_DP / USB_DM"
           }
         ],
-        "fingerprint": "6aca0bd3f896b6cb"
+        "fingerprint": "a6c01dfd0f110592"
       },
       {
-        "id": "DFM.FIDUCIAL_CLEARANCE:4a158f37",
-        "rule_id": "DFM.FIDUCIAL_CLEARANCE",
+        "id": "SI.STUB_LENGTH:beffa8a0",
+        "rule_id": "SI.STUB_LENGTH",
         "severity": "major",
-        "domain": "dfm",
+        "domain": "si",
         "objects": [
-          "FID1",
-          "TP_5V"
+          "/01_main_circuit/USB_DM"
         ],
         "bbox": [
-          22.4,
-          35.5,
-          27.4,
-          40.5
+          22.76,
+          5.6,
+          28.0,
+          10.95
         ],
         "layer": "F.Cu",
-        "measured": 1.4,
-        "limit": 2.0,
+        "measured": 4.73,
+        "limit": 3.0,
         "unit": "mm",
-        "explanation": "Fiducial FID1 is only 1.40 mm from TP_5V body (IPC-SM-782 optical keepout >= 2.0 mm).",
+        "explanation": "Branched T-stub of 4.73 mm on high-speed net 'USB_DM' (limit 3.0 mm; daisy-chain pads/ESD instead).",
         "crop_image": "",
         "overlay_spec": {
           "kind": "bbox",
           "bbox": [
-            22.4,
-            35.5,
-            27.4,
-            40.5
+            22.76,
+            5.6,
+            28.0,
+            10.95
           ],
           "layer": "F.Cu",
           "polygons": [],
@@ -202,67 +201,16 @@
         },
         "levers": [
           {
-            "action": "move_part",
+            "action": "reroute_net",
             "args": {
-              "ref": "FID1",
-              "dx": 0.0,
-              "dy": -2.0
+              "net": "/01_main_circuit/USB_DM",
+              "daisy_chain": true
             },
-            "est_effect": "Moves fiducial clear of nearby component shadow",
+            "est_effect": "Eliminates branched T-stub",
             "description": ""
           }
         ],
-        "fingerprint": "4a158f3780729242"
-      },
-      {
-        "id": "DFM.VIA_IN_PAD:29b99d06",
-        "rule_id": "DFM.VIA_IN_PAD",
-        "severity": "major",
-        "domain": "dfm",
-        "objects": [
-          "U1",
-          "pad:2"
-        ],
-        "bbox": [
-          22.5,
-          23.9,
-          25.5,
-          26.9
-        ],
-        "layer": "F.Cu",
-        "measured": 0.0,
-        "limit": 0.2,
-        "unit": "mm",
-        "explanation": "Open via (0.30 mm drill) intrudes on SMD pad U1.2 (risk of solder wicking without POFV).",
-        "crop_image": "",
-        "overlay_spec": {
-          "kind": "bbox",
-          "bbox": [
-            22.5,
-            23.9,
-            25.5,
-            26.9
-          ],
-          "layer": "F.Cu",
-          "polygons": [],
-          "lines": [],
-          "points": [],
-          "labels": [],
-          "color": "#ef4444"
-        },
-        "levers": [
-          {
-            "action": "offset_via",
-            "args": {
-              "ref": "U1",
-              "pin": "2",
-              "offset_mm": 0.8
-            },
-            "est_effect": "Moves via out into a dogbone fanout outside the SMD pad",
-            "description": ""
-          }
-        ],
-        "fingerprint": "29b99d06ecb89d60"
+        "fingerprint": "beffa8a098b396c3"
       }
     ]
   }

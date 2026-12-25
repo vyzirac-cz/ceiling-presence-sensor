@@ -3,7 +3,7 @@
   (paper "A4" portrait)
   (title_block
     (title "ceiling_presence_sensor_v3 — System Architecture Diagram")
-    (comment 1 "1 Sub-Sheets | 0 Inter-Sheet Signals | Power Rails: GND")
+    (comment 1 "1 Sub-Sheets | 0 Inter-Sheet Signals | Power Rails: GND, USB_VBUS, V24_IN, V3V3, V3V3_SENS, V5_BUCK, V5_RADAR, V5_SYS")
   )
   (lib_symbols
   )
