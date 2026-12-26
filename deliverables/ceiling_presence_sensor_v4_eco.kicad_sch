@@ -1,8 +1,8 @@
 (kicad_sch (version 20231120) (generator "llmcad") (generator_version "10.0")
-  (uuid "a45e2f17-b9cc-588c-a70e-fe23af083ce8")
+  (uuid "00b362ad-8311-59f2-bdb9-a95cc8c0a82c")
   (paper "A4" portrait)
   (title_block
-    (title "ceiling_presence_sensor_v3 — System Architecture Diagram")
+    (title "ceiling_presence_sensor_v4_eco — System Architecture Diagram")
     (comment 1 "1 Sub-Sheets | 0 Inter-Sheet Signals | Power Rails: GND, USB_VBUS, V24_IN, V3V3, V3V3_SENS, V5_BUCK, V5_RADAR, V5_SYS")
   )
   (lib_symbols
@@ -10,11 +10,11 @@
   (sheet (at 12.70 20.32) (size 43.18 30.48)
     (fields_autoplaced yes)
     (stroke (width 0.3048) (type solid)) (fill (color 232 242 252 0.45))
-    (uuid "fc013783-edcf-5cce-bca7-e7b37c5ab20a")
+    (uuid "eba304b6-9eee-56cc-9190-5da773ab5736")
     (property "Sheetname" "01_main_circuit" (at 12.70 17.78 0) (effects (font (size 1.40 1.40) bold) (justify left bottom)))
     (property "Sheetfile" "01_main_circuit.kicad_sch" (at 12.70 53.34 0) (effects (font (size 1.00 1.00)) (justify left top)))
     (instances
-      (project "ceiling_presence_sensor_v3" (path "/a45e2f17-b9cc-588c-a70e-fe23af083ce8" (page "2")))
+      (project "ceiling_presence_sensor_v4_eco" (path "/00b362ad-8311-59f2-bdb9-a95cc8c0a82c" (page "2")))
     )
   )
   (sheet_instances

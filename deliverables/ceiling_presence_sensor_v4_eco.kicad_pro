@@ -267,7 +267,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "ceiling_presence_sensor_v3.kicad_pro",
+    "filename": "ceiling_presence_sensor_v4_eco.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -306,7 +306,13 @@
     "bus_aliases": {},
     "legacy_lib_dir": "",
     "legacy_lib_list": [],
-    "top_level_sheets": []
+    "top_level_sheets": [
+      {
+        "filename": "ceiling_presence_sensor_v4_eco.kicad_sch",
+        "name": "ceiling_presence_sensor_v4_eco",
+        "uuid": "00000000-0000-0000-0000-000000000000"
+      }
+    ]
   },
   "sheets": [],
   "text_variables": {},

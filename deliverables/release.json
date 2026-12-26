@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-25T20:58:00.363350+00:00",
+  "timestamp_utc": "2026-12-26T13:33:27.276588+00:00",
   "status": "blocked",
   "approved": false,
   "checker_version": "llmcad-0.2.0",
@@ -9,42 +9,43 @@
   "envelope": "JLC-v1-Autonomous",
   "in_envelope": true,
   "reasons": [
-    "4 major finding(s) remaining"
+    "8 blocker finding(s) remaining",
+    "10 major finding(s) remaining"
   ],
   "deliverable_sha256": {
-    "01_main_circuit.kicad_sch": "9befbdd0504c0f0ca2c13bc0f930f78135efcd9c517b58e325a7b7a571b37a8c",
-    "board.step": "023c5d9b71481ad3879cc8241164051c6a01cf4c266e41fd8594ade34d911ef5",
-    "bom.csv": "579112558ae693237426d09b0cf7755c283eeed88f6985b1c7bd0c9aeb15d502",
-    "ceiling_presence_sensor_v3.kicad_dru": "a23da673eca8e5261857bb247816085ed2737f34cfd7074368d4ba41b14afa6d",
-    "ceiling_presence_sensor_v3.kicad_pcb": "982db3452b6bc1a286dab69c2f4cc640f3391d8b7cf939c0d919f5400586708e",
-    "ceiling_presence_sensor_v3.kicad_prl": "447f3ddbdbfa1130cbbc949ad91ee5d03d1af141ea478c8b3c43bc0b2df1048c",
-    "ceiling_presence_sensor_v3.kicad_pro": "7dd31bf99e71e5803ebf55d19e4b364b1393f7ea0c0c6979b46e0c40cc79ab14",
-    "ceiling_presence_sensor_v3.kicad_sch": "b8f7c84f721b0608073b1728c5e13f6ab5bfcf44f33206cd221b122c0b908191",
-    "copper_2d_som.png": "58eb5cda998da3b582d0821b464c82633d90231f964415267643928ddddd23e7",
-    "cpl.csv": "6bbb6042952140ed0261064ddea741c5b0140f4ebb6e9c701dd5cf5865938bb8",
-    "hw_config.h": "20861593b65dfc45dda132fa09c9d0d8a148163e039116c0ce4a2012ed509bdb",
-    "render_bottom.png": "13dad5c3e969c421ca27ca842de292364784eaeeaa19607b632a54cd4553ffb4",
-    "render_iso.png": "3ab6e3ac715de593b141dea31896f549981430bea7675a86cac47a1643ca20b6",
-    "render_iso_bottom.png": "8261910ca651039c09da3b18554c03b1cd945da5befb78ca19f343bb756b0a56",
-    "render_top.png": "84ff1ce1b7547b7628459d39ae1babf4c5714bca47f54a7fec01bf44f99b6255"
+    "01_main_circuit.kicad_sch": "5b23174cbb4cde9bbb9812da64dd9e6fb092c939ee39ef4e799229618a480339",
+    "board.step": "e73848a78d67b1508ac92305ebbd7a02deb8fbd6e2a091964eedfa2cd84895de",
+    "bom.csv": "eb10b7bec2d09c4c7657976852452372f978346be087942e89eca53abaa58582",
+    "ceiling_presence_sensor_v4_eco.kicad_dru": "92210f12badcf0a127655ea05d198a5444dd2ff6e54f94c2d0890edcb9cf6bba",
+    "ceiling_presence_sensor_v4_eco.kicad_pcb": "788c427d5f431a481f6e6aa8f75bd97bd126af8769dface869628f08f43e916a",
+    "ceiling_presence_sensor_v4_eco.kicad_prl": "b3a44c78b650c406bae34f5cdbf1549713e8f59b4aea86a9e63dac0bd2f5b715",
+    "ceiling_presence_sensor_v4_eco.kicad_pro": "cb309fb1530fb50f4ec44ec0bc7b73b8c9d399e9cd89c0e5c8136eaae2cacdcd",
+    "ceiling_presence_sensor_v4_eco.kicad_sch": "f78caf284740d58416cac479acd9ebfb2cd84d02b0b1a0f548a99b7896af58e4",
+    "copper_2d_som.png": "5866c9b1650253aed1dbc666888fa6af50b1479ef191ad3b1346a8bde24a1df8",
+    "cpl.csv": "528b4ce38af295b7ad36e0167f5e14f6f26222c562bce5bf66e3b52fe9ac15d8",
+    "hw_config.h": "1c58d6474919e65a5244381fd570dd207cdf17b7e8c51c627edf49814202604a",
+    "render_bottom.png": "9175233d94f88f516a3d82e1af56ce7f482a955f8f4cc9b0eb73ccb45c01664e",
+    "render_iso.png": "264603eb59e4a28c942e891f7bfa11656e9e51a762c938c7b292a15f90ed37bf",
+    "render_iso_bottom.png": "caa585155c7041031e626928779ee24b8e15774e28ba6cb03d73c3dae693f4c9",
+    "render_top.png": "8ebd751f2fedec47e14b28725d2363b589ce7ff1af544506da8875fe8111cccb"
   },
   "aoi_red_team": {
     "bound_hashes": {
-      "01_main_circuit.kicad_sch": "9befbdd0504c0f0ca2c13bc0f930f78135efcd9c517b58e325a7b7a571b37a8c",
-      "board.step": "023c5d9b71481ad3879cc8241164051c6a01cf4c266e41fd8594ade34d911ef5",
-      "bom.csv": "579112558ae693237426d09b0cf7755c283eeed88f6985b1c7bd0c9aeb15d502",
-      "ceiling_presence_sensor_v3.kicad_dru": "a23da673eca8e5261857bb247816085ed2737f34cfd7074368d4ba41b14afa6d",
-      "ceiling_presence_sensor_v3.kicad_pcb": "982db3452b6bc1a286dab69c2f4cc640f3391d8b7cf939c0d919f5400586708e",
-      "ceiling_presence_sensor_v3.kicad_prl": "447f3ddbdbfa1130cbbc949ad91ee5d03d1af141ea478c8b3c43bc0b2df1048c",
-      "ceiling_presence_sensor_v3.kicad_pro": "7dd31bf99e71e5803ebf55d19e4b364b1393f7ea0c0c6979b46e0c40cc79ab14",
-      "ceiling_presence_sensor_v3.kicad_sch": "b8f7c84f721b0608073b1728c5e13f6ab5bfcf44f33206cd221b122c0b908191",
-      "copper_2d_som.png": "58eb5cda998da3b582d0821b464c82633d90231f964415267643928ddddd23e7",
-      "cpl.csv": "6bbb6042952140ed0261064ddea741c5b0140f4ebb6e9c701dd5cf5865938bb8",
-      "hw_config.h": "20861593b65dfc45dda132fa09c9d0d8a148163e039116c0ce4a2012ed509bdb",
-      "render_bottom.png": "13dad5c3e969c421ca27ca842de292364784eaeeaa19607b632a54cd4553ffb4",
-      "render_iso.png": "3ab6e3ac715de593b141dea31896f549981430bea7675a86cac47a1643ca20b6",
-      "render_iso_bottom.png": "8261910ca651039c09da3b18554c03b1cd945da5befb78ca19f343bb756b0a56",
-      "render_top.png": "84ff1ce1b7547b7628459d39ae1babf4c5714bca47f54a7fec01bf44f99b6255"
+      "01_main_circuit.kicad_sch": "5b23174cbb4cde9bbb9812da64dd9e6fb092c939ee39ef4e799229618a480339",
+      "board.step": "e73848a78d67b1508ac92305ebbd7a02deb8fbd6e2a091964eedfa2cd84895de",
+      "bom.csv": "eb10b7bec2d09c4c7657976852452372f978346be087942e89eca53abaa58582",
+      "ceiling_presence_sensor_v4_eco.kicad_dru": "92210f12badcf0a127655ea05d198a5444dd2ff6e54f94c2d0890edcb9cf6bba",
+      "ceiling_presence_sensor_v4_eco.kicad_pcb": "788c427d5f431a481f6e6aa8f75bd97bd126af8769dface869628f08f43e916a",
+      "ceiling_presence_sensor_v4_eco.kicad_prl": "b3a44c78b650c406bae34f5cdbf1549713e8f59b4aea86a9e63dac0bd2f5b715",
+      "ceiling_presence_sensor_v4_eco.kicad_pro": "cb309fb1530fb50f4ec44ec0bc7b73b8c9d399e9cd89c0e5c8136eaae2cacdcd",
+      "ceiling_presence_sensor_v4_eco.kicad_sch": "f78caf284740d58416cac479acd9ebfb2cd84d02b0b1a0f548a99b7896af58e4",
+      "copper_2d_som.png": "5866c9b1650253aed1dbc666888fa6af50b1479ef191ad3b1346a8bde24a1df8",
+      "cpl.csv": "528b4ce38af295b7ad36e0167f5e14f6f26222c562bce5bf66e3b52fe9ac15d8",
+      "hw_config.h": "1c58d6474919e65a5244381fd570dd207cdf17b7e8c51c627edf49814202604a",
+      "render_bottom.png": "9175233d94f88f516a3d82e1af56ce7f482a955f8f4cc9b0eb73ccb45c01664e",
+      "render_iso.png": "264603eb59e4a28c942e891f7bfa11656e9e51a762c938c7b292a15f90ed37bf",
+      "render_iso_bottom.png": "caa585155c7041031e626928779ee24b8e15774e28ba6cb03d73c3dae693f4c9",
+      "render_top.png": "8ebd751f2fedec47e14b28725d2363b589ce7ff1af544506da8875fe8111cccb"
     },
     "result": {
       "passed": true,
@@ -57,40 +58,149 @@
     "in_envelope": true,
     "envelope_reasons": [],
     "summary": {
-      "total": 4,
-      "blocker": 0,
-      "major": 4,
-      "minor": 0,
-      "elapsed_s": 4.613
+      "total": 19,
+      "blocker": 8,
+      "major": 10,
+      "minor": 1,
+      "elapsed_s": 3.306
     },
     "findings": [
       {
-        "id": "DFM.FIDUCIALS:bc15bdb1",
-        "rule_id": "DFM.FIDUCIALS",
-        "severity": "major",
+        "id": "DFM.BOARD_EDGE:7d26d3e0",
+        "rule_id": "DFM.BOARD_EDGE",
+        "severity": "blocker",
         "domain": "dfm",
         "objects": [
-          "board"
+          "FID2"
         ],
         "bbox": [
-          0.0,
-          0.0,
-          48.8535,
-          49.8
+          45.17,
+          31.96,
+          46.17,
+          32.96
         ],
         "layer": "F.Cu",
-        "measured": 0,
-        "limit": 3,
-        "unit": "count",
-        "explanation": "Board has 0 fiducial(s); SMT assembly requires at least 3.",
+        "measured": 2.74,
+        "limit": 0.0,
+        "unit": "mm",
+        "explanation": "Part FID2 center (45.67, 32.46) is 2.74 mm outside board outline.",
         "crop_image": "",
         "overlay_spec": {
           "kind": "bbox",
           "bbox": [
-            0.0,
-            0.0,
-            48.8535,
-            49.8
+            43.17,
+            29.96,
+            48.17,
+            34.96
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [
+            [
+              45.67,
+              32.46
+            ]
+          ],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "move_part",
+            "args": {
+              "ref": "FID2",
+              "x": 24.22,
+              "y": 24.9
+            },
+            "est_effect": "Moves part inside board outline",
+            "description": "Move FID2 inside board outline"
+          }
+        ],
+        "fingerprint": "7d26d3e0cc1f541f"
+      },
+      {
+        "id": "DFM.BOARD_EDGE:60a6e064",
+        "rule_id": "DFM.BOARD_EDGE",
+        "severity": "blocker",
+        "domain": "dfm",
+        "objects": [
+          "FID1"
+        ],
+        "bbox": [
+          46.16,
+          20.56,
+          47.16,
+          21.56
+        ],
+        "layer": "F.Cu",
+        "measured": 4.26,
+        "limit": 0.0,
+        "unit": "mm",
+        "explanation": "Part FID1 center (46.66, 21.06) is 4.26 mm outside board outline.",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            44.16,
+            18.56,
+            49.16,
+            23.56
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [
+            [
+              46.66,
+              21.06
+            ]
+          ],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "move_part",
+            "args": {
+              "ref": "FID1",
+              "x": 24.22,
+              "y": 24.9
+            },
+            "est_effect": "Moves part inside board outline",
+            "description": "Move FID1 inside board outline"
+          }
+        ],
+        "fingerprint": "60a6e064eacedf85"
+      },
+      {
+        "id": "DFM.FIDUCIAL_CLEARANCE:9c7c0bc3",
+        "rule_id": "DFM.FIDUCIAL_CLEARANCE",
+        "severity": "major",
+        "domain": "dfm",
+        "objects": [
+          "FID2",
+          "U3"
+        ],
+        "bbox": [
+          43.17,
+          29.96,
+          48.17,
+          34.96
+        ],
+        "layer": "F.Cu",
+        "measured": 0.0,
+        "limit": 2.0,
+        "unit": "mm",
+        "explanation": "Fiducial FID2 is only 0.00 mm from U3 body (IPC-SM-782 optical keepout >= 2.0 mm).",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            43.17,
+            29.96,
+            48.17,
+            34.96
           ],
           "layer": "F.Cu",
           "polygons": [],
@@ -101,16 +211,267 @@
         },
         "levers": [
           {
-            "action": "add_part",
+            "action": "move_part",
             "args": {
-              "role": "fiducial",
-              "count": 3
+              "ref": "FID2",
+              "dx": 0.0,
+              "dy": -2.0
             },
-            "est_effect": "Adds missing fiducials",
+            "est_effect": "Moves fiducial clear of nearby component shadow",
             "description": ""
           }
         ],
-        "fingerprint": "bc15bdb154855c5f"
+        "fingerprint": "9c7c0bc364c048d0"
+      },
+      {
+        "id": "DFM.FIDUCIAL_CLEARANCE:5424b056",
+        "rule_id": "DFM.FIDUCIAL_CLEARANCE",
+        "severity": "major",
+        "domain": "dfm",
+        "objects": [
+          "FID1",
+          "U3"
+        ],
+        "bbox": [
+          44.16,
+          18.56,
+          49.16,
+          23.56
+        ],
+        "layer": "F.Cu",
+        "measured": 0.0,
+        "limit": 2.0,
+        "unit": "mm",
+        "explanation": "Fiducial FID1 is only 0.00 mm from U3 body (IPC-SM-782 optical keepout >= 2.0 mm).",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            44.16,
+            18.56,
+            49.16,
+            23.56
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "move_part",
+            "args": {
+              "ref": "FID1",
+              "dx": 0.0,
+              "dy": -2.0
+            },
+            "est_effect": "Moves fiducial clear of nearby component shadow",
+            "description": ""
+          }
+        ],
+        "fingerprint": "5424b0569c1a9a1e"
+      },
+      {
+        "id": "DFM.FIDUCIAL_CLEARANCE:231a1be2",
+        "rule_id": "DFM.FIDUCIAL_CLEARANCE",
+        "severity": "major",
+        "domain": "dfm",
+        "objects": [
+          "FID3",
+          "C8"
+        ],
+        "bbox": [
+          13.98,
+          32.44,
+          18.98,
+          37.44
+        ],
+        "layer": "F.Cu",
+        "measured": 1.52,
+        "limit": 2.0,
+        "unit": "mm",
+        "explanation": "Fiducial FID3 is only 1.52 mm from C8 body (IPC-SM-782 optical keepout >= 2.0 mm).",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            13.98,
+            32.44,
+            18.98,
+            37.44
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "move_part",
+            "args": {
+              "ref": "FID3",
+              "dx": 0.0,
+              "dy": -2.0
+            },
+            "est_effect": "Moves fiducial clear of nearby component shadow",
+            "description": ""
+          }
+        ],
+        "fingerprint": "231a1be2880ef003"
+      },
+      {
+        "id": "DFM.FIDUCIAL_CLEARANCE:0e221336",
+        "rule_id": "DFM.FIDUCIAL_CLEARANCE",
+        "severity": "major",
+        "domain": "dfm",
+        "objects": [
+          "FID3",
+          "Q4"
+        ],
+        "bbox": [
+          13.98,
+          32.44,
+          18.98,
+          37.44
+        ],
+        "layer": "F.Cu",
+        "measured": 1.4,
+        "limit": 2.0,
+        "unit": "mm",
+        "explanation": "Fiducial FID3 is only 1.40 mm from Q4 body (IPC-SM-782 optical keepout >= 2.0 mm).",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            13.98,
+            32.44,
+            18.98,
+            37.44
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "move_part",
+            "args": {
+              "ref": "FID3",
+              "dx": 0.0,
+              "dy": -2.0
+            },
+            "est_effect": "Moves fiducial clear of nearby component shadow",
+            "description": ""
+          }
+        ],
+        "fingerprint": "0e22133661712dc7"
+      },
+      {
+        "id": "DFM.FIDUCIAL_CLEARANCE:89c8325f",
+        "rule_id": "DFM.FIDUCIAL_CLEARANCE",
+        "severity": "major",
+        "domain": "dfm",
+        "objects": [
+          "FID3",
+          "R2"
+        ],
+        "bbox": [
+          13.98,
+          32.44,
+          18.98,
+          37.44
+        ],
+        "layer": "F.Cu",
+        "measured": 1.86,
+        "limit": 2.0,
+        "unit": "mm",
+        "explanation": "Fiducial FID3 is only 1.86 mm from R2 body (IPC-SM-782 optical keepout >= 2.0 mm).",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            13.98,
+            32.44,
+            18.98,
+            37.44
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "move_part",
+            "args": {
+              "ref": "FID3",
+              "dx": 0.0,
+              "dy": -2.0
+            },
+            "est_effect": "Moves fiducial clear of nearby component shadow",
+            "description": ""
+          }
+        ],
+        "fingerprint": "89c8325feb6b0377"
+      },
+      {
+        "id": "DFM.FIDUCIAL_CLEARANCE:59fcab3f",
+        "rule_id": "DFM.FIDUCIAL_CLEARANCE",
+        "severity": "major",
+        "domain": "dfm",
+        "objects": [
+          "FID3",
+          "R20"
+        ],
+        "bbox": [
+          13.98,
+          32.44,
+          18.98,
+          37.44
+        ],
+        "layer": "F.Cu",
+        "measured": 1.8,
+        "limit": 2.0,
+        "unit": "mm",
+        "explanation": "Fiducial FID3 is only 1.80 mm from R20 body (IPC-SM-782 optical keepout >= 2.0 mm).",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            13.98,
+            32.44,
+            18.98,
+            37.44
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "move_part",
+            "args": {
+              "ref": "FID3",
+              "dx": 0.0,
+              "dy": -2.0
+            },
+            "est_effect": "Moves fiducial clear of nearby component shadow",
+            "description": ""
+          }
+        ],
+        "fingerprint": "59fcab3fd562108b"
       },
       {
         "id": "DFT.TESTPOINT_LABEL:8143fb80",
@@ -121,10 +482,10 @@
           "TP_3V3"
         ],
         "bbox": [
-          27.4,
-          36.4,
-          31.4,
-          40.4
+          42.4,
+          35.1,
+          46.4,
+          39.1
         ],
         "layer": "F.Cu",
         "measured": 0,
@@ -135,10 +496,10 @@
         "overlay_spec": {
           "kind": "bbox",
           "bbox": [
-            27.4,
-            36.4,
-            31.4,
-            40.4
+            42.4,
+            35.1,
+            46.4,
+            39.1
           ],
           "layer": "F.Cu",
           "polygons": [],
@@ -169,10 +530,10 @@
           "TP_5V"
         ],
         "bbox": [
-          18.2,
-          36.4,
-          22.2,
-          40.4
+          1.8,
+          31.8,
+          5.8,
+          35.8
         ],
         "layer": "F.Cu",
         "measured": 0,
@@ -183,10 +544,10 @@
         "overlay_spec": {
           "kind": "bbox",
           "bbox": [
-            18.2,
-            36.4,
-            22.2,
-            40.4
+            1.8,
+            31.8,
+            5.8,
+            35.8
           ],
           "layer": "F.Cu",
           "polygons": [],
@@ -209,32 +570,430 @@
         "fingerprint": "80c29e2e9dfdf16d"
       },
       {
-        "id": "SI.RETURN_VIA:6ae6ecbe",
-        "rule_id": "SI.RETURN_VIA",
-        "severity": "major",
-        "domain": "si",
+        "id": "DFM.MLCC_FLEX_STRESS:e670a3a8",
+        "rule_id": "DFM.MLCC_FLEX_STRESS",
+        "severity": "minor",
+        "domain": "dfm",
         "objects": [
-          "/01_main_circuit/USB_DM"
+          "C25",
+          "MH1"
         ],
         "bbox": [
-          23.2,
-          4.24,
-          27.2,
-          8.24
+          15.2,
+          38.9,
+          19.2,
+          42.9
         ],
         "layer": "F.Cu",
-        "measured": 3.81,
+        "measured": 3.01,
         "limit": 3.5,
         "unit": "mm",
-        "explanation": "High-speed via on 'USB_DM' has nearest GND return via 3.81 mm away (limit 3.5 mm).",
+        "explanation": "Large MLCC C25 (22uF 16V) is only 3.01 mm from mounting hole MH1 (flex-crack risk >= 3.5 mm).",
         "crop_image": "",
         "overlay_spec": {
           "kind": "bbox",
           "bbox": [
-            23.2,
-            4.24,
-            27.2,
-            8.24
+            15.2,
+            38.9,
+            19.2,
+            42.9
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "move_part",
+            "args": {
+              "ref": "C25"
+            },
+            "est_effect": "Moves large MLCC outside mounting-hole screw strain dome",
+            "description": ""
+          }
+        ],
+        "fingerprint": "e670a3a8795b394e"
+      },
+      {
+        "id": "MECH.3D_BODY_CLEARANCE:68c2f767",
+        "rule_id": "MECH.3D_BODY_CLEARANCE",
+        "severity": "blocker",
+        "domain": "mech",
+        "objects": [
+          "D6",
+          "C3"
+        ],
+        "bbox": [
+          19.0,
+          34.1,
+          26.6,
+          39.9
+        ],
+        "layer": "F.Cu",
+        "measured": 0.0,
+        "limit": 0.35,
+        "unit": "mm",
+        "explanation": "3D body of tactile switch D6 is only 0.00 mm from C3 (min 0.35 mm physical body clearance).",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            19.0,
+            34.1,
+            26.6,
+            39.9
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "move_part",
+            "args": {
+              "ref": "C3",
+              "dx": -3.0,
+              "dy": 0.0
+            },
+            "est_effect": "Moves neighbor clear of tactile switch 3D housing",
+            "description": ""
+          }
+        ],
+        "fingerprint": "68c2f7675796c24f"
+      },
+      {
+        "id": "MECH.3D_BODY_CLEARANCE:b594a141",
+        "rule_id": "MECH.3D_BODY_CLEARANCE",
+        "severity": "blocker",
+        "domain": "mech",
+        "objects": [
+          "D6",
+          "C5"
+        ],
+        "bbox": [
+          19.0,
+          34.1,
+          26.6,
+          39.9
+        ],
+        "layer": "F.Cu",
+        "measured": 0.0,
+        "limit": 0.35,
+        "unit": "mm",
+        "explanation": "3D body of tactile switch D6 is only 0.00 mm from C5 (min 0.35 mm physical body clearance).",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            19.0,
+            34.1,
+            26.6,
+            39.9
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "move_part",
+            "args": {
+              "ref": "C5",
+              "dx": -3.0,
+              "dy": 0.0
+            },
+            "est_effect": "Moves neighbor clear of tactile switch 3D housing",
+            "description": ""
+          }
+        ],
+        "fingerprint": "b594a141764291d9"
+      },
+      {
+        "id": "MECH.3D_BODY_CLEARANCE:26328c1f",
+        "rule_id": "MECH.3D_BODY_CLEARANCE",
+        "severity": "blocker",
+        "domain": "mech",
+        "objects": [
+          "D6",
+          "D5"
+        ],
+        "bbox": [
+          19.0,
+          34.1,
+          26.6,
+          39.9
+        ],
+        "layer": "F.Cu",
+        "measured": 0.05,
+        "limit": 0.35,
+        "unit": "mm",
+        "explanation": "3D body of tactile switch D6 is only 0.05 mm from D5 (min 0.35 mm physical body clearance).",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            19.0,
+            34.1,
+            26.6,
+            39.9
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "move_part",
+            "args": {
+              "ref": "D5",
+              "dx": -3.0,
+              "dy": 0.0
+            },
+            "est_effect": "Moves neighbor clear of tactile switch 3D housing",
+            "description": ""
+          }
+        ],
+        "fingerprint": "26328c1fc5ee4b0a"
+      },
+      {
+        "id": "MECH.3D_BODY_CLEARANCE:b2d79347",
+        "rule_id": "MECH.3D_BODY_CLEARANCE",
+        "severity": "blocker",
+        "domain": "mech",
+        "objects": [
+          "D6",
+          "U3"
+        ],
+        "bbox": [
+          19.0,
+          34.1,
+          26.6,
+          39.9
+        ],
+        "layer": "F.Cu",
+        "measured": 0.0,
+        "limit": 0.35,
+        "unit": "mm",
+        "explanation": "3D body of tactile switch D6 is only 0.00 mm from U3 (min 0.35 mm physical body clearance).",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            19.0,
+            34.1,
+            26.6,
+            39.9
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "move_part",
+            "args": {
+              "ref": "U3",
+              "dx": -3.0,
+              "dy": 0.0
+            },
+            "est_effect": "Moves neighbor clear of tactile switch 3D housing",
+            "description": ""
+          }
+        ],
+        "fingerprint": "b2d79347d7b1a94a"
+      },
+      {
+        "id": "MECH.3D_BODY_CLEARANCE:e76a7427",
+        "rule_id": "MECH.3D_BODY_CLEARANCE",
+        "severity": "blocker",
+        "domain": "mech",
+        "objects": [
+          "SW1",
+          "R15"
+        ],
+        "bbox": [
+          33.3,
+          7.3,
+          41.5,
+          15.5
+        ],
+        "layer": "F.Cu",
+        "measured": 0.25,
+        "limit": 0.35,
+        "unit": "mm",
+        "explanation": "3D body of tactile switch SW1 is only 0.25 mm from R15 (min 0.35 mm physical body clearance).",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            33.3,
+            7.3,
+            41.5,
+            15.5
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "move_part",
+            "args": {
+              "ref": "R15",
+              "dx": -3.0,
+              "dy": 0.0
+            },
+            "est_effect": "Moves neighbor clear of tactile switch 3D housing",
+            "description": ""
+          }
+        ],
+        "fingerprint": "e76a7427b2f2ed74"
+      },
+      {
+        "id": "PI.DECAP.PER_PIN:3d2bdcc3",
+        "rule_id": "PI.DECAP.PER_PIN",
+        "severity": "blocker",
+        "domain": "pi",
+        "objects": [
+          "U3"
+        ],
+        "bbox": [
+          32.5,
+          24.5,
+          35.5,
+          27.5
+        ],
+        "layer": "F.Cu",
+        "measured": 0,
+        "limit": 1,
+        "unit": "100nF_decap",
+        "explanation": "MCU U3 is missing its high-frequency 100 nF decoupling capacitor.",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            32.5,
+            24.5,
+            35.5,
+            27.5
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "add_part",
+            "args": {
+              "role": "decap_100n",
+              "near_ref": "U3"
+            },
+            "est_effect": "Adds 100 nF decoupling capacitor near MCU",
+            "description": ""
+          }
+        ],
+        "fingerprint": "3d2bdcc3eda4e1e3"
+      },
+      {
+        "id": "SI.DIFF_PAIR_SKEW:97487dff",
+        "rule_id": "SI.DIFF_PAIR_SKEW",
+        "severity": "major",
+        "domain": "si",
+        "objects": [
+          "USB_DP",
+          "USB_DM"
+        ],
+        "bbox": [
+          22.8,
+          9.5,
+          26.8,
+          16.4
+        ],
+        "layer": "F.Cu",
+        "measured": 4.811,
+        "limit": 1.0,
+        "unit": "mm",
+        "explanation": "Differential pair (USB_DP, USB_DM) skew is 4.81 mm (limit 1.00 mm).",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            22.8,
+            9.5,
+            26.8,
+            16.4
+          ],
+          "layer": "F.Cu",
+          "polygons": [],
+          "lines": [],
+          "points": [],
+          "labels": [],
+          "color": "#ef4444"
+        },
+        "levers": [
+          {
+            "action": "reroute_net",
+            "args": {
+              "nets": [
+                "USB_DP",
+                "USB_DM"
+              ],
+              "match_tolerance_mm": 0.25
+            },
+            "est_effect": "Length-matches differential pair",
+            "description": "Length-match USB_DP / USB_DM"
+          }
+        ],
+        "fingerprint": "97487dffa82c6047"
+      },
+      {
+        "id": "SI.RETURN_VIA:3b2d30d7",
+        "rule_id": "SI.RETURN_VIA",
+        "severity": "major",
+        "domain": "si",
+        "objects": [
+          "USB_DP"
+        ],
+        "bbox": [
+          21.7,
+          13.5,
+          25.7,
+          17.5
+        ],
+        "layer": "F.Cu",
+        "measured": 4.64,
+        "limit": 3.5,
+        "unit": "mm",
+        "explanation": "High-speed via on 'USB_DP' has nearest GND return via 4.64 mm away (limit 3.5 mm).",
+        "crop_image": "",
+        "overlay_spec": {
+          "kind": "bbox",
+          "bbox": [
+            21.7,
+            13.5,
+            25.7,
+            17.5
           ],
           "layer": "F.Cu",
           "polygons": [],
@@ -249,8 +1008,8 @@
             "args": {
               "net": "GND",
               "near_xy": [
-                25.2,
-                6.24
+                23.7,
+                15.5
               ],
               "count": 1
             },
@@ -258,7 +1017,7 @@
             "description": ""
           }
         ],
-        "fingerprint": "6ae6ecbe076fc5ec"
+        "fingerprint": "3b2d30d7cfc34fcb"
       }
     ]
   }

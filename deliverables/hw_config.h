@@ -3,10 +3,10 @@
 #ifndef LLMCAD_HW_CONFIG_H
 #define LLMCAD_HW_CONFIG_H
 
-#define HW_BOARD_NAME      "ceiling_presence_sensor_v3"
+#define HW_BOARD_NAME      "ceiling_presence_sensor_v4_eco"
 #define HW_LAYER_COUNT     4
 #define HW_SHUNT_OHMS      0.015000f
-#define HW_PART_COUNT      79
-#define HW_NET_COUNT       40
+#define HW_PART_COUNT      77
+#define HW_NET_COUNT       37
 
 #endif /* LLMCAD_HW_CONFIG_H */
