@@ -22895,4 +22895,64 @@
 		)
 	)
 	(embedded_fonts no)
+	(gr_text "+24V"
+		(at 33.05 37.30 0)
+		(layer "B.SilkS")
+		(uuid "d23a2d0b-3877-4c14-ab61-8cabfa7f3403")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.16)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "GND"
+		(at 29.55 37.30 0)
+		(layer "B.SilkS")
+		(uuid "a5ea7539-e976-4b20-9408-a5bc4f7ae9fa")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.16)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "T+"
+		(at 26.05 37.30 0)
+		(layer "B.SilkS")
+		(uuid "2eada2d6-9eb0-4430-9a75-2b4fa87def65")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.16)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "T-"
+		(at 22.55 37.30 0)
+		(layer "B.SilkS")
+		(uuid "18fde17e-3d6c-444b-9d24-e53e59342772")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.16)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "24V DC IN (v3.2)"
+		(at 27.80 35.10 0)
+		(layer "B.SilkS")
+		(uuid "fc611705-f2d6-46f4-abfb-602b5e3ac923")
+		(effects
+			(font
+				(size 0.95 0.95)
+				(thickness 0.17)
+			)
+			(justify mirror)
+		)
+	)
 )
