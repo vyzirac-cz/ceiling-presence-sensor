@@ -8,6 +8,20 @@
 pub const SCD41_ADDR: u8 = 0x62;
 pub const SGP41_ADDR: u8 = 0x59;
 
+/// SCD41 command: stop_periodic_measurement (0x3F86)
+pub const SCD41_STOP_PERIODIC: [u8; 2] = [0x3F, 0x86];
+/// Default residual SCD4x temperature offset (2.50 C) with dual thermal slots + baffle.
+pub const DEFAULT_SCD4X_TEMP_OFFSET_C_X100: u16 = 250;
+
+/// Build SCD41 set_temperature_offset (0x241D) command frame.
+/// `offset_c_x100` is expressed in hundredths of a degree Celsius (e.g. 250 = 2.50 C).
+pub fn scd41_set_temp_offset_cmd(offset_c_x100: u16) -> [u8; 5] {
+    let ticks = ((offset_c_x100 as u32 * 65536) / 17500) as u16;
+    let payload = ticks.to_be_bytes();
+    let crc = sensirion_crc8(payload);
+    [0x24, 0x1D, payload[0], payload[1], crc]
+}
+
 /// SCD41 command: start_periodic_measurement (0x21B1)
 pub const SCD41_START_PERIODIC: [u8; 2] = [0x21, 0xB1];
 /// SCD41 command: get_data_ready_status (0xE4B8)

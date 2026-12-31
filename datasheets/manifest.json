@@ -1,0 +1,20 @@
+{
+  "board": "ceiling_presence_sensor_v3",
+  "note": "Stage-0 verified component parameter inventory & official manufacturer datasheet URLs. Local PDF binaries are not committed to git.",
+  "parts": [
+    {"ref": "U3", "lcsc": "C5736265", "mpn": "ESP32-C6-MINI-1-N4", "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c6-mini-1_mini-1u_datasheet_en.pdf", "verified_params": {"vdd_v": [3.0, 3.6], "package": "Module 13.2x16.6mm"}},
+    {"ref": "U1", "lcsc": "C87080", "mpn": "LMR16006XDDCR", "url": "https://www.ti.com/product/LMR16006", "verified_params": {"vin_max_v": 60.0, "iout_max_a": 0.6, "fsw_khz": 700, "vfb_v": 0.765, "topology": "non-synchronous buck", "package": "TSOT-23-6"}},
+    {"ref": "D6,D1", "lcsc": "C85658", "mpn": "SS310", "url": "https://www.lcsc.com/product-detail/C85658.html", "verified_params": {"vrrm_v": 100.0, "if_a": 3.0, "package": "SMA"}},
+    {"ref": "D4,D5", "lcsc": "C8598", "mpn": "B5819W", "url": "https://www.lcsc.com/product-detail/C8598.html", "verified_params": {"vrrm_v": 40.0, "if_a": 1.0, "package": "SOD-123", "jlc_tier": "Basic"}},
+    {"ref": "L1", "lcsc": "C83472", "mpn": "SWPA4030S220MT", "url": "https://www.lcsc.com/product-detail/C83472.html", "verified_params": {"inductance_uh": 22.0, "irms_a": 1.0, "isat_a": 1.3, "package": "4x4x3mm"}},
+    {"ref": "U2,U9", "lcsc": "C51118", "mpn": "AP2112K-3.3TRG1", "url": "https://www.diodes.com/part/view/AP2112K", "verified_params": {"vout_v": 3.3, "iout_max_a": 0.6, "en_pin": 3, "active_discharge": false, "package": "SOT-23-5"}},
+    {"ref": "U10", "lcsc": "C7719", "mpn": "TPS3823-33DBVR", "url": "https://www.ti.com/product/TPS3823", "verified_params": {"vdd_v": 3.3, "reset_thresh_v": 2.93, "wdt_timeout_s": 1.6, "package": "SOT-23-5"}},
+    {"ref": "U11", "lcsc": "C7519", "mpn": "USBLC6-2SC6", "url": "https://www.st.com/en/protections-and-emi-filters/usblc6-2.html", "verified_params": {"package": "SOT-23-6"}},
+    {"ref": "U4", "lcsc": "C2684441", "mpn": "EKMC1601111", "url": "https://industry.panasonic.eu/products/devices/sensors/motion-sensors/papirs-motion-sensors", "verified_params": {"package": "THT dia 11mm"}},
+    {"ref": "U5", "lcsc": "C19723500", "mpn": "HLK-LD2410C", "url": "https://www.hlktech.net/index.php?id=1182", "verified_params": {"vin_v": 5.0, "uart_baud": 256000, "package": "5-pin 2.54mm header"}},
+    {"ref": "U6", "lcsc": "C132182", "mpn": "VEML6030", "url": "https://www.vishay.com/en/product/84366/", "verified_params": {"i2c_addr": "0x10", "package": "OPLGA-6 2x2mm"}},
+    {"ref": "U7", "lcsc": "C3659421", "mpn": "SCD40-D-R2", "url": "https://sensirion.com/products/catalog/SCD40", "verified_params": {"i2c_addr": "0x62", "ir_pulse_ma": 205, "package": "LGA-20 10.1x10.1mm"}},
+    {"ref": "U8", "lcsc": "C3659325", "mpn": "SGP41-D-R4", "url": "https://sensirion.com/products/catalog/SGP41", "verified_params": {"i2c_addr": "0x59", "package": "DFN-6 2.44x2.44mm"}},
+    {"ref": "J1", "lcsc": "C7466035", "mpn": "15EDGVC-3.5-04P-14-00A(H)", "url": "https://www.degson.com/", "verified_params": {"pitch_mm": 3.5, "pins": 4, "i_max_a": 8.0, "v_max_v": 300.0}}
+  ]
+}

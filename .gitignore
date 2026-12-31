@@ -1,22 +1,20 @@
-# KiCad temporary & backup files
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Rust firmware build outputs
+firmware/target/
+
+# KiCad temp / backup files
 *-backups/
 *.kicad_pcb-bak
 *.kicad_sch-bak
 *.kicad_prl
-*.lck
 fp-info-cache
-*.dsn
-*.ses
+_autosave-*
 
-# Rust build artifacts
-firmware/target/
-**/*.rs.bk
-
-# Security — NEVER commit Secure Boot signing keys
-*.pem
-secure_boot_signing_key*
-
-# OS / editor
-.DS_Store
-__pycache__/
-*.pyc
+# Keep deliverables/ tracked so GitHub users can order JLCPCB in 1 click
+!deliverables/
+!deliverables/**
