@@ -1,3 +1,6 @@
+# Build / verification outputs
+build/
+
 # Python
 __pycache__/
 *.py[cod]
@@ -12,9 +15,12 @@ firmware/target/
 *.kicad_pcb-bak
 *.kicad_sch-bak
 *.kicad_prl
+*.dsn
+*.ses
 fp-info-cache
 _autosave-*
 
 # Keep deliverables/ tracked so GitHub users can order JLCPCB in 1 click
 !deliverables/
 !deliverables/**
+deliverables/*.kicad_prl

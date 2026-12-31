@@ -1,0 +1,7 @@
+# Wokwi CLI configuration for headless ESP32-C6 CI simulation (Spec Phase 2.2)
+[wokwi]
+version = 1
+elf = "target/riscv32imac-unknown-none-elf/release/loxone-presence-sensor"
+firmware = "target/riscv32imac-unknown-none-elf/release/loxone-presence-sensor"
+rfc2217ServerPort = 4000
+gdbServerPort = 3333

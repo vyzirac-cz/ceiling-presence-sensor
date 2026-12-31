@@ -1,0 +1,23 @@
+(kicad_sch (version 20231120) (generator "eeschema") (generator_version "10.0")
+  (uuid "d110900d-d26a-5011-a68e-18458eac0eed")
+  (paper "A4" portrait)
+  (title_block
+    (title "ceiling_presence_sensor_v4_1 — System Architecture Diagram")
+    (comment 1 "1 Sub-Sheets | 0 Inter-Sheet Signals | Power Rails: GND, USB_VBUS, V24_IN, V3V3, V3V3_SENS, V5_BUCK, V5_RADAR, V5_SYS")
+  )
+  (lib_symbols
+  )
+  (sheet (at 12.70 20.32) (size 43.18 30.48)
+    (fields_autoplaced yes)
+    (stroke (width 0.3048) (type solid)) (fill (color 232 242 252 0.45))
+    (uuid "03737018-b5e8-5821-9b00-00a1f7577c61")
+    (property "Sheetname" "01_main_circuit" (at 12.70 17.78 0) (effects (font (size 1.40 1.40) bold) (justify left bottom)))
+    (property "Sheetfile" "01_main_circuit.kicad_sch" (at 12.70 53.34 0) (effects (font (size 1.00 1.00)) (justify left top)))
+    (instances
+      (project "ceiling_presence_sensor_v4_1" (path "/d110900d-d26a-5011-a68e-18458eac0eed" (page "2")))
+    )
+  )
+  (sheet_instances
+    (path "/" (page "1"))
+  )
+)

@@ -1,0 +1,112 @@
+{
+  "pcb_path": "deliverables/ceiling_presence_sensor_v4_1.kicad_pcb",
+  "nodes": 1299,
+  "tets": 3659,
+  "cutout_count": 2,
+  "thickness_mm": 1.6,
+  "k_xy_w_mk": 13.275,
+  "k_z_w_mk": 0.31,
+  "t_amb_c": 35.0,
+  "h_eff_w_m2k": 10.5,
+  "edge_h_factor": 0.5,
+  "p_applied_w": 0.98,
+  "p_dissipated_w": 0.98,
+  "energy_balance_err_pct": 0.0,
+  "t_min_c": 54.63,
+  "t_max_c": 65.88,
+  "max_temp_limit_c": 85.0,
+  "passed": true,
+  "heat_sources": [
+    {
+      "ref": "U1",
+      "power_w": 0.22,
+      "x_mm": 27.8,
+      "y_mm": 37.9,
+      "temp_c": 63.85,
+      "delta_t_c": 28.85,
+      "tet_count": 24,
+      "volume_mm3": 22.667
+    },
+    {
+      "ref": "U2",
+      "power_w": 0.21,
+      "x_mm": 37.95,
+      "y_mm": 11.75,
+      "temp_c": 65.57,
+      "delta_t_c": 30.57,
+      "tet_count": 144,
+      "volume_mm3": 115.054
+    },
+    {
+      "ref": "U3",
+      "power_w": 0.43,
+      "x_mm": 34.0,
+      "y_mm": 26.0,
+      "temp_c": 64.98,
+      "delta_t_c": 29.98,
+      "tet_count": 481,
+      "volume_mm3": 454.261
+    },
+    {
+      "ref": "U5",
+      "power_w": 0.12,
+      "x_mm": 26.2,
+      "y_mm": 13.4,
+      "temp_c": 62.3,
+      "delta_t_c": 27.3,
+      "tet_count": 89,
+      "volume_mm3": 57.07
+    }
+  ],
+  "probes": [
+    {
+      "ref": "U1",
+      "x_mm": 27.8,
+      "y_mm": 37.9,
+      "temp_c": 63.85,
+      "delta_t_c": 28.85
+    },
+    {
+      "ref": "U2",
+      "x_mm": 37.95,
+      "y_mm": 11.75,
+      "temp_c": 65.57,
+      "delta_t_c": 30.57
+    },
+    {
+      "ref": "U3",
+      "x_mm": 34.0,
+      "y_mm": 26.0,
+      "temp_c": 64.98,
+      "delta_t_c": 29.98
+    },
+    {
+      "ref": "U4",
+      "x_mm": 9.4,
+      "y_mm": 22.0,
+      "temp_c": 55.27,
+      "delta_t_c": 20.27
+    },
+    {
+      "ref": "U5",
+      "x_mm": 26.2,
+      "y_mm": 13.4,
+      "temp_c": 62.3,
+      "delta_t_c": 27.3
+    },
+    {
+      "ref": "U6",
+      "x_mm": 16.4,
+      "y_mm": 7.4,
+      "temp_c": 57.81,
+      "delta_t_c": 22.81
+    },
+    {
+      "ref": "J2",
+      "x_mm": 9.2,
+      "y_mm": 33.4,
+      "temp_c": 55.52,
+      "delta_t_c": 20.52
+    }
+  ]
+}

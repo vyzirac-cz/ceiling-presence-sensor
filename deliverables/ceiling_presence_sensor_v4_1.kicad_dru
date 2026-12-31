@@ -1,0 +1,25 @@
+(version 1)
+
+# Custom DRC rules for ceiling_presence_sensor_v4_1 (JLCPCB 4-layer)
+
+(rule "jlc_min_copper_clearance"
+  (constraint clearance (min 0.127mm))
+)
+
+(rule "jlc_min_track_width"
+  (constraint track_width (min 0.127mm))
+)
+
+(rule "jlc_min_via_size"
+  (constraint via_diameter (min 0.500mm))
+  (constraint via_hole (min 0.300mm))
+)
+
+(rule "jlc_edge_clearance"
+  (constraint edge_clearance (min 0.300mm))
+)
+
+(rule "jlc_hv_creepage_1"
+  (condition "(A.NetName == 'USB_VBUS' && B.NetName == '+3V3') || (A.NetName == '+3V3' && B.NetName == 'USB_VBUS')")
+  (constraint clearance (min 0.300mm))
+)

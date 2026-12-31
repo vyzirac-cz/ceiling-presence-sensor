@@ -1,0 +1,80 @@
+# KiBot manufacturing export configuration for ceiling_presence_sensor_v4_1
+kibot:
+  version: 1
+
+preflight:
+  check_zone_fills: true
+  ignore_unconnected: false
+  erc: true
+  drc: true
+
+outputs:
+  - name: 'gerbers_protel'
+    comment: 'RS-274X Gerber layers (Protel extensions for PCB fab upload)'
+    type: gerber
+    dir: 'fab_release/gerbers'
+    options:
+      exclude_edge_layer: true
+      exclude_pads_from_silkscreen: true
+      use_protel_extensions: true
+      create_gerber_job_file: true
+      subtract_mask_from_silk: true
+      dnf_filter: _none
+    layers:
+      - F.Cu
+      - In1.Cu
+      - In2.Cu
+      - B.Cu
+      - F.Paste
+      - B.Paste
+      - F.SilkS
+      - B.SilkS
+      - F.Mask
+      - B.Mask
+      - Edge.Cuts
+
+  - name: 'excellon_drill'
+    comment: 'Excellon plated and non-plated drill files'
+    type: excellon
+    dir: 'fab_release/gerbers'
+    options:
+      pth_and_npth_single_file: false
+      use_aux_axis_as_origin: false
+      metric_units: true
+
+  - name: 'step_3d'
+    comment: '3D STEP assembly export for mechanical enclosure fit checks'
+    type: step
+    dir: 'fab_release/3d'
+    options:
+      metric_units: true
+      no_virtual: true
+
+  - name: 'schematic_pdf'
+    comment: 'Vector PDF schematic documentation'
+    type: pdf_sch_print
+    dir: 'fab_release/docs'
+
+  - name: 'pcb_pdf_layers'
+    comment: 'Assembly & copper layer PDF documentation'
+    type: pdf_pcb_print
+    dir: 'fab_release/docs'
+    layers:
+      - F.Cu
+      - F.SilkS
+      - B.Cu
+      - B.SilkS
+      - Edge.Cuts
+
+  - name: 'interactive_bom'
+    comment: 'Interactive HTML BOM for bench soldering and debug'
+    type: ibom
+    dir: 'fab_release/assembly'
+    options:
+      dest_dir: 'fab_release/assembly'
+      name_format: 'ibom'
+      dark_mode: true
+      show_fabrication: false
+      hide_pads: false
+      include_nets: true
+      checkboxes: 'Sourced,Placed'

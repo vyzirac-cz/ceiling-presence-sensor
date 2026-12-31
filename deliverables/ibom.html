@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive BOM — ceiling_presence_sensor_v4_1</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --border: #334155; --text: #f1f5f9;
+    --muted: #94a3b8; --accent: #38bdf8; --tht: #f59e0b; --top: #22c55e;
+    --bot: #a78bfa; --dnp: #64748b; --hl: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  header h1 { font-size: 15px; margin: 0; white-space: nowrap; }
+  .tabs { display: flex; gap: 6px; }
+  .tab { padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; font-size: 12px; }
+  .tab.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
+  input[type=search] { flex: 1; min-width: 180px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 12px; }
+  .stats { font-size: 12px; color: var(--muted); }
+  main { flex: 1; display: grid; grid-template-columns: 440px 1fr; min-height: 0; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 45% 55%; } }
+  .bom-pane { overflow: auto; border-right: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { position: sticky; top: 0; background: var(--panel); text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); color: var(--muted); font-weight: 600; }
+  td { padding: 6px 8px; border-bottom: 1px solid #1e293b; vertical-align: middle; }
+  tr.part-row { cursor: pointer; }
+  tr.part-row:hover, tr.part-row.selected { background: rgba(56, 189, 248, 0.16); }
+  tr.part-row.done td { opacity: 0.55; text-decoration: line-through; }
+  .badge { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; color: #0f172a; }
+  .b-THT-Hand { background: var(--tht); }
+  .b-Top-SMT { background: var(--top); }
+  .b-Bottom-SMT { background: var(--bot); }
+  .b-DNP { background: var(--dnp); color: #f8fafc; }
+  .map-pane { position: relative; display: flex; align-items: center; justify-content: center; padding: 16px; background: #0b1120; overflow: hidden; }
+  svg#board { width: 100%; height: 100%; max-height: 100%; }
+  .legend { position: absolute; bottom: 12px; right: 14px; display: flex; gap: 10px; font-size: 11px; color: var(--muted); background: rgba(15,23,42,0.85); padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+  .info { position: absolute; top: 12px; left: 14px; font-size: 12px; background: rgba(15,23,42,0.88); padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Interactive BOM — ceiling_presence_sensor_v4_1</h1>
+  <div class="tabs" id="tabs"></div>
+  <input type="search" id="search" placeholder="Search Ref / Value / Footprint / LCSC...">
+  <span class="stats" id="stats"></span>
+</header>
+<main>
+  <div class="bom-pane">
+    <table>
+      <thead><tr><th>Done</th><th>Ref</th><th>Value</th><th>Group</th><th>LCSC</th><th>Footprint</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <div class="map-pane">
+    <div class="info" id="info">Hover or click any part row to highlight on board.</div>
+    <svg id="board" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--tht)"></i>THT-Hand</span>
+      <span><i class="dot" style="background:var(--top)"></i>Top-SMT</span>
+      <span><i class="dot" style="background:var(--bot)"></i>Bottom-SMT</span>
+      <span><i class="dot" style="background:var(--hl)"></i>Selected</span>
+    </div>
+  </div>
+</main>
+<script>
+const DATA = {"board_name":"ceiling_presence_sensor_v4_1","bbox":[0.0,0.0,48.446,49.8],"outline":[[24.9,0.0],[26.827,0.075],[28.742,0.298],[30.635,0.669],[32.493,1.186],[34.305,1.845],[36.061,2.642],[37.75,3.572],[39.362,4.631],[40.888,5.811],[42.317,7.105],[43.642,8.506],[44.854,10.006],[45.947,11.595],[46.914,13.264],[47.748,15.002],[48.446,16.8],[40.6,16.8],[40.6,35.2],[47.57,35.2],[46.776,36.794],[45.87,38.327],[44.857,39.791],[43.742,41.179],[42.53,42.483],[41.229,43.698],[39.844,44.817],[38.382,45.834],[36.852,46.744],[35.26,47.542],[33.616,48.225],[31.927,48.788],[30.202,49.229],[28.45,49.546],[26.679,49.736],[24.9,49.8],[20.042,49.322],[15.371,47.905],[11.066,45.604],[7.293,42.507],[4.196,38.734],[1.895,34.429],[0.478,29.758],[0.0,24.9],[0.478,20.042],[1.895,15.371],[4.196,11.066],[7.293,7.293],[11.066,4.196],[15.371,1.895],[20.042,0.478],[24.9,0.0]],"cutouts":[[[16.1,15.6],[17.0,15.6],[17.0,27.6],[16.1,27.6],[16.1,15.6]],[[16.5,30.2],[17.4,30.2],[17.4,38.6],[16.5,38.6],[16.5,30.2]]],"parts":[{"ref":"C1","val":"4.7uF 50V","fp":"C_1206_3216Metric","lcsc":"C29823","layer":"F.Cu","group":"Top-SMT","x":24.9,"y":46.8,"pads":[{"num":"1","x":26.375,"y":46.8,"w":1.15,"h":1.8,"net":"V24_PROT","kind":"smd"},{"num":"2","x":23.425,"y":46.8,"w":1.15,"h":1.8,"net":"GND","kind":"smd"}]},{"ref":"C10","val":"100nF 50V","fp":"C_0603_1608Metric","lcsc":"C14663","layer":"F.Cu","group":"Top-SMT","x":33.7,"y":13.6,"pads":[{"num":"1","x":33.7,"y":12.8,"w":0.8,"h":0.9,"net":"V3V3","kind":"smd"},{"num":"2","x":33.7,"y":14.4,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"C11","val":"10uF 16V","fp":"C_0805_2012Metric","lcsc":"C15850","layer":"F.Cu","group":"Top-SMT","x":18.2,"y":18.2,"pads":[{"num":"1","x":18.2,"y":19.15,"w":1.0,"h":1.3,"net":"V3V3","kind":"smd"},{"num":"2","x":18.2,"y":17.25,"w":1.0,"h":1.3,"net":"GND","kind":"smd"}]},{"ref":"C12","val":"100nF 50V","fp":"C_0603_1608Metric","lcsc":"C14663","layer":"F.Cu","group":"Top-SMT","x":18.8,"y":31.4,"pads":[{"num":"1","x":18.8,"y":32.2,"w":0.8,"h":0.9,"net":"V3V3","kind":"smd"},{"num":"2","x":18.8,"y":30.6,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"C13","val":"1uF 16V","fp":"C_0603_1608Metric","lcsc":"C15849","layer":"F.Cu","group":"Top-SMT","x":18.2,"y":28.1,"pads":[{"num":"1","x":18.2,"y":28.9,"w":0.8,"h":0.9,"net":"RESET","kind":"smd"},{"num":"2","x":18.2,"y":27.3,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"C14","val":"100nF 50V","fp":"C_0603_1608Metric","lcsc":"C14663","layer":"F.Cu","group":"Top-SMT","x":5.0,"y":15.15,"pads":[{"num":"1","x":4.2,"y":15.15,"w":0.8,"h":0.9,"net":"PIR_VDD","kind":"smd"},{"num":"2","x":5.8,"y":15.15,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"C15","val":"10uF 16V","fp":"C_0805_2012Metric","lcsc":"C15850","layer":"F.Cu","group":"Top-SMT","x":28.6,"y":10.85,"pads":[{"num":"1","x":27.65,"y":10.85,"w":1.0,"h":1.3,"net":"V5_RADAR","kind":"smd"},{"num":"2","x":29.55,"y":10.85,"w":1.0,"h":1.3,"net":"GND","kind":"smd"}]},{"ref":"C16","val":"100nF 50V","fp":"C_0603_1608Metric","lcsc":"C14663","layer":"F.Cu","group":"Top-SMT","x":31.1,"y":10.1,"pads":[{"num":"1","x":31.1,"y":10.9,"w":0.8,"h":0.9,"net":"V5_RADAR","kind":"smd"},{"num":"2","x":31.1,"y":9.3,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"C17","val":"100nF 50V","fp":"C_0603_1608Metric","lcsc":"C14663","layer":"F.Cu","group":"Top-SMT","x":15.3,"y":4.4,"pads":[{"num":"1","x":15.3,"y":5.2,"w":0.8,"h":0.9,"net":"V3V3_SENS","kind":"smd"},{"num":"2","x":15.3,"y":3.6,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"C18","val":"100nF 50V","fp":"C_0603_1608Metric","lcsc":"C14663","layer":"F.Cu","group":"Top-SMT","x":6.4,"y":31.4,"pads":[{"num":"1","x":6.4,"y":32.2,"w":0.8,"h":0.9,"net":"V3V3_SENS","kind":"smd"},{"num":"2","x":6.4,"y":30.6,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"C2","val":"4.7uF 50V","fp":"C_1206_3216Metric","lcsc":"C29823","layer":"F.Cu","group":"Top-SMT","x":20.1,"y":46.0,"pads":[{"num":"1","x":20.1,"y":47.475,"w":1.15,"h":1.8,"net":"V24_FILT","kind":"smd"},{"num":"2","x":20.1,"y":44.525,"w":1.15,"h":1.8,"net":"GND","kind":"smd"}]},{"ref":"C20","val":"1uF 16V","fp":"C_0603_1608Metric","lcsc":"C15849","layer":"F.Cu","group":"Top-SMT","x":13.0,"y":42.4,"pads":[{"num":"1","x":12.2,"y":42.4,"w":0.8,"h":0.9,"net":"V5_SYS","kind":"smd"},{"num":"2","x":13.8,"y":42.4,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"C21","val":"10uF 16V","fp":"C_0805_2012Metric","lcsc":"C15850","layer":"F.Cu","group":"Top-SMT","x":3.8,"y":31.4,"pads":[{"num":"1","x":3.8,"y":32.35,"w":1.0,"h":1.3,"net":"V3V3_SENS","kind":"smd"},{"num":"2","x":3.8,"y":30.45,"w":1.0,"h":1.3,"net":"GND","kind":"smd"}]},{"ref":"C22","val":"100nF 50V","fp":"C_0603_1608Metric","lcsc":"C14663","layer":"F.Cu","group":"Top-SMT","x":6.2,"y":37.5,"pads":[{"num":"1","x":5.4,"y":37.5,"w":0.8,"h":0.9,"net":"V3V3_SENS","kind":"smd"},{"num":"2","x":7.0,"y":37.5,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"C24","val":"100nF 50V","fp":"C_0603_1608Metric","lcsc":"C14663","layer":"F.Cu","group":"Top-SMT","x":18.3,"y":4.8,"pads":[{"num":"1","x":17.5,"y":4.8,"w":0.8,"h":0.9,"net":"USB_VBUS","kind":"smd"},{"num":"2","x":19.1,"y":4.8,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"C25","val":"22uF 16V","fp":"C_0805_2012Metric","lcsc":"C45783","layer":"F.Cu","group":"Top-SMT","x":17.2,"y":40.9,"pads":[{"num":"1","x":16.25,"y":40.9,"w":1.0,"h":1.3,"net":"V5_SYS","kind":"smd"},{"num":"2","x":18.15,"y":40.9,"w":1.0,"h":1.3,"net":"GND","kind":"smd"}]},{"ref":"C26","val":"10uF 16V","fp":"C_0805_2012Metric","lcsc":"C15850","layer":"F.Cu","group":"Top-SMT","x":6.0,"y":34.9,"pads":[{"num":"1","x":6.0,"y":35.85,"w":1.0,"h":1.3,"net":"V3V3_SENS","kind":"smd"},{"num":"2","x":6.0,"y":33.95,"w":1.0,"h":1.3,"net":"GND","kind":"smd"}]},{"ref":"C28","val":"22uF 16V","fp":"C_0805_2012Metric","lcsc":"C45783","layer":"F.Cu","group":"Top-SMT","x":5.65,"y":12.6,"pads":[{"num":"1","x":5.65,"y":13.55,"w":1.0,"h":1.3,"net":"PIR_VDD","kind":"smd"},{"num":"2","x":5.65,"y":11.65,"w":1.0,"h":1.3,"net":"GND","kind":"smd"}]},{"ref":"C29","val":"100nF 50V","fp":"C_0603_1608Metric","lcsc":"C14663","layer":"F.Cu","group":"Top-SMT","x":9.9,"y":41.7,"pads":[{"num":"1","x":9.1,"y":41.7,"w":0.8,"h":0.9,"net":"V5_SYS","kind":"smd"},{"num":"2","x":10.7,"y":41.7,"w":0.8,"h":0.9,"net":"RADAR_GATE","kind":"smd"}]},{"ref":"C3","val":"100nF 50V","fp":"C_0603_1608Metric","lcsc":"C14663","layer":"F.Cu","group":"Top-SMT","x":21.9,"y":39.8,"pads":[{"num":"1","x":21.9,"y":40.6,"w":0.8,"h":0.9,"net":"V24_FILT","kind":"smd"},{"num":"2","x":21.9,"y":39.0,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"C30","val":"100nF 50V","fp":"C_0603_1608Metric","lcsc":"C14663","layer":"F.Cu","group":"Top-SMT","x":13.4,"y":38.0,"pads":[{"num":"1","x":12.6,"y":38.0,"w":0.8,"h":0.9,"net":"V3V3","kind":"smd"},{"num":"2","x":14.2,"y":38.0,"w":0.8,"h":0.9,"net":"SENS_GATE","kind":"smd"}]},{"ref":"C5","val":"100nF 50V","fp":"C_0603_1608Metric","lcsc":"C14663","layer":"F.Cu","group":"Top-SMT","x":24.4,"y":39.0,"pads":[{"num":"1","x":25.2,"y":39.0,"w":0.8,"h":0.9,"net":"BUCK_CB","kind":"smd"},{"num":"2","x":23.6,"y":39.0,"w":0.8,"h":0.9,"net":"BUCK_SW","kind":"smd"}]},{"ref":"C6","val":"22uF 16V","fp":"C_0805_2012Metric","lcsc":"C45783","layer":"F.Cu","group":"Top-SMT","x":35.6,"y":37.6,"pads":[{"num":"1","x":35.6,"y":38.55,"w":1.0,"h":1.3,"net":"V5_BUCK","kind":"smd"},{"num":"2","x":35.6,"y":36.65,"w":1.0,"h":1.3,"net":"GND","kind":"smd"}]},{"ref":"C7","val":"22uF 16V","fp":"C_0805_2012Metric","lcsc":"C45783","layer":"F.Cu","group":"Top-SMT","x":37.5,"y":37.6,"pads":[{"num":"1","x":37.5,"y":38.55,"w":1.0,"h":1.3,"net":"V5_BUCK","kind":"smd"},{"num":"2","x":37.5,"y":36.65,"w":1.0,"h":1.3,"net":"GND","kind":"smd"}]},{"ref":"C8","val":"1uF 16V","fp":"C_0603_1608Metric","lcsc":"C15849","layer":"F.Cu","group":"Top-SMT","x":42.45,"y":10.15,"pads":[{"num":"1","x":42.45,"y":9.35,"w":0.8,"h":0.9,"net":"V5_SYS","kind":"smd"},{"num":"2","x":42.45,"y":10.95,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"C9","val":"10uF 16V","fp":"C_0805_2012Metric","lcsc":"C15850","layer":"F.Cu","group":"Top-SMT","x":37.65,"y":6.25,"pads":[{"num":"1","x":36.7,"y":6.25,"w":1.0,"h":1.3,"net":"V3V3","kind":"smd"},{"num":"2","x":38.6,"y":6.25,"w":1.0,"h":1.3,"net":"GND","kind":"smd"}]},{"ref":"D1","val":"SS310","fp":"D_SMA","lcsc":"C7420364","layer":"F.Cu","group":"Top-SMT","x":30.6,"y":46.4,"pads":[{"num":"1","x":28.6,"y":46.4,"w":1.5,"h":1.7,"net":"V24_PROT","kind":"smd"},{"num":"2","x":32.6,"y":46.4,"w":1.5,"h":1.7,"net":"V24_FUSED","kind":"smd"}]},{"ref":"D2","val":"SMBJ28A","fp":"D_SMB","lcsc":"C19077582","layer":"F.Cu","group":"Top-SMT","x":40.0,"y":39.55,"pads":[{"num":"1","x":40.0,"y":41.7,"w":2.5,"h":2.3,"net":"V24_PROT","kind":"smd"},{"num":"2","x":40.0,"y":37.4,"w":2.5,"h":2.3,"net":"GND","kind":"smd"}]},{"ref":"D3","val":"RED","fp":"LED_0603_1608Metric","lcsc":"C2286","layer":"F.Cu","group":"Top-SMT","x":17.8,"y":3.3,"pads":[{"num":"1","x":17.0,"y":3.3,"w":0.8,"h":0.9,"net":"GND","kind":"smd"},{"num":"2","x":18.6,"y":3.3,"w":0.8,"h":0.9,"net":"LED_A","kind":"smd"}]},{"ref":"D4","val":"B5819W","fp":"D_SOD-123","lcsc":"C8598","layer":"F.Cu","group":"Top-SMT","x":20.6,"y":9.2,"pads":[{"num":"1","x":18.95,"y":9.2,"w":0.9,"h":1.2,"net":"V5_SYS","kind":"smd"},{"num":"2","x":22.25,"y":9.2,"w":0.9,"h":1.2,"net":"USB_VBUS","kind":"smd"}]},{"ref":"D5","val":"B5819W","fp":"D_SOD-123","lcsc":"C8598","layer":"F.Cu","group":"Top-SMT","x":20.1,"y":40.8,"pads":[{"num":"1","x":20.1,"y":42.45,"w":0.9,"h":1.2,"net":"V5_SYS","kind":"smd"},{"num":"2","x":20.1,"y":39.15,"w":0.9,"h":1.2,"net":"V5_BUCK","kind":"smd"}]},{"ref":"D6","val":"SS310","fp":"D_SMA","lcsc":"C7420364","layer":"F.Cu","group":"Top-SMT","x":22.8,"y":37.0,"pads":[{"num":"1","x":24.8,"y":37.0,"w":1.5,"h":1.7,"net":"BUCK_SW","kind":"smd"},{"num":"2","x":20.8,"y":37.0,"w":1.5,"h":1.7,"net":"GND","kind":"smd"}]},{"ref":"F1","val":"300mA_60V","fp":"Fuse_1812_4532Metric","lcsc":"C70109","layer":"F.Cu","group":"Top-SMT","x":36.55,"y":42.5,"pads":[{"num":"1","x":36.55,"y":44.638,"w":1.125,"h":3.4,"net":"V24_IN","kind":"smd"},{"num":"2","x":36.55,"y":40.362,"w":1.125,"h":3.4,"net":"V24_FUSED","kind":"smd"}]},{"ref":"J1","val":"15EDGVC-3.5-04P","fp":"Degson_15EDGVC_3.5_4P_Vertical","lcsc":"C7466035","layer":"B.Cu","group":"THT-Hand","x":27.8,"y":42.6,"pads":[{"num":"1","x":33.05,"y":43.225,"w":1.8,"h":3.6,"net":"V24_IN","kind":"thru_hole"},{"num":"2","x":29.55,"y":43.225,"w":1.8,"h":3.6,"net":"GND","kind":"thru_hole"},{"num":"3","x":26.05,"y":43.225,"w":1.8,"h":3.6,"net":"","kind":"thru_hole"},{"num":"4","x":22.55,"y":43.225,"w":1.8,"h":3.6,"net":"","kind":"thru_hole"}]},{"ref":"J2","val":"CO2_I2C_HDR","fp":"PinHeader_1x04_P2.54mm_Vertical","lcsc":"","layer":"F.Cu","group":"THT-Hand","x":9.2,"y":33.4,"pads":[{"num":"1","x":9.2,"y":29.59,"w":1.7,"h":1.7,"net":"GND","kind":"thru_hole"},{"num":"2","x":9.2,"y":32.13,"w":1.7,"h":1.7,"net":"V3V3_SENS","kind":"thru_hole"},{"num":"3","x":9.2,"y":34.67,"w":1.7,"h":1.7,"net":"I2C_SCL","kind":"thru_hole"},{"num":"4","x":9.2,"y":37.21,"w":1.7,"h":1.7,"net":"I2C_SDA","kind":"thru_hole"}]},{"ref":"J3","val":"USB-C 16P","fp":"USB_C_Receptacle_HRO_TYPE-C-31-M-12","lcsc":"C165948","layer":"F.Cu","group":"Top-SMT","x":24.9,"y":3.85,"pads":[{"num":"","x":22.01,"y":6.15,"w":0.65,"h":0.65,"net":"","kind":"np_thru_hole"},{"num":"","x":27.79,"y":6.15,"w":0.65,"h":0.65,"net":"","kind":"np_thru_hole"},{"num":"1","x":21.65,"y":7.45,"w":0.55,"h":1.3,"net":"GND","kind":"smd"},{"num":"2","x":22.45,"y":7.45,"w":0.55,"h":1.3,"net":"USB_VBUS","kind":"smd"},{"num":"3","x":23.65,"y":7.45,"w":0.3,"h":1.3,"net":"USB_CC1","kind":"smd"},{"num":"4","x":24.65,"y":7.45,"w":0.3,"h":1.3,"net":"USB_DP","kind":"smd"},{"num":"5","x":25.15,"y":7.45,"w":0.3,"h":1.3,"net":"USB_DM","kind":"smd"},{"num":"6","x":26.65,"y":7.45,"w":0.3,"h":1.3,"net":"USB_CC2","kind":"smd"},{"num":"7","x":27.35,"y":7.45,"w":0.55,"h":1.3,"net":"USB_VBUS","kind":"smd"},{"num":"8","x":28.15,"y":7.45,"w":0.55,"h":1.3,"net":"GND","kind":"smd"},{"num":"A8","x":26.15,"y":7.45,"w":0.3,"h":1.3,"net":"","kind":"smd"},{"num":"B6","x":25.65,"y":7.45,"w":0.3,"h":1.3,"net":"USB_DP","kind":"smd"},{"num":"B7","x":24.15,"y":7.45,"w":0.3,"h":1.3,"net":"USB_DM","kind":"smd"},{"num":"B8","x":23.15,"y":7.45,"w":0.3,"h":1.3,"net":"","kind":"smd"},{"num":"S1","x":20.58,"y":6.68,"w":1.0,"h":2.1,"net":"GND","kind":"thru_hole"},{"num":"S2","x":29.22,"y":6.68,"w":1.0,"h":2.1,"net":"GND","kind":"thru_hole"},{"num":"S3","x":20.58,"y":2.5,"w":1.0,"h":1.6,"net":"GND","kind":"thru_hole"},{"num":"S4","x":29.22,"y":2.5,"w":1.0,"h":1.6,"net":"GND","kind":"thru_hole"}]},{"ref":"L1","val":"22uH","fp":"L_Sunlord_SWPA4030S","lcsc":"C83472","layer":"F.Cu","group":"Top-SMT","x":32.1,"y":38.0,"pads":[{"num":"1","x":30.6,"y":38.0,"w":1.1,"h":3.7,"net":"BUCK_SW","kind":"smd"},{"num":"2","x":33.6,"y":38.0,"w":1.1,"h":3.7,"net":"V5_BUCK","kind":"smd"}]},{"ref":"L2","val":"10uH","fp":"L_Sunlord_SWPA252012S","lcsc":"C37428","layer":"F.Cu","group":"Top-SMT","x":42.95,"y":37.9,"pads":[{"num":"1","x":42.95,"y":38.725,"w":0.85,"h":2.0,"net":"V24_PROT","kind":"smd"},{"num":"2","x":42.95,"y":37.075,"w":0.85,"h":2.0,"net":"V24_FILT","kind":"smd"}]},{"ref":"Q1","val":"AO3401A","fp":"SOT-23","lcsc":"C15127","layer":"F.Cu","group":"Top-SMT","x":17.7,"y":13.3,"pads":[{"num":"1","x":16.77,"y":12.35,"w":1.0,"h":0.6,"net":"RADAR_GATE","kind":"smd"},{"num":"2","x":16.77,"y":14.25,"w":1.0,"h":0.6,"net":"V5_SYS","kind":"smd"},{"num":"3","x":18.63,"y":13.3,"w":1.0,"h":0.6,"net":"V5_RADAR","kind":"smd"}]},{"ref":"Q2","val":"2N7002","fp":"SOT-23","lcsc":"C8545","layer":"F.Cu","group":"Top-SMT","x":12.8,"y":7.1,"pads":[{"num":"1","x":11.87,"y":6.15,"w":1.0,"h":0.6,"net":"RADAR_5V_EN","kind":"smd"},{"num":"2","x":11.87,"y":8.05,"w":1.0,"h":0.6,"net":"GND","kind":"smd"},{"num":"3","x":13.73,"y":7.1,"w":1.0,"h":0.6,"net":"RADAR_GATE_DRV","kind":"smd"}]},{"ref":"Q3","val":"AO3401A","fp":"SOT-23","lcsc":"C15127","layer":"F.Cu","group":"Top-SMT","x":13.4,"y":30.2,"pads":[{"num":"1","x":12.47,"y":29.25,"w":1.0,"h":0.6,"net":"SENS_GATE","kind":"smd"},{"num":"2","x":12.47,"y":31.15,"w":1.0,"h":0.6,"net":"V3V3","kind":"smd"},{"num":"3","x":14.33,"y":30.2,"w":1.0,"h":0.6,"net":"V3V3_SENS","kind":"smd"}]},{"ref":"Q4","val":"2N7002","fp":"SOT-23","lcsc":"C8545","layer":"F.Cu","group":"Top-SMT","x":13.4,"y":33.8,"pads":[{"num":"1","x":12.47,"y":32.85,"w":1.0,"h":0.6,"net":"SENS_3V3_EN","kind":"smd"},{"num":"2","x":12.47,"y":34.75,"w":1.0,"h":0.6,"net":"GND","kind":"smd"},{"num":"3","x":14.33,"y":33.8,"w":1.0,"h":0.6,"net":"SENS_GATE_DRV","kind":"smd"}]},{"ref":"R1","val":"100k 1%","fp":"R_0603_1608Metric","lcsc":"C25803","layer":"F.Cu","group":"Top-SMT","x":27.8,"y":40.7,"pads":[{"num":"1","x":27.0,"y":40.7,"w":0.8,"h":0.9,"net":"V24_FILT","kind":"smd"},{"num":"2","x":28.6,"y":40.7,"w":0.8,"h":0.9,"net":"BUCK_EN","kind":"smd"}]},{"ref":"R10","val":"100k 1%","fp":"R_0603_1608Metric","lcsc":"C25803","layer":"F.Cu","group":"Top-SMT","x":2.6,"y":18.4,"pads":[{"num":"1","x":2.6,"y":19.2,"w":0.8,"h":0.9,"net":"RADAR_5V_EN","kind":"smd"},{"num":"2","x":2.6,"y":17.6,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"R11","val":"1k 1%","fp":"R_0603_1608Metric","lcsc":"C21190","layer":"F.Cu","group":"Top-SMT","x":30.8,"y":6.8,"pads":[{"num":"1","x":30.8,"y":7.6,"w":0.8,"h":0.9,"net":"V5_RADAR","kind":"smd"},{"num":"2","x":30.8,"y":6.0,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"R12","val":"4.7k 1%","fp":"R_0603_1608Metric","lcsc":"C23162","layer":"F.Cu","group":"Top-SMT","x":32.75,"y":10.2,"pads":[{"num":"1","x":32.75,"y":11.0,"w":0.8,"h":0.9,"net":"UART1_TX","kind":"smd"},{"num":"2","x":32.75,"y":9.4,"w":0.8,"h":0.9,"net":"UART1_TX_R","kind":"smd"}]},{"ref":"R14","val":"5.1k 1%","fp":"R_0603_1608Metric","lcsc":"C23186","layer":"F.Cu","group":"Top-SMT","x":31.0,"y":3.8,"pads":[{"num":"1","x":31.0,"y":4.6,"w":0.8,"h":0.9,"net":"USB_CC1","kind":"smd"},{"num":"2","x":31.0,"y":3.0,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"R15","val":"5.1k 1%","fp":"R_0603_1608Metric","lcsc":"C23186","layer":"F.Cu","group":"Top-SMT","x":28.7,"y":9.15,"pads":[{"num":"1","x":27.9,"y":9.15,"w":0.8,"h":0.9,"net":"USB_CC2","kind":"smd"},{"num":"2","x":29.5,"y":9.15,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"R16","val":"10k 1%","fp":"R_0603_1608Metric","lcsc":"C25804","layer":"F.Cu","group":"Top-SMT","x":33.4,"y":3.55,"pads":[{"num":"1","x":32.6,"y":3.55,"w":0.8,"h":0.9,"net":"V3V3","kind":"smd"},{"num":"2","x":34.2,"y":3.55,"w":0.8,"h":0.9,"net":"GPIO8_STRAP","kind":"smd"}]},{"ref":"R18","val":"100R 1%","fp":"R_0603_1608Metric","lcsc":"C22775","layer":"F.Cu","group":"Top-SMT","x":2.2,"y":21.5,"pads":[{"num":"1","x":2.2,"y":22.3,"w":0.8,"h":0.9,"net":"V3V3_SENS","kind":"smd"},{"num":"2","x":2.2,"y":20.7,"w":0.8,"h":0.9,"net":"PIR_VDD","kind":"smd"}]},{"ref":"R19","val":"10k 1%","fp":"R_0603_1608Metric","lcsc":"C25804","layer":"F.Cu","group":"Top-SMT","x":10.0,"y":39.9,"pads":[{"num":"1","x":9.2,"y":39.9,"w":0.8,"h":0.9,"net":"V3V3_SENS","kind":"smd"},{"num":"2","x":10.8,"y":39.9,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"R2","val":"120k 1%","fp":"R_0603_1608Metric","lcsc":"C25808","layer":"F.Cu","group":"Top-SMT","x":18.5,"y":37.7,"pads":[{"num":"1","x":18.5,"y":38.5,"w":0.8,"h":0.9,"net":"V5_BUCK","kind":"smd"},{"num":"2","x":18.5,"y":36.9,"w":0.8,"h":0.9,"net":"BUCK_FB","kind":"smd"}]},{"ref":"R20","val":"100k 1%","fp":"R_0603_1608Metric","lcsc":"C25803","layer":"F.Cu","group":"Top-SMT","x":13.4,"y":36.4,"pads":[{"num":"1","x":12.6,"y":36.4,"w":0.8,"h":0.9,"net":"V3V3","kind":"smd"},{"num":"2","x":14.2,"y":36.4,"w":0.8,"h":0.9,"net":"SENS_GATE","kind":"smd"}]},{"ref":"R21","val":"10k 1%","fp":"R_0603_1608Metric","lcsc":"C25804","layer":"F.Cu","group":"Top-SMT","x":15.6,"y":36.85,"pads":[{"num":"1","x":15.6,"y":36.05,"w":0.8,"h":0.9,"net":"SENS_GATE_DRV","kind":"smd"},{"num":"2","x":15.6,"y":37.65,"w":0.8,"h":0.9,"net":"SENS_GATE","kind":"smd"}]},{"ref":"R22","val":"10k 1%","fp":"R_0603_1608Metric","lcsc":"C25804","layer":"F.Cu","group":"Top-SMT","x":20.9,"y":10.95,"pads":[{"num":"1","x":21.7,"y":10.95,"w":0.8,"h":0.9,"net":"RADAR_GATE_DRV","kind":"smd"},{"num":"2","x":20.1,"y":10.95,"w":0.8,"h":0.9,"net":"RADAR_GATE","kind":"smd"}]},{"ref":"R23","val":"100k 1%","fp":"R_0603_1608Metric","lcsc":"C25803","layer":"F.Cu","group":"Top-SMT","x":5.8,"y":28.95,"pads":[{"num":"1","x":5.0,"y":28.95,"w":0.8,"h":0.9,"net":"PIR_OUT","kind":"smd"},{"num":"2","x":6.6,"y":28.95,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"R3","val":"20k 1%","fp":"R_0603_1608Metric","lcsc":"C4184","layer":"F.Cu","group":"Top-SMT","x":31.3,"y":40.8,"pads":[{"num":"1","x":30.5,"y":40.8,"w":0.8,"h":0.9,"net":"BUCK_FB","kind":"smd"},{"num":"2","x":32.1,"y":40.8,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"R4","val":"10k 1%","fp":"R_0603_1608Metric","lcsc":"C25804","layer":"F.Cu","group":"Top-SMT","x":18.2,"y":24.5,"pads":[{"num":"1","x":18.2,"y":25.3,"w":0.8,"h":0.9,"net":"V3V3","kind":"smd"},{"num":"2","x":18.2,"y":23.7,"w":0.8,"h":0.9,"net":"RESET","kind":"smd"}]},{"ref":"R5","val":"4.7k 1%","fp":"R_0603_1608Metric","lcsc":"C23162","layer":"F.Cu","group":"Top-SMT","x":2.6,"y":24.8,"pads":[{"num":"1","x":2.6,"y":25.6,"w":0.8,"h":0.9,"net":"V3V3_SENS","kind":"smd"},{"num":"2","x":2.6,"y":24.0,"w":0.8,"h":0.9,"net":"I2C_SDA","kind":"smd"}]},{"ref":"R6","val":"4.7k 1%","fp":"R_0603_1608Metric","lcsc":"C23162","layer":"F.Cu","group":"Top-SMT","x":2.0,"y":27.8,"pads":[{"num":"1","x":2.0,"y":28.6,"w":0.8,"h":0.9,"net":"V3V3_SENS","kind":"smd"},{"num":"2","x":2.0,"y":27.0,"w":0.8,"h":0.9,"net":"I2C_SCL","kind":"smd"}]},{"ref":"R7","val":"1k 1%","fp":"R_0603_1608Metric","lcsc":"C21190","layer":"F.Cu","group":"Top-SMT","x":13.4,"y":39.8,"pads":[{"num":"1","x":12.6,"y":39.8,"w":0.8,"h":0.9,"net":"LED_CTRL","kind":"smd"},{"num":"2","x":14.2,"y":39.8,"w":0.8,"h":0.9,"net":"LED_A","kind":"smd"}]},{"ref":"R8","val":"100k 1%","fp":"R_0603_1608Metric","lcsc":"C25803","layer":"F.Cu","group":"Top-SMT","x":12.9,"y":44.2,"pads":[{"num":"1","x":12.1,"y":44.2,"w":0.8,"h":0.9,"net":"SENS_3V3_EN","kind":"smd"},{"num":"2","x":13.7,"y":44.2,"w":0.8,"h":0.9,"net":"GND","kind":"smd"}]},{"ref":"R9","val":"100k 1%","fp":"R_0603_1608Metric","lcsc":"C25803","layer":"F.Cu","group":"Top-SMT","x":16.4,"y":46.4,"pads":[{"num":"1","x":15.6,"y":46.4,"w":0.8,"h":0.9,"net":"V5_SYS","kind":"smd"},{"num":"2","x":17.2,"y":46.4,"w":0.8,"h":0.9,"net":"RADAR_GATE","kind":"smd"}]},{"ref":"SW1","val":"TS-1187A","fp":"SW_Push_SPST_TS-1187A_5.1x5.1mm","lcsc":"C318884","layer":"F.Cu","group":"Top-SMT","x":11.0,"y":12.2,"pads":[{"num":"1","x":8.25,"y":10.35,"w":1.3,"h":1.1,"net":"BOOT","kind":"smd"},{"num":"2","x":13.75,"y":10.35,"w":1.3,"h":1.1,"net":"","kind":"smd"},{"num":"3","x":8.25,"y":14.05,"w":1.3,"h":1.1,"net":"","kind":"smd"},{"num":"4","x":13.75,"y":14.05,"w":1.3,"h":1.1,"net":"GND","kind":"smd"}]},{"ref":"TP_3V3","val":"TP_3V3","fp":"TestPoint_Pad_D1.5mm","lcsc":"","layer":"F.Cu","group":"Top-SMT","x":45.45,"y":36.85,"pads":[{"num":"1","x":45.45,"y":36.85,"w":1.5,"h":1.5,"net":"V3V3","kind":"smd"}]},{"ref":"TP_5V","val":"TP_5V","fp":"TestPoint_Pad_D1.5mm","lcsc":"","layer":"F.Cu","group":"Top-SMT","x":3.3,"y":34.8,"pads":[{"num":"1","x":3.3,"y":34.8,"w":1.5,"h":1.5,"net":"V5_SYS","kind":"smd"}]},{"ref":"TP_GND","val":"TP_GND","fp":"TestPoint_Pad_D1.5mm","lcsc":"","layer":"F.Cu","group":"Top-SMT","x":18.8,"y":21.8,"pads":[{"num":"1","x":18.8,"y":21.8,"w":1.5,"h":1.5,"net":"GND","kind":"smd"}]},{"ref":"U1","val":"LMR16006X","fp":"TSOT-23-6","lcsc":"C87080","layer":"F.Cu","group":"Top-SMT","x":27.8,"y":37.9,"pads":[{"num":"1","x":26.85,"y":39.038,"w":1.325,"h":0.6,"net":"BUCK_CB","kind":"smd"},{"num":"2","x":27.8,"y":39.038,"w":1.325,"h":0.6,"net":"GND","kind":"smd"},{"num":"3","x":28.75,"y":39.038,"w":1.325,"h":0.6,"net":"BUCK_FB","kind":"smd"},{"num":"4","x":28.75,"y":36.762,"w":1.325,"h":0.6,"net":"BUCK_EN","kind":"smd"},{"num":"5","x":27.8,"y":36.762,"w":1.325,"h":0.6,"net":"V24_FILT","kind":"smd"},{"num":"6","x":26.85,"y":36.762,"w":1.325,"h":0.6,"net":"BUCK_SW","kind":"smd"}]},{"ref":"U11","val":"SRV05-4","fp":"SOT-23-6","lcsc":"C7420376","layer":"F.Cu","group":"Top-SMT","x":24.9,"y":10.0,"pads":[{"num":"1","x":23.8,"y":9.05,"w":1.0,"h":0.55,"net":"USB_DM","kind":"smd"},{"num":"2","x":23.8,"y":10.0,"w":1.0,"h":0.55,"net":"GND","kind":"smd"},{"num":"3","x":23.8,"y":10.95,"w":1.0,"h":0.55,"net":"USB_DP","kind":"smd"},{"num":"4","x":26.0,"y":10.95,"w":1.0,"h":0.55,"net":"","kind":"smd"},{"num":"5","x":26.0,"y":10.0,"w":1.0,"h":0.55,"net":"USB_VBUS","kind":"smd"},{"num":"6","x":26.0,"y":9.05,"w":1.0,"h":0.55,"net":"","kind":"smd"}]},{"ref":"U2","val":"AP7361C-33E-13","fp":"SOT-223-3_TabPin2","lcsc":"C500795","layer":"F.Cu","group":"Top-SMT","x":37.95,"y":11.75,"pads":[{"num":"1","x":40.25,"y":8.6,"w":2.0,"h":1.5,"net":"V5_SYS","kind":"smd"},{"num":"2","x":37.95,"y":8.6,"w":2.0,"h":1.5,"net":"GND","kind":"smd"},{"num":"2","x":37.95,"y":14.9,"w":2.0,"h":3.8,"net":"GND","kind":"smd"},{"num":"3","x":35.65,"y":8.6,"w":2.0,"h":1.5,"net":"V3V3","kind":"smd"}]},{"ref":"U3","val":"ESP32-C6-WROOM-1-N8","fp":"ESP32-C6-WROOM-1","lcsc":"C5366877","layer":"F.Cu","group":"Top-SMT","x":34.0,"y":26.0,"pads":[{"num":"1","x":39.51,"y":17.25,"w":1.5,"h":0.9,"net":"GND","kind":"smd"},{"num":"2","x":38.24,"y":17.25,"w":1.5,"h":0.9,"net":"V3V3","kind":"smd"},{"num":"3","x":36.97,"y":17.25,"w":1.5,"h":0.9,"net":"RESET","kind":"smd"},{"num":"4","x":35.7,"y":17.25,"w":1.5,"h":0.9,"net":"","kind":"smd"},{"num":"5","x":34.43,"y":17.25,"w":1.5,"h":0.9,"net":"","kind":"smd"},{"num":"6","x":33.16,"y":17.25,"w":1.5,"h":0.9,"net":"UART1_TX","kind":"smd"},{"num":"7","x":31.89,"y":17.25,"w":1.5,"h":0.9,"net":"UART1_RX","kind":"smd"},{"num":"8","x":30.62,"y":17.25,"w":1.5,"h":0.9,"net":"I2C_SDA","kind":"smd"},{"num":"9","x":29.35,"y":17.25,"w":1.5,"h":0.9,"net":"I2C_SCL","kind":"smd"},{"num":"10","x":28.08,"y":17.25,"w":1.5,"h":0.9,"net":"GPIO8_STRAP","kind":"smd"},{"num":"11","x":26.81,"y":17.25,"w":1.5,"h":0.9,"net":"","kind":"smd"},{"num":"12","x":25.54,"y":17.25,"w":1.5,"h":0.9,"net":"","kind":"smd"},{"num":"13","x":24.27,"y":17.25,"w":1.5,"h":0.9,"net":"USB_DM","kind":"smd"},{"num":"14","x":23.0,"y":17.25,"w":1.5,"h":0.9,"net":"USB_DP","kind":"smd"},{"num":"15","x":23.0,"y":34.75,"w":1.5,"h":0.9,"net":"BOOT","kind":"smd"},{"num":"16","x":24.27,"y":34.75,"w":1.5,"h":0.9,"net":"LED_CTRL","kind":"smd"},{"num":"17","x":25.54,"y":34.75,"w":1.5,"h":0.9,"net":"","kind":"smd"},{"num":"18","x":26.81,"y":34.75,"w":1.5,"h":0.9,"net":"SENS_3V3_EN","kind":"smd"},{"num":"19","x":28.08,"y":34.75,"w":1.5,"h":0.9,"net":"RADAR_5V_EN","kind":"smd"},{"num":"20","x":29.35,"y":34.75,"w":1.5,"h":0.9,"net":"","kind":"smd"},{"num":"21","x":30.62,"y":34.75,"w":1.5,"h":0.9,"net":"","kind":"smd"},{"num":"22","x":31.89,"y":34.75,"w":1.5,"h":0.9,"net":"","kind":"smd"},{"num":"23","x":33.16,"y":34.75,"w":1.5,"h":0.9,"net":"","kind":"smd"},{"num":"24","x":34.43,"y":34.75,"w":1.5,"h":0.9,"net":"","kind":"smd"},{"num":"25","x":35.7,"y":34.75,"w":1.5,"h":0.9,"net":"","kind":"smd"},{"num":"26","x":36.97,"y":34.75,"w":1.5,"h":0.9,"net":"RADAR_OUT","kind":"smd"},{"num":"27","x":38.24,"y":34.75,"w":1.5,"h":0.9,"net":"PIR_OUT","kind":"smd"},{"num":"28","x":39.51,"y":34.75,"w":1.5,"h":0.9,"net":"GND","kind":"smd"},{"num":"29","x":35.04,"y":23.245,"w":0.8,"h":0.8,"net":"GND","kind":"smd"},{"num":"29","x":33.79,"y":23.245,"w":0.8,"h":0.8,"net":"GND","kind":"smd"},{"num":"29","x":32.54,"y":23.245,"w":0.8,"h":0.8,"net":"GND","kind":"smd"},{"num":"29","x":35.04,"y":24.495,"w":0.8,"h":0.8,"net":"GND","kind":"smd"},{"num":"29","x":33.79,"y":24.495,"w":0.8,"h":0.8,"net":"GND","kind":"smd"},{"num":"29","x":32.54,"y":24.495,"w":0.8,"h":0.8,"net":"GND","kind":"smd"},{"num":"29","x":35.04,"y":25.745,"w":0.8,"h":0.8,"net":"GND","kind":"smd"},{"num":"29","x":33.79,"y":25.745,"w":0.8,"h":0.8,"net":"GND","kind":"smd"},{"num":"29","x":32.54,"y":25.745,"w":0.8,"h":0.8,"net":"GND","kind":"smd"}]},{"ref":"U4","val":"EKMC1601111","fp":"Panasonic_EKMC1603111","lcsc":"C2684441","layer":"F.Cu","group":"THT-Hand","x":9.4,"y":22.0,"pads":[{"num":"1","x":6.86,"y":22.0,"w":1.6,"h":1.6,"net":"PIR_VDD","kind":"thru_hole"},{"num":"2","x":9.4,"y":24.54,"w":1.6,"h":1.6,"net":"PIR_OUT","kind":"thru_hole"},{"num":"3","x":11.94,"y":22.0,"w":1.6,"h":1.6,"net":"GND","kind":"thru_hole"}]},{"ref":"U5","val":"HLK-LD2410C","fp":"HLK-LD2410C_Hdr_1x05","lcsc":"C19723500","layer":"F.Cu","group":"THT-Hand","x":26.2,"y":13.4,"pads":[{"num":"1","x":31.28,"y":13.4,"w":1.7,"h":1.7,"net":"UART1_RX","kind":"thru_hole"},{"num":"2","x":28.74,"y":13.4,"w":1.7,"h":1.7,"net":"UART1_TX_R","kind":"thru_hole"},{"num":"3","x":26.2,"y":13.4,"w":1.7,"h":1.7,"net":"RADAR_OUT","kind":"thru_hole"},{"num":"4","x":23.66,"y":13.4,"w":1.7,"h":1.7,"net":"GND","kind":"thru_hole"},{"num":"5","x":21.12,"y":13.4,"w":1.7,"h":1.7,"net":"V5_RADAR","kind":"thru_hole"}]},{"ref":"U6","val":"VEML6030","fp":"Vishay_VEML6030_2x2mm","lcsc":"C132182","layer":"F.Cu","group":"Top-SMT","x":16.4,"y":7.4,"pads":[{"num":"1","x":15.525,"y":6.75,"w":0.6,"h":0.35,"net":"GND","kind":"smd"},{"num":"2","x":15.525,"y":7.4,"w":0.6,"h":0.35,"net":"I2C_SDA","kind":"smd"},{"num":"3","x":15.525,"y":8.05,"w":0.6,"h":0.35,"net":"","kind":"smd"},{"num":"4","x":17.275,"y":8.05,"w":0.6,"h":0.35,"net":"GND","kind":"smd"},{"num":"5","x":17.275,"y":7.4,"w":0.6,"h":0.35,"net":"I2C_SCL","kind":"smd"},{"num":"6","x":17.275,"y":6.75,"w":0.6,"h":0.35,"net":"V3V3_SENS","kind":"smd"}]}]};
+const STORE_KEY = "ibom_done_" + DATA.board_name;
+const GROUP_COLOR = { "THT-Hand": "#f59e0b", "Top-SMT": "#22c55e", "Bottom-SMT": "#a78bfa", "DNP": "#64748b" };
+const GROUPS = ["All", "THT-Hand", "Top-SMT", "Bottom-SMT", "DNP"];
+let activeGroup = "All";
+let query = "";
+let selectedRef = null;
+let doneSet = new Set();
+try { doneSet = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]")); } catch (_e) {}
+function saveDone() { try { localStorage.setItem(STORE_KEY, JSON.stringify([...doneSet])); } catch (_e) {} }
+
+function svgEl(tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+  return el;
+}
+
+function visibleParts() {
+  const q = query.trim().toLowerCase();
+  return DATA.parts.filter(p => {
+    if (activeGroup !== "All" && p.group !== activeGroup) return false;
+    if (!q) return true;
+    return [p.ref, p.val, p.fp, p.lcsc, p.group].some(s => String(s || "").toLowerCase().includes(q));
+  });
+}
+
+function renderTabs() {
+  const el = document.getElementById("tabs");
+  el.innerHTML = "";
+  for (const g of GROUPS) {
+    const cnt = g === "All" ? DATA.parts.length : DATA.parts.filter(p => p.group === g).length;
+    if (g !== "All" && cnt === 0) continue;
+    const btn = document.createElement("button");
+    btn.className = "tab" + (activeGroup === g ? " active" : "");
+    btn.textContent = `${g} (${cnt})`;
+    btn.onclick = () => { activeGroup = g; renderAll(); };
+    el.appendChild(btn);
+  }
+}
+
+function renderBoard(vis) {
+  const svg = document.getElementById("board");
+  svg.innerHTML = "";
+  const [x0, y0, x1, y1] = DATA.bbox;
+  const pad = 3.0;
+  svg.setAttribute("viewBox", `${x0 - pad} ${y0 - pad} ${(x1 - x0) + 2*pad} ${(y1 - y0) + 2*pad}`);
+  if (DATA.outline.length >= 3) {
+    svg.appendChild(svgEl("polygon", {
+      points: DATA.outline.map(pt => pt.join(",")).join(" "),
+      fill: "#0f2e22", stroke: "#475569", "stroke-width": 0.25
+    }));
+  }
+  for (const c of DATA.cutouts) {
+    if (c.length >= 3) {
+      svg.appendChild(svgEl("polygon", {
+        points: c.map(pt => pt.join(",")).join(" "),
+        fill: "#0b1120", stroke: "#64748b", "stroke-width": 0.18
+      }));
+    }
+  }
+  const visSet = new Set(vis.map(p => p.ref));
+  for (const p of DATA.parts) {
+    const isVis = visSet.has(p.ref);
+    const isSel = p.ref === selectedRef;
+    const col = isSel ? "#f43f5e" : (GROUP_COLOR[p.group] || "#94a3b8");
+    const op = isSel ? 1.0 : (doneSet.has(p.ref) ? 0.35 : (isVis ? 0.92 : 0.16));
+    const g = svgEl("g", { opacity: op, style: "cursor:pointer" });
+    g.onclick = () => { selectedRef = p.ref; renderAll(); };
+    for (const pd of p.pads) {
+      g.appendChild(svgEl("rect", {
+        x: pd.x - pd.w/2, y: pd.y - pd.h/2, width: pd.w, height: pd.h,
+        rx: 0.08, fill: col, stroke: isSel ? "#fff" : "#0f172a", "stroke-width": isSel ? 0.12 : 0.04
+      }));
+    }
+    if (isSel || (p.pads.length === 0 && isVis)) {
+      const txt = svgEl("text", {
+        x: p.x, y: p.y - 0.8, "font-size": 1.6, fill: "#f8fafc",
+        "text-anchor": "middle", "font-weight": "bold"
+      });
+      txt.textContent = p.ref;
+      g.appendChild(txt);
+    }
+    svg.appendChild(g);
+  }
+  const info = document.getElementById("info");
+  const sp = DATA.parts.find(p => p.ref === selectedRef);
+  info.textContent = sp ? `${sp.ref} | ${sp.val} | ${sp.group} | ${sp.lcsc || "NO_LCSC"} | (${sp.x}, ${sp.y}) mm` : "Hover or click any part row to highlight on board.";
+}
+
+function renderTable(vis) {
+  const tb = document.getElementById("tbody");
+  tb.innerHTML = "";
+  for (const p of vis) {
+    const tr = document.createElement("tr");
+    tr.className = "part-row" + (p.ref === selectedRef ? " selected" : "") + (doneSet.has(p.ref) ? " done" : "");
+    tr.onmouseenter = () => { selectedRef = p.ref; renderBoard(vis); };
+    tr.onclick = (e) => {
+      if (e.target.tagName === "INPUT") return;
+      selectedRef = p.ref; renderAll();
+    };
+    const tdChk = document.createElement("td");
+    const chk = document.createElement("input");
+    chk.type = "checkbox";
+    chk.checked = doneSet.has(p.ref);
+    chk.onchange = () => {
+      if (chk.checked) doneSet.add(p.ref); else doneSet.delete(p.ref);
+      saveDone(); renderAll();
+    };
+    tdChk.appendChild(chk);
+    tr.appendChild(tdChk);
+    for (const htmlVal of [
+      `<strong>${p.ref}</strong>`,
+      p.val,
+      `<span class="badge b-${p.group}">${p.group}</span>`,
+      `<code>${p.lcsc || "-"}</code>`,
+      p.fp
+    ]) {
+      const td = document.createElement("td");
+      td.innerHTML = htmlVal;
+      tr.appendChild(td);
+    }
+    tb.appendChild(tr);
+  }
+  const doneCount = DATA.parts.filter(p => doneSet.has(p.ref)).length;
+  document.getElementById("stats").textContent = `${vis.length}/${DATA.parts.length} shown | ${doneCount} placed`;
+}
+
+function renderAll() {
+  renderTabs();
+  const vis = visibleParts();
+  renderTable(vis);
+  renderBoard(vis);
+}
+document.getElementById("search").addEventListener("input", e => { query = e.target.value; renderAll(); });
+renderAll();
+</script>
+</body>
+</html>
